@@ -1,12 +1,19 @@
 # Annapurna - Culinary Heritage & Recipe Vault
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v0.0.2-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
 [![Android CI](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml)
 [![CodeQL](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
 
 Annapurna is a native Android application engineered to function as a digital recipe repository, weekly meal planner, and active kitchen assistant. The application provides an offline-first space to preserve family recipes, schedule daily meals, and generate automated grocery shopping lists.
+
+---
+
+## Download Latest Release
+
+[![Download APK](https://img.shields.io/badge/Download_APK-v0.0.2-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
+
+Download the production-ready APK directly from the official [GitHub Releases Page](https://github.com/ShashankS1011/Annapurna/releases/latest).
 
 ---
 

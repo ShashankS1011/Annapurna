@@ -38,6 +38,9 @@ public interface RecipeDao {
     @Query("SELECT * FROM recipes WHERE id = :id LIMIT 1")
     LiveData<RecipeEntity> getRecipeById(int id);
 
+    @Query("SELECT * FROM recipes WHERE id = :id LIMIT 1")
+    RecipeEntity getRecipeByIdDirect(int id);
+
     @Query("SELECT DISTINCT chef FROM recipes WHERE chef IS NOT NULL AND chef != '' ORDER BY chef ASC")
     LiveData<List<String>> getUniqueChefs();
 

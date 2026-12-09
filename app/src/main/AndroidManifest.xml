@@ -65,6 +65,12 @@
             android:exported="false"
             android:parentActivityName=".MainActivity" />
 
+        <!-- Weekly Meal Planner Activity -->
+        <activity
+            android:name=".MealPlannerActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
         <!-- Recipe Detail Activity -->
         <activity
             android:name=".RecipeDetailActivity"

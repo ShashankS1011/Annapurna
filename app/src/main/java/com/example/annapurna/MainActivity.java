@@ -48,6 +48,7 @@ public class MainActivity extends BaseActivity {
         fabAddRecipe = findViewById(R.id.fabAddRecipe);
         btnSettings = findViewById(R.id.btnSettings);
         ImageView btnGrocery = findViewById(R.id.btnGrocery);
+        ImageView btnMealPlanner = findViewById(R.id.btnMealPlanner);
 
         // Setup RecyclerView
         rvRecipes.setLayoutManager(new LinearLayoutManager(this));
@@ -64,6 +65,9 @@ public class MainActivity extends BaseActivity {
         btnSettings.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
         if (btnGrocery != null) {
             btnGrocery.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, GroceryListActivity.class)));
+        }
+        if (btnMealPlanner != null) {
+            btnMealPlanner.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MealPlannerActivity.class)));
         }
 
         ImageView btnThemeToggle = findViewById(R.id.btnThemeToggle);

@@ -39,6 +39,8 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.ui.PlayerView;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class RecipeDetailActivity extends BaseActivity {
@@ -60,6 +62,7 @@ public class RecipeDetailActivity extends BaseActivity {
     private TextView txtTimerDisplay;
     private Button btnStartTimer, btnResetTimer;
     private Button btnEditRecipe, btnOpenExternal, btnDeleteRecipe;
+    private Button btnAddToGroceryList, btnAddToMealPlan;
     private int servingCount = 2;
     private TextView txtServingCount;
     private Button btnDecreaseServings, btnIncreaseServings;
@@ -231,6 +234,8 @@ public class RecipeDetailActivity extends BaseActivity {
         btnEditRecipe = findViewById(R.id.btnEditRecipe);
         btnOpenExternal = findViewById(R.id.btnOpenExternal);
         btnDeleteRecipe = findViewById(R.id.btnDeleteRecipe);
+        btnAddToGroceryList = findViewById(R.id.btnAddToGroceryList);
+        btnAddToMealPlan = findViewById(R.id.btnAddToMealPlan);
 
         playerView = findViewById(R.id.playerView);
         webViewPlayer = findViewById(R.id.webViewPlayer);
@@ -320,6 +325,85 @@ public class RecipeDetailActivity extends BaseActivity {
         });
 
         btnDeleteRecipe.setOnClickListener(v -> confirmDeletion());
+
+        if (btnAddToGroceryList != null) {
+            btnAddToGroceryList.setOnClickListener(v -> addIngredientsToGroceryList());
+        }
+
+        if (btnAddToMealPlan != null) {
+            btnAddToMealPlan.setOnClickListener(v -> showAddToMealPlanDialog());
+        }
+    }
+
+    private void addIngredientsToGroceryList() {
+        if (currentRecipe == null || currentRecipe.getIngredients() == null || currentRecipe.getIngredients().trim().isEmpty()) {
+            Toast.makeText(this, "No ingredients to add", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String raw = currentRecipe.getIngredients();
+        String[] lines = raw.split("\n|,");
+        List<GroceryItemEntity> itemsToAdd = new ArrayList<>();
+
+        for (String line : lines) {
+            String clean = line.trim().replaceAll("^[•\\-\\*]\\s*", "");
+            if (!clean.isEmpty()) {
+                itemsToAdd.add(new GroceryItemEntity(clean, currentRecipe.getName()));
+            }
+        }
+
+        if (itemsToAdd.isEmpty()) {
+            Toast.makeText(this, "No valid ingredients found", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        new Thread(() -> {
+            AppDatabase database = AppDatabase.getInstance(getApplicationContext());
+            database.groceryDao().insertGroceryItems(itemsToAdd);
+            runOnUiThread(() -> {
+                Toast.makeText(this, "Added " + itemsToAdd.size() + " ingredients to Grocery List!", Toast.LENGTH_SHORT).show();
+            });
+        }).start();
+    }
+
+    private void showAddToMealPlanDialog() {
+        if (currentRecipe == null) return;
+
+        String[] days = new String[]{"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
+        String[] mealTypes = new String[]{"Breakfast", "Lunch", "Snacks", "Dinner"};
+
+        final int[] selectedDayIdx = {0};
+        final int[] selectedMealIdx = {0};
+
+        new AlertDialog.Builder(this)
+                .setTitle("Select Day of Week")
+                .setSingleChoiceItems(days, 0, (dialog, which) -> selectedDayIdx[0] = which)
+                .setPositiveButton("Next", (dialog, which) -> {
+                    String chosenDay = days[selectedDayIdx[0]];
+                    new AlertDialog.Builder(this)
+                            .setTitle("Select Meal Type for " + chosenDay)
+                            .setSingleChoiceItems(mealTypes, 0, (d2, w2) -> selectedMealIdx[0] = w2)
+                            .setPositiveButton("Save", (d2, w2) -> {
+                                String chosenMeal = mealTypes[selectedMealIdx[0]];
+                                saveMealPlan(chosenDay, chosenMeal);
+                            })
+                            .setNegativeButton("Cancel", null)
+                            .show();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void saveMealPlan(String day, String mealType) {
+        if (currentRecipe == null) return;
+        new Thread(() -> {
+            AppDatabase database = AppDatabase.getInstance(getApplicationContext());
+            MealPlanEntity plan = new MealPlanEntity(day, mealType, currentRecipe.getId(), currentRecipe.getName());
+            database.mealPlanDao().insertOrUpdateMealPlan(plan);
+            runOnUiThread(() -> {
+                Toast.makeText(this, "Planned " + currentRecipe.getName() + " for " + day + " (" + mealType + ")", Toast.LENGTH_LONG).show();
+            });
+        }).start();
     }
 
     private void confirmDeletion() {

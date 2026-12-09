@@ -8,8 +8,8 @@
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="modules">
           <set>
-            <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/app" />
+            <option value="D:/AndroidData/AndroidStudioProjects/Annapurna" />
+            <option value="D:/AndroidData/AndroidStudioProjects/Annapurna/app" />
           </set>
         </option>
       </GradleProjectSettings>

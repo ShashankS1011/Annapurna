@@ -346,11 +346,43 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
+                <!-- Grocery & Meal Plan Actions -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddToGroceryList"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:text="Add to Grocery List"
+                        android:textSize="12sp"
+                        app:backgroundTint="?attr/kitchenPrimary"
+                        app:cornerRadius="8dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddToMealPlan"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:text="Add to Meal Plan"
+                        android:textColor="?attr/kitchenPrimary"
+                        android:textSize="12sp"
+                        app:cornerRadius="8dp"
+                        app:strokeColor="?attr/kitchenPrimary" />
+                </LinearLayout>
+
                 <!-- Action Buttons Bar -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
+                    android:layout_marginTop="12dp"
                     android:orientation="horizontal">
 
                     <Button

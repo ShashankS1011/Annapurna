@@ -1,0 +1,34 @@
+package com.example.annapurna;
+
+import androidx.lifecycle.LiveData;
+import androidx.room.Dao;
+import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
+import androidx.room.Query;
+
+import java.util.List;
+
+@Dao
+public interface MealPlanDao {
+
+    @Query("SELECT * FROM meal_plans")
+    LiveData<List<MealPlanEntity>> getAllMealPlans();
+
+    @Query("SELECT * FROM meal_plans")
+    List<MealPlanEntity> getAllMealPlansList();
+
+    @Query("SELECT * FROM meal_plans WHERE dayOfWeek = :dayOfWeek")
+    List<MealPlanEntity> getMealPlansForDay(String dayOfWeek);
+
+    @Query("SELECT * FROM meal_plans WHERE dayOfWeek = :dayOfWeek AND mealType = :mealType LIMIT 1")
+    MealPlanEntity getMealPlan(String dayOfWeek, String mealType);
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    long insertOrUpdateMealPlan(MealPlanEntity mealPlan);
+
+    @Query("DELETE FROM meal_plans WHERE dayOfWeek = :dayOfWeek AND mealType = :mealType")
+    void deleteMealPlan(String dayOfWeek, String mealType);
+
+    @Query("DELETE FROM meal_plans")
+    void clearAllMealPlans();
+}

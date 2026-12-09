@@ -1,30 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M31,63.928c0,0 6.4,-11 12.1,-13.1c7.2,-2.6 26,-1.4 26,-1.4l38.1,38.1L107,108.928l-32,-1L31,63.928z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:endX="85.84757"
-                android:endY="92.4963"
-                android:startX="42.9492"
-                android:startY="49.59793"
-                android:type="linear">
-                <item
-                    android:color="#44000000"
-                    android:offset="0.0" />
-                <item
-                    android:color="#00000000"
-                    android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
-    </path>
+
+    <!-- Aromatic Steam Waves -->
     <path
-        android:fillColor="#FFFFFF"
-        android:fillType="nonZero"
-        android:pathData="M65.3,45.828l3.8,-6.6c0.2,-0.4 0.1,-0.9 -0.3,-1.1c-0.4,-0.2 -0.9,-0.1 -1.1,0.3l-3.9,6.7c-6.3,-2.8 -13.4,-2.8 -19.7,0l-3.9,-6.7c-0.2,-0.4 -0.7,-0.5 -1.1,-0.3C38.8,38.328 38.7,38.828 38.9,39.228l3.8,6.6C36.2,49.428 31.7,56.028 31,63.928h46C76.3,56.028 71.8,49.428 65.3,45.828zM43.4,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2c-0.3,-0.7 -0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C45.3,56.528 44.5,57.328 43.4,57.328L43.4,57.328zM64.6,57.328c-0.8,0 -1.5,-0.5 -1.8,-1.2s-0.1,-1.5 0.4,-2.1c0.5,-0.5 1.4,-0.7 2.1,-0.4c0.7,0.3 1.2,1 1.2,1.8C66.5,56.528 65.6,57.328 64.6,57.328L64.6,57.328z"
-        android:strokeWidth="1"
-        android:strokeColor="#00000000" />
+        android:fillColor="#00000000"
+        android:strokeColor="#FAF8F5"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M44,31 C42,25 47,23 45,18" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2A036"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:pathData="M54,29 C52,21 58,19 55,14" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FAF8F5"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M64,31 C62,25 67,23 65,18" />
+
+    <!-- Flared Top Rim (Outer Brass Lip) -->
+    <path
+        android:fillColor="#E2A036"
+        android:pathData="M54,34 C69.7,34 82.5,37 82.5,40.6 C82.5,44.2 69.7,47.2 54,47.2 C38.3,47.2 25.5,44.2 25.5,40.6 C25.5,37 38.3,34 54,34 Z" />
+
+    <!-- Inner Mouth Opening -->
+    <path
+        android:fillColor="#5C1D0F"
+        android:pathData="M54,35.1 C67.9,35.1 79.2,37.1 79.2,39.5 C79.2,41.9 67.9,43.9 54,43.9 C40.1,43.9 28.8,41.9 28.8,39.5 C28.8,37.1 40.1,35.1 54,35.1 Z" />
+
+    <!-- Neck Transition -->
+    <path
+        android:fillColor="#D48B28"
+        android:pathData="M28.8,40.6 C31,47.2 34.3,51.6 34.3,53.8 L73.7,53.8 C73.7,51.6 77,47.2 79.2,40.6 Z" />
+
+    <!-- Bulbous Pot Body -->
+    <path
+        android:fillColor="#E2A036"
+        android:pathData="M34.3,53.8 C18.9,58.2 16.7,82.4 36.5,91.2 C45.3,94.5 62.7,94.5 71.5,91.2 C91.3,82.4 89.1,58.2 73.7,53.8 Z" />
+
+    <!-- Body Accent Shading -->
+    <path
+        android:fillColor="#C47A1E"
+        android:pathData="M36.5,91.2 C45.3,94.5 62.7,94.5 71.5,91.2 C86.9,83.5 86.9,64.8 73.7,60.4 C64.9,72.5 43.1,72.5 34.3,60.4 C21.1,64.8 21.1,83.5 36.5,91.2 Z" />
+
+    <!-- Side Handles -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2A036"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="round"
+        android:pathData="M23.3,47.2 C16.7,47.2 16.7,56 25.5,56" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2A036"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="round"
+        android:pathData="M84.7,47.2 C91.3,47.2 91.3,56 82.5,56" />
+
+    <!-- Center Traditional Motif Outer Circle -->
+    <path
+        android:fillColor="#8C2D19"
+        android:pathData="M54,68.1 A4.4,4.4 0 1,1 54,76.9 A4.4,4.4 0 1,1 54,68.1 Z" />
+
+    <!-- Center Traditional Motif Inner Circle -->
+    <path
+        android:fillColor="#FAF8F5"
+        android:pathData="M54,70.3 A2.2,2.2 0 1,1 54,74.7 A2.2,2.2 0 1,1 54,70.3 Z" />
+
 </vector>

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
 
-Annapurna is a native Android application engineered to function as a digital recipe repository, weekly meal planner, pantry manager, and active kitchen assistant. The application provides an offline-first space to preserve family recipes, schedule daily meals, and generate automated grocery shopping lists.
+Annapurna is an enterprise-grade native Android application engineered to function as a permanent digital recipe vault, 7-day weekly meal planner, smart grocery manager, and active cooking assistant. Built with Java, Room Persistence Library, MVVM architecture, and Jetpack Media3, the application provides a privacy-first, offline-ready space to safeguard generational family recipes.
 
 ---
 
@@ -53,26 +53,72 @@ graph TD
 
 ## Key Product Features
 
-* **Weekly Meal Planner & Macro Analytics:** Plan breakfast, lunch, snacks, and dinner across all 7 days of the week (Monday through Sunday) with daily nutrition macro breakdown calculations (Calories, Protein, Carbs, Fats) and one-tap plan export.
-* **Automated Grocery Shopping List & Pantry Cross-Check:** Extract ingredients directly from saved recipes or weekly meal plans into a persistent Room database. Cross-check against your kitchen pantry inventory to automatically fulfill items you already own.
-* **Text-to-Speech Cooking Assistant:** Read step-by-step cooking instructions aloud with built-in voice playback controls for hands-free cooking in the kitchen.
-* **Today's Meals Home Screen App Widget:** Interactive launcher widget displaying daily scheduled meals (Breakfast, Lunch, Snacks, Dinner) directly on the Android home screen.
-* **Smart Web Recipe Importer:** Import recipe metadata and titles directly from web recipe links into your kitchen vault.
-* **Permanent Recipe Vault:** Store family recipes, ingredient measurements, secret cooking tips, prep times, and chef attributions in an offline-first local Room SQLite database.
-* **Smart Video Integration & Timestamp Resume:** Embed local videos, YouTube tutorials, or Instagram reels directly into recipes. The player preserves playback position automatically.
-* **Active Kitchen Assistance Mode:** Prevents screen sleep timeouts while viewing cooking instructions to assist hands-free cooking.
-* **Authentic Spice Theme Palettes:** Customize the interface with Material Design 3 themes inspired by spices: Kesar (Saffron), Tulsi (Green), Mitti (Terracotta), Masala (Crimson), and Haldi (Turmeric).
-* **Real-Time Search & Duration Filtering:** Instant search with dedicated filters including Quick Meals under 30 minutes.
+### 1. Weekly Meal Planner & Macro Analytics
+* **7-Day Planning Schedule:** Organize breakfast, lunch, snacks, and dinner across all 7 days of the week (Monday through Sunday) with interactive recipe selection dialogs.
+* **Daily Macro Summaries:** Calculate live daily totals for Calories (kcal), Protein (g), Carbs (g), and Fats (g) for all scheduled meals.
+* **One-Tap Schedule Sharing:** Format and share your entire 7-day meal plan via messaging apps or email.
+
+### 2. Automated Grocery Shopping List & Pantry Integration
+* **Automatic Ingredient Extraction:** Pull ingredient checklists directly from individual recipes or entire 7-day meal schedules.
+* **Pantry Cross-Checking:** Match shopping items against your local kitchen pantry inventory to auto-check ingredients you already own.
+* **Purchase Tracking & Management:** Interactive tick-off checkboxes with visual strikethroughs, completion progress bars, quick manual item addition, and clear actions.
+
+### 3. Active Kitchen Assistant & Hands-Free Tools
+* **Text-to-Speech Step Reader:** Built-in Android TextToSpeech engine reads step-by-step cooking instructions aloud with voice playback controls.
+* **Active Cooking Screen Mode:** Automatically prevents screen sleep timeouts during cooking to maintain visibility without touching the device.
+* **Built-in Cooking Timer:** Embedded digital stopwatch for precision timing of boiling, roasting, and simmering steps.
+
+### 4. Smart Video Integration & Web Recipe Importer
+* **Multi-Source Video Engine:** Supports local gallery videos, YouTube tutorials, and Instagram reels directly inside recipe detail views.
+* **Playback Position Memory:** Automatically saves and resumes your exact video timestamp when reopening recipes.
+* **Web URL Importer:** Fetch and pre-fill recipe titles and metadata directly from web recipe links.
+
+### 5. Custom Spice Theme Palettes
+* **5 Authentic Spice Themes:** Customize your interface with Material Design 3 themes inspired by Indian spices: Kesar (Saffron), Tulsi (Green), Mitti (Terracotta), Masala (Crimson), and Haldi (Turmeric).
+* **Dark & Light Mode Support:** Dynamic appearance mode toggling across Light, Dark, and System Default options.
+
+### 6. Today's Meals Home Screen App Widget
+* **Launcher Widget:** Launcher AppWidget showing today's scheduled breakfast, lunch, snacks, and dinner directly on the Android home screen.
 
 ---
 
 ## Architectural & Technical Specifications
 
-* **Language & SDK:** 100% Java, Android SDK (Min SDK 24, Target SDK 37).
-* **Architecture:** Model-View-ViewModel (MVVM) pattern enforcing separation of concerns and reactive LiveData state management.
-* **Database Engine:** Room Persistence Library (v5) with compile-time SQL query validation and asynchronous DAO interfaces.
-* **Media Engine:** Jetpack Media3 ExoPlayer integration with WebView video fallback.
-* **UI Framework:** Material Components (MD3) with dynamic day and night dark mode support.
+| Component | Specification / Library |
+| :--- | :--- |
+| **Language & SDK** | 100% Java, Android SDK (Min SDK 24, Target SDK 37) |
+| **Architecture** | Model-View-ViewModel (MVVM) with LiveData reactive state |
+| **Database Engine** | Room Persistence Library (Schema v5) with compile-time SQL validation |
+| **Media Player** | Jetpack Media3 ExoPlayer with hardware-accelerated video rendering |
+| **Networking** | Retrofit 2, OkHttp 4, Gson for API parsing and web extraction |
+| **Image Loading** | Glide 5 for image and video thumbnail rendering |
+| **UI Components** | Material Components 3 (MD3) with custom attribute-driven styling |
+
+---
+
+## Project Structure Overview
+
+```
+Annapurna/
+├── app/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/example/annapurna/
+│   │   │   │   ├── AppDatabase.java            # Room Database Configuration (v5)
+│   │   │   │   ├── RecipeEntity.java           # Recipe Data Model
+│   │   │   │   ├── MealPlanEntity.java         # 7-Day Meal Plan Data Model
+│   │   │   │   ├── GroceryItemEntity.java      # Shopping List Data Model
+│   │   │   │   ├── PantryItemEntity.java       # Pantry Inventory Model
+│   │   │   │   ├── MainActivity.java           # Main Dashboard & Recipe Vault
+│   │   │   │   ├── RecipeDetailActivity.java   # Recipe Details & TTS Reader
+│   │   │   │   ├── MealPlannerActivity.java    # 7-Day Weekly Meal Planner
+│   │   │   │   ├── GroceryListActivity.java    # Grocery Shopping List
+│   │   │   │   └── TodayMealWidgetProvider.java# Android Home Screen Launcher Widget
+│   │   │   └── res/                            # Layouts, Themes & Vector Assets
+│   └── build.gradle.kts                        # Module Gradle Configuration
+├── .github/workflows/                          # GitHub CI/CD & CodeQL Pipelines
+└── README.md                                   # Documentation
+```
 
 ---
 
@@ -102,4 +148,4 @@ cd Annapurna
 
 ## License
 
-This project is open-source software licensed under the MIT License. See the LICENSE file for details.
+This project is open-source software licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

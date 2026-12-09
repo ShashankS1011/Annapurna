@@ -11,7 +11,7 @@ Annapurna is a native Android application engineered to function as a digital re
 
 ## Download Latest Release
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v0.0.2-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download_APK-v2.0.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
 
 Download the production-ready APK directly from the official [GitHub Releases Page](https://github.com/ShashankS1011/Annapurna/releases/latest).
 
@@ -19,13 +19,13 @@ Download the production-ready APK directly from the official [GitHub Releases Pa
 
 ## Versioning Scheme
 
-This repository follows a reverse versioning notation structure formatted as PATCH.MINOR.MAJOR:
+This repository follows Semantic Versioning (SemVer) formatted as MAJOR.MINOR.PATCH:
 
-* Rightmost field represents Major Version updates.
+* Leftmost field represents Major Version updates.
 * Middle field represents Minor Version updates.
-* Leftmost field represents Patch Version updates.
+* Rightmost field represents Patch Version updates.
 
-Current Release Version: 0.0.2 (Major Version 2)
+Current Release Version: 2.0.0 (Major Version 2)
 
 ---
 

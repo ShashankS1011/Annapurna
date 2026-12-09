@@ -11,7 +11,7 @@ Annapurna is an enterprise-grade native Android application engineered to functi
 
 ## Download
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v2.1.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download_APK-v2.2.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
 
 ---
 

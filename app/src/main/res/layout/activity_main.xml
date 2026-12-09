@@ -83,18 +83,6 @@
                 android:padding="10dp"
                 android:src="@android:drawable/ic_menu_agenda"
                 app:tint="?attr/kitchenPrimary" />
-
-            <ImageView
-                android:id="@+id/btnSettings"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:contentDescription="Settings"
-                android:focusable="true"
-                android:padding="10dp"
-                android:src="@android:drawable/ic_menu_manage"
-                app:tint="?attr/kitchenPrimary" />
         </LinearLayout>
     </RelativeLayout>
 
@@ -265,7 +253,20 @@
 
     </LinearLayout>
 
-    <!-- Floating Action Button -->
+    <!-- Floating Settings Button (Bottom Left) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabSettings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="24dp"
+        android:contentDescription="Settings"
+        android:src="@android:drawable/ic_menu_manage"
+        app:backgroundTint="?attr/kitchenPrimary"
+        app:tint="?attr/kitchenBg" />
+
+    <!-- Floating Action Button (Bottom Right) -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAddRecipe"
         android:layout_width="wrap_content"

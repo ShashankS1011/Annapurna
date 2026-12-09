@@ -28,8 +28,7 @@ public class MainActivity extends BaseActivity {
     private RecyclerView rvRecipes;
     private LinearLayout layoutEmptyState;
     private MaterialButton btnEmptyAddRecipe;
-    private FloatingActionButton fabAddRecipe;
-    private ImageView btnSettings;
+    private FloatingActionButton fabAddRecipe, fabSettings;
 
     private RecipeAdapter recipeAdapter;
     private List<RecipeEntity> fullRecipeList = new ArrayList<>();
@@ -46,7 +45,7 @@ public class MainActivity extends BaseActivity {
         layoutEmptyState = findViewById(R.id.layoutEmptyState);
         btnEmptyAddRecipe = findViewById(R.id.btnEmptyAddRecipe);
         fabAddRecipe = findViewById(R.id.fabAddRecipe);
-        btnSettings = findViewById(R.id.btnSettings);
+        fabSettings = findViewById(R.id.fabSettings);
         ImageView btnGrocery = findViewById(R.id.btnGrocery);
         ImageView btnMealPlanner = findViewById(R.id.btnMealPlanner);
 
@@ -62,7 +61,9 @@ public class MainActivity extends BaseActivity {
         // Click listeners linked to AddRecipeActivity
         fabAddRecipe.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AddRecipeActivity.class)));
         btnEmptyAddRecipe.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AddRecipeActivity.class)));
-        btnSettings.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        if (fabSettings != null) {
+            fabSettings.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        }
         if (btnGrocery != null) {
             btnGrocery.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, GroceryListActivity.class)));
         }

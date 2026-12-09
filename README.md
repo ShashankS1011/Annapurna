@@ -9,23 +9,43 @@ Annapurna is a native Android application engineered to function as a digital re
 
 ---
 
-## Download Latest Release
+## Download
 
 [![Download APK](https://img.shields.io/badge/Download_APK-v2.0.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
 
-Download the production-ready APK directly from the official [GitHub Releases Page](https://github.com/ShashankS1011/Annapurna/releases/latest).
-
 ---
 
-## Versioning Scheme
+## Application Architecture
 
-This repository follows Semantic Versioning (SemVer) formatted as MAJOR.MINOR.PATCH:
+```mermaid
+graph TD
+    subgraph UI ["1. User Experience Layer (Android App Screens)"]
+        A["Recipe Vault & Search Screen"]
+        B["Weekly Meal Planner (7-Day Schedule)"]
+        C["Smart Grocery Shopping List"]
+    end
 
-* Leftmost field represents Major Version updates.
-* Middle field represents Minor Version updates.
-* Rightmost field represents Patch Version updates.
+    subgraph Logic ["2. App Logic Layer (MVVM & Data Engine)"]
+        D["Recipe Management ViewModel"]
+        E["Weekly Meal Planner Controller"]
+        F["Grocery List Auto-Aggregator"]
+    end
 
-Current Release Version: 2.0.0 (Major Version 2)
+    subgraph Storage ["3. Local Storage Layer (Offline-First)"]
+        G[("Room SQLite Database")]
+        H["Saved Recipes, Meal Schedules & Groceries"]
+    end
+
+    subgraph Media ["4. Cooking Assistant & Media Layer"]
+        I["Jetpack Media3 ExoPlayer Engine"]
+        J["YouTube & Instagram Video Integration"]
+        K["Active Kitchen Screen-Keep-Awake"]
+    end
+
+    UI --> Logic
+    Logic --> Storage
+    Logic --> Media
+```
 
 ---
 

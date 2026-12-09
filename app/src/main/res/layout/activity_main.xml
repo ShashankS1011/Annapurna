@@ -13,10 +13,12 @@
         android:padding="16dp">
 
         <LinearLayout
+            android:id="@+id/greetingContainer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
+            android:layout_toStartOf="@+id/actionContainer"
             android:orientation="vertical">
 
             <TextView
@@ -30,14 +32,15 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:alpha="0.7"
                 android:fontFamily="sans-serif"
                 android:text="@string/app_tagline"
                 android:textColor="?attr/kitchenTextMain"
-                android:textSize="13sp"
-                android:alpha="0.7" />
+                android:textSize="13sp" />
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/actionContainer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
@@ -47,36 +50,49 @@
 
             <ImageView
                 android:id="@+id/btnThemeToggle"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_marginEnd="12dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
                 android:contentDescription="Toggle Theme"
+                android:focusable="true"
+                android:padding="10dp"
                 android:src="@android:drawable/ic_menu_view"
                 app:tint="?attr/kitchenPrimary" />
 
             <ImageView
                 android:id="@+id/btnMealPlanner"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_marginEnd="12dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
                 android:contentDescription="Meal Planner"
+                android:focusable="true"
+                android:padding="10dp"
                 android:src="@android:drawable/ic_menu_today"
                 app:tint="?attr/kitchenPrimary" />
 
             <ImageView
                 android:id="@+id/btnGrocery"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_marginEnd="12dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
                 android:contentDescription="Grocery List"
+                android:focusable="true"
+                android:padding="10dp"
                 android:src="@android:drawable/ic_menu_agenda"
                 app:tint="?attr/kitchenPrimary" />
 
             <ImageView
                 android:id="@+id/btnSettings"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
                 android:contentDescription="Settings"
+                android:focusable="true"
+                android:padding="10dp"
                 android:src="@android:drawable/ic_menu_manage"
                 app:tint="?attr/kitchenPrimary" />
         </LinearLayout>

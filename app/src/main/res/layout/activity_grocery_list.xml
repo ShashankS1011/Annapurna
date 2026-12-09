@@ -20,9 +20,9 @@
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
+            android:contentDescription="@string/desc_back"
             android:padding="4dp"
-            android:src="@drawable/ic_search"
+            android:src="@android:drawable/ic_menu_revert"
             app:tint="@color/white" />
 
         <TextView
@@ -31,7 +31,7 @@
             android:layout_marginStart="16dp"
             android:layout_weight="1"
             android:fontFamily="sans-serif-bold"
-            android:text="Grocery Shopping List"
+            android:text="@string/title_grocery_list"
             android:textColor="@color/white"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -41,7 +41,7 @@
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Clear Purchased"
+            android:contentDescription="@string/desc_clear_purchased"
             android:padding="6dp"
             android:src="@android:drawable/ic_menu_delete"
             app:tint="@color/white" />
@@ -53,7 +53,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        app:cardBackgroundColor="?attr/kitchenBg"
+        app:cardBackgroundColor="@color/card_bg"
         app:cardCornerRadius="12dp"
         app:cardElevation="2dp"
         app:strokeColor="?attr/kitchenPrimary"
@@ -76,7 +76,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:fontFamily="sans-serif-medium"
-                    android:text="Shopping Progress"
+                    android:text="@string/label_shopping_progress"
                     android:textColor="?attr/kitchenTextMain"
                     android:textSize="14sp" />
 
@@ -85,7 +85,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-bold"
-                    android:text="0 of 0 items"
+                    android:text="0 of 0"
                     android:textColor="?attr/kitchenPrimary"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -96,7 +96,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="8dp"
                 android:layout_marginTop="8dp"
-                android:progressDrawable="@drawable/bg_category" />
+                android:progressTint="?attr/kitchenPrimary" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -116,8 +116,9 @@
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:background="@drawable/bg_search"
-            android:hint="Add custom item (e.g. Milk, Eggs)"
+            android:hint="@string/hint_add_grocery_item"
             android:imeOptions="actionDone"
+            android:importantForAutofill="no"
             android:inputType="textCapWords"
             android:paddingHorizontal="16dp"
             android:textColor="?attr/kitchenTextMain"
@@ -128,7 +129,9 @@
             android:id="@+id/btnAddGroceryItem"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
-            android:text="Add"
+            android:text="@string/action_add"
+            android:textColor="@color/white"
+            app:backgroundTint="?attr/kitchenPrimary"
             app:cornerRadius="8dp" />
     </LinearLayout>
 
@@ -140,11 +143,21 @@
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnManagePantry"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/action_manage_pantry"
+            android:textColor="?attr/kitchenPrimary"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCheckPantry"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Check Pantry"
+            android:layout_marginStart="4dp"
+            android:text="@string/action_check_pantry"
             android:textColor="?attr/kitchenPrimary"
             android:textSize="12sp" />
 
@@ -153,8 +166,8 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:text="Clear All"
+            android:layout_marginStart="4dp"
+            android:text="@string/action_clear_all"
             android:textColor="?attr/kitchenPrimary"
             android:textSize="12sp" />
     </LinearLayout>
@@ -183,7 +196,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
-            android:text="Your shopping list is empty."
+            android:text="@string/empty_grocery_title"
             android:textColor="?attr/kitchenTextMain"
             android:textSize="18sp" />
 
@@ -192,7 +205,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Add items manually above, or select recipes to automatically add ingredients."
+            android:text="@string/empty_grocery_subtitle"
             android:textColor="?attr/kitchenTextSecondary"
             android:textSize="14sp" />
     </LinearLayout>

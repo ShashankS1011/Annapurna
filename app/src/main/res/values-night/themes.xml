@@ -15,26 +15,31 @@
 
     <style name="Theme.Annapurna.Kesar" parent="Theme.Annapurna">
         <item name="kitchenPrimary">@color/kesar_accent</item>
+        <item name="kitchenAccent">@color/kesar_primary</item>
         <item name="kitchenBg">@color/kesar_bg_dark</item>
     </style>
 
     <style name="Theme.Annapurna.Tulsi" parent="Theme.Annapurna">
         <item name="kitchenPrimary">@color/tulsi_accent</item>
+        <item name="kitchenAccent">@color/tulsi_primary</item>
         <item name="kitchenBg">@color/tulsi_bg_dark</item>
     </style>
 
     <style name="Theme.Annapurna.Mitti" parent="Theme.Annapurna">
         <item name="kitchenPrimary">@color/mitti_accent</item>
+        <item name="kitchenAccent">@color/mitti_primary</item>
         <item name="kitchenBg">@color/mitti_bg_dark</item>
     </style>
 
     <style name="Theme.Annapurna.Masala" parent="Theme.Annapurna">
         <item name="kitchenPrimary">@color/masala_accent</item>
+        <item name="kitchenAccent">@color/masala_primary</item>
         <item name="kitchenBg">@color/masala_bg_dark</item>
     </style>
 
     <style name="Theme.Annapurna.Haldi" parent="Theme.Annapurna">
         <item name="kitchenPrimary">@color/haldi_accent</item>
+        <item name="kitchenAccent">@color/haldi_primary</item>
         <item name="kitchenBg">@color/haldi_bg_dark</item>
     </style>
 

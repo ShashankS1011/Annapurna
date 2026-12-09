@@ -3,16 +3,24 @@ package com.example.annapurna;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.TypedValue;
+
+import androidx.annotation.AttrRes;
+import androidx.annotation.ColorInt;
 import androidx.appcompat.app.AppCompatDelegate;
 
 /**
- * Utility helper to manage theme and appearance settings across the app.
+ * Utility helper to manage appearance (Light/Dark/System), Kitchen Themes,
+ * and shared preference keys consistently across the entire app.
  */
 public class ThemeHelper {
 
-    private static final String PREF_NAME = "annapurna_settings";
+    public static final String PREF_NAME = "AnnapurnaPrefs";
+    private static final String LEGACY_PREF_NAME = "annapurna_settings";
+
     public static final String KEY_APPEARANCE = "key_appearance";
-    public static final String KEY_KITCHEN_THEME = "key_kitchen_theme";
+    public static final String KEY_THEME = "selected_theme";
+    public static final String KEY_COOKING_MODE = "cooking_mode";
 
     public static final int APPEARANCE_LIGHT = 0;
     public static final int APPEARANCE_DARK = 1;
@@ -24,12 +32,12 @@ public class ThemeHelper {
     public static final String THEME_MASALA = "Masala";
     public static final String THEME_HALDI = "Haldi";
 
-    private static SharedPreferences getPrefs(Context context) {
+    public static SharedPreferences getPrefs(Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
 
     public static void applySavedAppearance(Context context) {
-        int mode = getPrefs(context).getInt(KEY_APPEARANCE, APPEARANCE_SYSTEM);
+        int mode = getSavedAppearance(context);
         switch (mode) {
             case APPEARANCE_LIGHT:
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
@@ -76,14 +84,42 @@ public class ThemeHelper {
     }
 
     public static int getSavedAppearance(Context context) {
-        return getPrefs(context).getInt(KEY_APPEARANCE, APPEARANCE_SYSTEM);
+        SharedPreferences prefs = getPrefs(context);
+        if (prefs.contains(KEY_APPEARANCE)) {
+            return prefs.getInt(KEY_APPEARANCE, APPEARANCE_SYSTEM);
+        }
+        // Migrate legacy key if present
+        SharedPreferences legacy = context.getSharedPreferences(LEGACY_PREF_NAME, Context.MODE_PRIVATE);
+        if (legacy.contains(KEY_APPEARANCE)) {
+            int legacyVal = legacy.getInt(KEY_APPEARANCE, APPEARANCE_SYSTEM);
+            prefs.edit().putInt(KEY_APPEARANCE, legacyVal).apply();
+            return legacyVal;
+        }
+        return APPEARANCE_SYSTEM;
     }
 
     public static void saveKitchenTheme(Context context, String themeName) {
-        getPrefs(context).edit().putString(KEY_KITCHEN_THEME, themeName).apply();
+        getPrefs(context).edit().putString(KEY_THEME, themeName).apply();
     }
 
     public static String getSavedKitchenTheme(Context context) {
-        return getPrefs(context).getString(KEY_KITCHEN_THEME, THEME_KESAR);
+        return getPrefs(context).getString(KEY_THEME, THEME_KESAR);
+    }
+
+    public static boolean isCookingModeEnabled(Context context) {
+        return getPrefs(context).getBoolean(KEY_COOKING_MODE, true);
+    }
+
+    public static void setCookingModeEnabled(Context context, boolean enabled) {
+        getPrefs(context).edit().putBoolean(KEY_COOKING_MODE, enabled).apply();
+    }
+
+    @ColorInt
+    public static int resolveColorAttr(Context context, @AttrRes int attrResId) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(attrResId, typedValue, true)) {
+            return typedValue.data;
+        }
+        return 0;
     }
 }

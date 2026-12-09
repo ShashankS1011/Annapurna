@@ -9,11 +9,14 @@ public class LinkParserUtil {
     public static final String SOURCE_YOUTUBE = "YOUTUBE";
     public static final String SOURCE_INSTAGRAM = "INSTAGRAM";
 
+    private static final Pattern URL_PATTERN = Pattern.compile("(https?://\\S+)");
+    private static final Pattern YOUTUBE_ID_PATTERN = Pattern.compile("(?<=watch\\?v=|/videos/|embed/|youtu\\.be/|/shorts/|&v=)[^#&?]*");
+    private static final Pattern SAFE_YOUTUBE_ID = Pattern.compile("^[A-Za-z0-9_-]{1,20}$");
+
     // Extract raw HTTP/HTTPS URL from text shared by external apps
     public static String extractUrl(String text) {
         if (text == null) return "";
-        Pattern pattern = Pattern.compile("(https?://\\S+)");
-        Matcher matcher = pattern.matcher(text);
+        Matcher matcher = URL_PATTERN.matcher(text);
         if (matcher.find()) {
             return matcher.group(1);
         }
@@ -37,32 +40,44 @@ public class LinkParserUtil {
     // Extract YouTube video ID from standard URLs, short links, or Shorts
     public static String extractYouTubeId(String url) {
         if (url == null) return null;
-        String pattern = "(?<=watch\\?v=|/videos/|embed\\/|youtu.be\\/|/shorts/|\\&v=)[^#\\&\\?]*";
-        Pattern compiledPattern = Pattern.compile(pattern);
-        Matcher matcher = compiledPattern.matcher(url);
+        Matcher matcher = YOUTUBE_ID_PATTERN.matcher(url);
         if (matcher.find()) {
-            return matcher.group();
+            String id = matcher.group();
+            if (SAFE_YOUTUBE_ID.matcher(id).matches()) {
+                return id;
+            }
         }
         return null;
     }
 
     // Build HQ YouTube thumbnail image URL
     public static String getYouTubeThumbnailUrl(String videoId) {
-        if (videoId == null || videoId.isEmpty()) return null;
+        if (videoId == null || !SAFE_YOUTUBE_ID.matcher(videoId).matches()) return null;
         return "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
     }
 
-    // Format HTML for embedding YouTube in WebView
+    // Format responsive HTML for embedding YouTube in WebView
     public static String getYouTubeEmbedHtml(String videoId) {
-        return "<html><body style='margin:0;padding:0;background-color:black;'>" +
-                "<iframe width='100%' height='100%' src='https://www.youtube.com/embed/" + videoId +
-                "?autoplay=1&modestbranding=1&rel=0' frameborder='0' allowfullscreen></iframe>" +
-                "</body></html>";
+        String safeId = (videoId != null && SAFE_YOUTUBE_ID.matcher(videoId).matches()) ? videoId : "";
+        return "<!DOCTYPE html><html><head>" +
+                "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">" +
+                "<style>body{margin:0;padding:0;background-color:#000000;} .iframe-container{position:relative;width:100%;padding-top:56.25%;} .iframe-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}</style>" +
+                "</head><body>" +
+                "<div class=\"iframe-container\">" +
+                "<iframe src=\"https://www.youtube-nocookie.com/embed/" + safeId +
+                "?playsinline=1&enablejsapi=1&rel=0&fs=1&autoplay=0\" " +
+                "allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen\" " +
+                "allowfullscreen></iframe>" +
+                "</div></body></html>";
     }
 
     // Format HTML for embedding Instagram Reels in WebView
     public static String getInstagramEmbedHtml(String url) {
-        String cleanUrl = url.endsWith("/") ? url : url + "/";
+        if (url == null) return "";
+        String cleanUrl = url.trim().replaceAll("[\"'>\\s]", "");
+        if (!cleanUrl.endsWith("/")) {
+            cleanUrl = cleanUrl + "/";
+        }
         return "<html><body style='margin:0;padding:0;background-color:black;display:flex;justify-content:center;align-items:center;'>" +
                 "<iframe src='" + cleanUrl + "embed' width='100%' height='100%' frameborder='0' scrolling='no'></iframe>" +
                 "</body></html>";

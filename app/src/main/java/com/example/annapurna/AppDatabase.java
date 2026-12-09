@@ -6,7 +6,11 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
-@Database(entities = {RecipeEntity.class, GroceryItemEntity.class, MealPlanEntity.class, PantryItemEntity.class}, version = 5, exportSchema = false)
+@Database(
+        entities = {RecipeEntity.class, GroceryItemEntity.class, MealPlanEntity.class, PantryItemEntity.class},
+        version = 5,
+        exportSchema = true
+)
 public abstract class AppDatabase extends RoomDatabase {
 
     public abstract RecipeDao recipeDao();
@@ -25,7 +29,8 @@ public abstract class AppDatabase extends RoomDatabase {
                                     AppDatabase.class,
                                     "annapurna_database"
                             )
-                            .fallbackToDestructiveMigration()
+                            // Allow destructive upgrade only from legacy dev schemas 1..4; future v6+ must supply explicit Migrations
+                            .fallbackToDestructiveMigrationFrom(true, 1, 2, 3, 4)
                             .build();
                 }
             }

@@ -3,13 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212">
+    android:background="?attr/kitchenBg">
 
     <!-- Top Navigation Bar -->
     <RelativeLayout
         android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="56dp"
+        android:background="?attr/kitchenPrimary"
         android:paddingHorizontal="16dp">
 
         <ImageView
@@ -17,8 +18,11 @@
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_back"
+            android:padding="4dp"
             android:src="@android:drawable/ic_menu_revert"
-            app:tint="#FFFFFF" />
+            app:tint="@color/white" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -32,6 +36,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_favorite"
                 android:src="@android:drawable/btn_star_big_off" />
 
             <ImageButton
@@ -39,8 +44,9 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/desc_share"
                 android:src="@android:drawable/ic_menu_share"
-                app:tint="#FFFFFF" />
+                app:tint="@color/white" />
         </LinearLayout>
     </RelativeLayout>
 
@@ -56,9 +62,10 @@
 
             <!-- Video Player Area -->
             <FrameLayout
+                android:id="@+id/videoContainer"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
-                android:background="#000000">
+                android:background="@color/black">
 
                 <androidx.media3.ui.PlayerView
                     android:id="@+id/playerView"
@@ -88,7 +95,10 @@
                         android:id="@+id/txtDetailTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="#FFFFFF"
+                        android:layout_alignParentStart="true"
+                        android:layout_toStartOf="@id/txtDetailCategory"
+                        android:layout_marginEnd="8dp"
+                        android:textColor="?attr/kitchenTextMain"
                         android:textSize="22sp"
                         android:textStyle="bold" />
 
@@ -98,7 +108,7 @@
                         android:layout_height="wrap_content"
                         android:layout_below="@id/txtDetailTitle"
                         android:layout_marginTop="4dp"
-                        android:textColor="#AAAAAA"
+                        android:textColor="?attr/kitchenTextSecondary"
                         android:textSize="14sp" />
 
                     <TextView
@@ -106,22 +116,36 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:background="#333333"
+                        android:background="@drawable/bg_category"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/white"
                         android:textSize="12sp" />
                 </RelativeLayout>
 
+                <!-- Prep / Cook Time & Difficulty Metadata -->
+                <TextView
+                    android:id="@+id/txtDetailMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="?attr/kitchenPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
                 <!-- Mom's Secret Tip Card -->
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardSecretTip"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:visibility="gone"
-                    app:cardBackgroundColor="#2A2415"
-                    app:cardCornerRadius="10dp">
+                    app:cardBackgroundColor="@color/moms_secret_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="@color/moms_secret_border"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -132,8 +156,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="💡 Mom's Secret Tip"
-                            android:textColor="#FFC107"
+                            android:text="@string/label_moms_secret_tip"
+                            android:textColor="?attr/kitchenPrimary"
                             android:textStyle="bold" />
 
                         <TextView
@@ -141,20 +165,23 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:textColor="#EEEEEE"
+                            android:textColor="?attr/kitchenTextMain"
                             android:textSize="14sp" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- Nutrition Information Card -->
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardNutrition"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:visibility="gone"
-                    app:cardBackgroundColor="#1E1E1E"
-                    app:cardCornerRadius="10dp">
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="?attr/kitchenPrimary"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -165,8 +192,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="🥗 Nutritional Info (per serving)"
-                            android:textColor="#4CAF50"
+                            android:text="@string/label_nutrition_info"
+                            android:textColor="@color/success"
                             android:textStyle="bold" />
 
                         <TextView
@@ -174,18 +201,21 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:textColor="#EEEEEE"
+                            android:textColor="?attr/kitchenTextMain"
                             android:textSize="14sp" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- Cooking Timer Widget -->
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    app:cardBackgroundColor="#1E1E1E"
-                    app:cardCornerRadius="10dp">
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="?attr/kitchenPrimary"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -199,8 +229,8 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="⏱️ Cooking Timer: 00:00"
-                            android:textColor="#FFFFFF"
+                            android:text="@string/timer_initial"
+                            android:textColor="?attr/kitchenTextMain"
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
@@ -209,71 +239,86 @@
                             style="?android:attr/borderlessButtonStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Start"
-                            android:textColor="#FF9800" />
+                            android:text="@string/action_start"
+                            android:textColor="?attr/kitchenPrimary" />
 
                         <Button
                             android:id="@+id/btnResetTimer"
                             style="?android:attr/borderlessButtonStyle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Reset"
-                            android:textColor="#888888" />
+                            android:text="@string/action_reset"
+                            android:textColor="?attr/kitchenTextSecondary" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- Serving Size Scaler Container -->
-                <LinearLayout
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/layoutServingScaler"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:background="#1E1E1E"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="12dp">
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="?attr/kitchenPrimary"
+                    app:strokeWidth="1dp">
 
-                    <TextView
-                        android:layout_width="0dp"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Serving Size:"
-                        android:textColor="#FFFFFF"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
 
-                    <Button
-                        android:id="@+id/btnDecreaseServings"
-                        style="?android:attr/borderlessButtonStyle"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:background="#333333"
-                        android:text="-"
-                        android:textColor="#FFFFFF"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/label_serving_size"
+                            android:textColor="?attr/kitchenTextMain"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/txtServingCount"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:paddingHorizontal="12dp"
-                        android:text="2 Servings"
-                        android:textColor="#FF9800"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDecreaseServings"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:padding="0dp"
+                            android:text="-"
+                            android:textColor="?attr/kitchenPrimary"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            app:strokeColor="?attr/kitchenPrimary" />
 
-                    <Button
-                        android:id="@+id/btnIncreaseServings"
-                        style="?android:attr/borderlessButtonStyle"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:background="#333333"
-                        android:text="+"
-                        android:textColor="#FFFFFF"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                        <TextView
+                            android:id="@+id/txtServingCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="12dp"
+                            android:text="2 Servings"
+                            android:textColor="?attr/kitchenPrimary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnIncreaseServings"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:padding="0dp"
+                            android:text="+"
+                            android:textColor="?attr/kitchenPrimary"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            app:strokeColor="?attr/kitchenPrimary" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- Ingredients Checklist -->
                 <TextView
@@ -281,8 +326,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="Ingredients Checklist"
-                    android:textColor="#FFFFFF"
+                    android:text="@string/label_ingredients_checklist"
+                    android:textColor="?attr/kitchenTextMain"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -306,8 +351,8 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Step-by-Step Instructions"
-                        android:textColor="#FFFFFF"
+                        android:text="@string/label_instructions"
+                        android:textColor="?attr/kitchenTextMain"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -316,7 +361,7 @@
                         style="@style/Widget.MaterialComponents.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Read Aloud"
+                        android:text="@string/action_read_aloud"
                         android:textColor="?attr/kitchenPrimary"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -327,18 +372,21 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:lineSpacingExtra="4dp"
-                    android:textColor="#DDDDDD"
+                    android:textColor="?attr/kitchenTextMain"
                     android:textSize="14sp" />
 
                 <!-- Additional Cooking Notes Card -->
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.card.MaterialCardView
                     android:id="@+id/cardNotes"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:visibility="gone"
-                    app:cardBackgroundColor="#1E1E1E"
-                    app:cardCornerRadius="10dp">
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="1dp"
+                    app:strokeColor="?attr/kitchenPrimary"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -349,8 +397,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="📝 Additional Notes"
-                            android:textColor="#4CAF50"
+                            android:text="@string/label_additional_notes"
+                            android:textColor="@color/success"
                             android:textStyle="bold" />
 
                         <TextView
@@ -358,10 +406,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:textColor="#EEEEEE"
+                            android:textColor="?attr/kitchenTextMain"
                             android:textSize="14sp" />
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- Grocery & Meal Plan Actions -->
                 <LinearLayout
@@ -374,9 +422,10 @@
                         android:id="@+id/btnAddToGroceryList"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginEnd="4dp"
-                        android:text="Add to Grocery List"
+                        android:layout_weight="1"
+                        android:text="@string/action_add_to_grocery_list"
+                        android:textColor="@color/white"
                         android:textSize="12sp"
                         app:backgroundTint="?attr/kitchenPrimary"
                         app:cornerRadius="8dp" />
@@ -386,9 +435,9 @@
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginStart="4dp"
-                        android:text="Add to Meal Plan"
+                        android:layout_weight="1"
+                        android:text="@string/action_add_to_meal_plan"
                         android:textColor="?attr/kitchenPrimary"
                         android:textSize="12sp"
                         app:cornerRadius="8dp"
@@ -402,34 +451,35 @@
                     android:layout_marginTop="12dp"
                     android:orientation="horizontal">
 
-                    <Button
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnEditRecipe"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
                         android:layout_marginEnd="4dp"
-                        android:backgroundTint="#333333"
-                        android:text="Edit"
-                        android:textColor="#FFFFFF" />
+                        android:layout_weight="1"
+                        android:text="@string/action_edit"
+                        android:textColor="?attr/kitchenPrimary"
+                        app:strokeColor="?attr/kitchenPrimary" />
 
-                    <Button
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnOpenExternal"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1.5"
                         android:layout_marginEnd="4dp"
-                        android:backgroundTint="#FF9800"
-                        android:text="Open Link"
-                        android:textColor="#FFFFFF" />
+                        android:layout_weight="1.5"
+                        android:text="@string/action_open_link"
+                        android:textColor="@color/white"
+                        app:backgroundTint="?attr/kitchenPrimary" />
 
-                    <Button
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnDeleteRecipe"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:backgroundTint="#D32F2F"
-                        android:text="Delete"
-                        android:textColor="#FFFFFF" />
+                        android:text="@string/action_delete"
+                        android:textColor="@color/white"
+                        app:backgroundTint="@color/error" />
                 </LinearLayout>
 
             </LinearLayout>

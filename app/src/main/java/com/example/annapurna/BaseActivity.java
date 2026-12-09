@@ -1,63 +1,81 @@
 package com.example.annapurna;
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
-    private static final String PREFS_NAME = "AnnapurnaPrefs";
-    private static final String KEY_THEME = "selected_theme";
-
     private String currentAppliedTheme;
+    private int currentAppliedAppearance;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        // Read theme before super.onCreate()
-        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        currentAppliedTheme = prefs.getString(KEY_THEME, "Kesar");
+        currentAppliedAppearance = ThemeHelper.getSavedAppearance(this);
+        currentAppliedTheme = ThemeHelper.getSavedKitchenTheme(this);
 
-        // Apply theme attributes BEFORE view inflation
-        applyKitchenTheme(currentAppliedTheme);
+        // Apply appearance and kitchen theme BEFORE view inflation
+        ThemeHelper.applySavedAppearance(this);
+        ThemeHelper.applyKitchenTheme(this);
 
         super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    public void setContentView(int layoutResID) {
+        super.setContentView(layoutResID);
+        applyWindowInsetsToRoot();
+    }
+
+    @Override
+    public void setContentView(View view) {
+        super.setContentView(view);
+        applyWindowInsetsToRoot();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
 
-        // Re-check theme in case it was modified in Settings Activity
-        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        String activeTheme = prefs.getString(KEY_THEME, "Kesar");
+        String activeTheme = ThemeHelper.getSavedKitchenTheme(this);
+        int activeAppearance = ThemeHelper.getSavedAppearance(this);
 
-        // Force-recreate activity if theme was updated on another screen
-        if (!activeTheme.equals(currentAppliedTheme)) {
+        if (!activeTheme.equals(currentAppliedTheme) || activeAppearance != currentAppliedAppearance) {
             currentAppliedTheme = activeTheme;
+            currentAppliedAppearance = activeAppearance;
             recreate();
         }
     }
 
-    private void applyKitchenTheme(String theme) {
-        switch (theme) {
-            case "Tulsi":
-                setTheme(R.style.Theme_Annapurna_Tulsi);
-                break;
-            case "Mitti":
-                setTheme(R.style.Theme_Annapurna_Mitti);
-                break;
-            case "Masala":
-                setTheme(R.style.Theme_Annapurna_Masala);
-                break;
-            case "Haldi":
-                setTheme(R.style.Theme_Annapurna_Haldi);
-                break;
-            case "Kesar":
-            default:
-                setTheme(R.style.Theme_Annapurna_Kesar);
-                break;
-        }
+    /**
+     * Ensures content stays clear of system status and navigation bars on Android 15+ (edge-to-edge).
+     */
+    protected void applyWindowInsetsToRoot() {
+        ViewGroup content = findViewById(android.R.id.content);
+        if (content == null || content.getChildCount() == 0) return;
+        View root = content.getChildAt(0);
+        final int initialLeft = root.getPaddingLeft();
+        final int initialTop = root.getPaddingTop();
+        final int initialRight = root.getPaddingRight();
+        final int initialBottom = root.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+            );
+            v.setPadding(
+                    initialLeft + bars.left,
+                    initialTop + bars.top,
+                    initialRight + bars.right,
+                    initialBottom + bars.bottom
+            );
+            return WindowInsetsCompat.CONSUMED;
+        });
     }
 }

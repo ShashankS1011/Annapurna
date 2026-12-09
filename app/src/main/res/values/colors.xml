@@ -28,6 +28,12 @@
     <color name="text_muted_dark">#AAAAAA</color>
 
     <!-- Kesar (Saffron Orange) -->
+    <color name="kesar">#E65100</color>
+    <color name="tulsi">#2E7D32</color>
+    <color name="mitti">#5D4037</color>
+    <color name="masala">#C62828</color>
+    <color name="haldi">#F57F17</color>
+
     <color name="kesar_primary">#E65100</color>
     <color name="kesar_primary_dark">#BF360C</color>
     <color name="kesar_accent">#FF9800</color>

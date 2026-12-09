@@ -1,11 +1,9 @@
 package com.example.annapurna;
 
-import android.content.SharedPreferences;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ImageView;
-import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Toast;
 
@@ -16,27 +14,14 @@ import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
 
 public class SettingsActivity extends BaseActivity {
 
-    private static final String PREFS_NAME = "AnnapurnaPrefs";
-    private static final String KEY_THEME = "selected_theme";
-    private static final String KEY_COOKING_MODE = "cooking_mode";
-
     private RadioGroup rgThemes;
-    private RadioButton rbKesar, rbTulsi, rbMitti, rbMasala, rbHaldi;
-    private SwitchMaterial switchCookingMode;
-    private MaterialButton btnExportJson, btnImportJson, btnClearData, btnAboutUs;
-    private ImageView btnBack;
+    private ExecutorService diskExecutor;
 
     private final ActivityResultLauncher<String> createJsonLauncher =
             registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"), uri -> {
@@ -53,101 +38,69 @@ public class SettingsActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
 
-        btnBack = findViewById(R.id.btnBack);
+        diskExecutor = ((AnnapurnaApp) getApplication()).getDiskIOExecutor();
+
+        ImageView btnBack = findViewById(R.id.btnBack);
         rgThemes = findViewById(R.id.rgThemes);
-        rbKesar = findViewById(R.id.rbKesar);
-        rbTulsi = findViewById(R.id.rbTulsi);
-        rbMitti = findViewById(R.id.rbMitti);
-        rbMasala = findViewById(R.id.rbMasala);
-        rbHaldi = findViewById(R.id.rbHaldi);
-        switchCookingMode = findViewById(R.id.switchCookingMode);
-        btnExportJson = findViewById(R.id.btnExportJson);
-        btnImportJson = findViewById(R.id.btnImportJson);
-        btnClearData = findViewById(R.id.btnClearData);
-        btnAboutUs = findViewById(R.id.btnAboutUs);
+        SwitchMaterial switchCookingMode = findViewById(R.id.switchCookingMode);
+        MaterialButton btnExportJson = findViewById(R.id.btnExportJson);
+        MaterialButton btnImportJson = findViewById(R.id.btnImportJson);
+        MaterialButton btnClearData = findViewById(R.id.btnClearData);
+        MaterialButton btnAboutUs = findViewById(R.id.btnAboutUs);
 
         btnBack.setOnClickListener(v -> finish());
 
-        // Pre-select current active theme radio option
         setSelectedThemeRadio();
 
-        // RadioGroup check listener for single theme selection
         rgThemes.setOnCheckedChangeListener((group, checkedId) -> {
-            String selectedTheme = "Kesar";
+            String selectedTheme = ThemeHelper.THEME_KESAR;
 
-            if (checkedId == R.id.rbTulsi) selectedTheme = "Tulsi";
-            else if (checkedId == R.id.rbMitti) selectedTheme = "Mitti";
-            else if (checkedId == R.id.rbMasala) selectedTheme = "Masala";
-            else if (checkedId == R.id.rbHaldi) selectedTheme = "Haldi";
+            if (checkedId == R.id.rbTulsi) selectedTheme = ThemeHelper.THEME_TULSI;
+            else if (checkedId == R.id.rbMitti) selectedTheme = ThemeHelper.THEME_MITTI;
+            else if (checkedId == R.id.rbMasala) selectedTheme = ThemeHelper.THEME_MASALA;
+            else if (checkedId == R.id.rbHaldi) selectedTheme = ThemeHelper.THEME_HALDI;
 
-            SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-            String currentTheme = prefs.getString(KEY_THEME, "Kesar");
-
+            String currentTheme = ThemeHelper.getSavedKitchenTheme(this);
             if (!currentTheme.equals(selectedTheme)) {
-                prefs.edit().putString(KEY_THEME, selectedTheme).apply();
+                ThemeHelper.saveKitchenTheme(this, selectedTheme);
                 recreate();
             }
         });
 
-        // Cooking Mode Switcher Setup
-        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        switchCookingMode.setChecked(prefs.getBoolean(KEY_COOKING_MODE, true));
+        switchCookingMode.setChecked(ThemeHelper.isCookingModeEnabled(this));
         switchCookingMode.setOnCheckedChangeListener((btn, isChecked) ->
-                prefs.edit().putBoolean(KEY_COOKING_MODE, isChecked).apply()
+                ThemeHelper.setCookingModeEnabled(this, isChecked)
         );
 
-        // Data Management Action Listeners
         btnExportJson.setOnClickListener(v -> createJsonLauncher.launch("Annapurna_Recipes_Backup.json"));
         btnImportJson.setOnClickListener(v -> openJsonLauncher.launch(new String[]{"application/json"}));
         btnClearData.setOnClickListener(v -> showSelectiveDeleteDialog());
-
-        // About Us Listener
-        btnAboutUs.setOnClickListener(v -> showAboutUsDialog());
+        btnAboutUs.setOnClickListener(v -> startActivity(new Intent(SettingsActivity.this, AboutActivity.class)));
     }
 
     private void setSelectedThemeRadio() {
-        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        String theme = prefs.getString(KEY_THEME, "Kesar");
+        String theme = ThemeHelper.getSavedKitchenTheme(this);
 
         int activeRadioId = R.id.rbKesar;
-        if ("Tulsi".equals(theme)) activeRadioId = R.id.rbTulsi;
-        else if ("Mitti".equals(theme)) activeRadioId = R.id.rbMitti;
-        else if ("Masala".equals(theme)) activeRadioId = R.id.rbMasala;
-        else if ("Haldi".equals(theme)) activeRadioId = R.id.rbHaldi;
+        if (ThemeHelper.THEME_TULSI.equals(theme)) activeRadioId = R.id.rbTulsi;
+        else if (ThemeHelper.THEME_MITTI.equals(theme)) activeRadioId = R.id.rbMitti;
+        else if (ThemeHelper.THEME_MASALA.equals(theme)) activeRadioId = R.id.rbMasala;
+        else if (ThemeHelper.THEME_HALDI.equals(theme)) activeRadioId = R.id.rbHaldi;
 
         rgThemes.check(activeRadioId);
     }
 
-    /**
-     * Displays a custom-styled Material card dialog for About Annapurna.
-     */
-    private void showAboutUsDialog() {
-        View dialogView = getLayoutInflater().inflate(R.layout.dialog_about_us, null);
-
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setView(dialogView)
-                .create();
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        }
-
-        MaterialButton btnClose = dialogView.findViewById(R.id.btnCloseAbout);
-        btnClose.setOnClickListener(v -> dialog.dismiss());
-
-        dialog.show();
-    }
-
-    /**
-     * Opens a multi-choice checkbox dialog allowing selective recipe deletion.
-     */
     private void showSelectiveDeleteDialog() {
-        new Thread(() -> {
+        diskExecutor.execute(() -> {
             AppDatabase db = AppDatabase.getInstance(getApplicationContext());
             List<RecipeEntity> recipeList = db.recipeDao().getAllRecipesList();
 
             if (recipeList == null || recipeList.isEmpty()) {
-                runOnUiThread(() -> Toast.makeText(this, "No recipes found to delete.", Toast.LENGTH_SHORT).show());
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.toast_no_recipes_to_delete, Toast.LENGTH_SHORT).show();
+                    }
+                });
                 return;
             }
 
@@ -160,12 +113,12 @@ public class SettingsActivity extends BaseActivity {
             }
 
             runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
                 new AlertDialog.Builder(this)
-                        .setTitle("Select Recipes to Delete")
-                        .setMultiChoiceItems(recipeTitles, checkedItems, (dialog, which, isChecked) -> {
-                            checkedItems[which] = isChecked;
-                        })
-                        .setPositiveButton("Delete Selected", (dialog, which) -> {
+                        .setTitle(R.string.dialog_delete_selected_title)
+                        .setMultiChoiceItems(recipeTitles, checkedItems, (dialog, which, isChecked) ->
+                                checkedItems[which] = isChecked)
+                        .setPositiveButton(R.string.action_delete_selected, (dialog, which) -> {
                             List<Integer> idsToDelete = new ArrayList<>();
                             for (int i = 0; i < checkedItems.length; i++) {
                                 if (checkedItems[i]) {
@@ -175,97 +128,74 @@ public class SettingsActivity extends BaseActivity {
                             if (!idsToDelete.isEmpty()) {
                                 deleteSelectedRecipes(idsToDelete);
                             } else {
-                                Toast.makeText(this, "No recipes selected.", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(this, R.string.toast_no_recipes_selected, Toast.LENGTH_SHORT).show();
                             }
                         })
-                        .setNegativeButton("Cancel", null)
+                        .setNegativeButton(R.string.action_cancel, null)
                         .show();
             });
-        }).start();
+        });
     }
 
     private void deleteSelectedRecipes(List<Integer> recipeIds) {
-        new Thread(() -> {
+        diskExecutor.execute(() -> {
             try {
                 AppDatabase db = AppDatabase.getInstance(getApplicationContext());
                 db.recipeDao().deleteRecipesByIds(recipeIds);
-                runOnUiThread(() -> Toast.makeText(this, recipeIds.size() + " recipe(s) deleted successfully!", Toast.LENGTH_SHORT).show());
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this,
+                                getString(R.string.toast_recipes_deleted_count, recipeIds.size()),
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
             } catch (Exception e) {
-                runOnUiThread(() -> Toast.makeText(this, "Failed to delete recipes: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.toast_delete_recipes_failed, Toast.LENGTH_SHORT).show();
+                    }
+                });
             }
-        }).start();
+        });
     }
 
     private void exportRecipesToJson(Uri uri) {
-        new Thread(() -> {
-            try {
-                AppDatabase db = AppDatabase.getInstance(getApplicationContext());
-                List<RecipeEntity> recipes = db.recipeDao().getAllRecipesList();
-
-                JSONArray jsonArray = new JSONArray();
-                for (RecipeEntity r : recipes) {
-                    JSONObject obj = new JSONObject();
-                    obj.put("name", r.getName());
-                    obj.put("chef", r.getChef());
-                    obj.put("category", r.getCategory());
-                    obj.put("videoPath", r.getVideoPath());
-                    obj.put("secretTip", r.getSecretTip());
-                    obj.put("occasion", r.getOccasion());
-                    obj.put("cookingNotes", r.getCookingNotes());
-                    obj.put("isFavorite", r.isFavorite());
-                    obj.put("videoPlaybackPosition", r.getVideoPlaybackPosition());
-                    jsonArray.put(obj);
+        diskExecutor.execute(() -> {
+            AppDatabase db = AppDatabase.getInstance(getApplicationContext());
+            List<RecipeEntity> recipes = db.recipeDao().getAllRecipesList();
+            boolean success = BackupHelper.exportRecipesToJson(getApplicationContext(), uri, recipes);
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    Toast.makeText(this,
+                            success ? R.string.toast_export_success : R.string.toast_export_failed,
+                            Toast.LENGTH_SHORT).show();
                 }
-
-                OutputStream os = getContentResolver().openOutputStream(uri);
-                if (os != null) {
-                    os.write(jsonArray.toString(4).getBytes());
-                    os.close();
-                    runOnUiThread(() -> Toast.makeText(this, "Recipes exported successfully!", Toast.LENGTH_SHORT).show());
-                }
-            } catch (Exception e) {
-                runOnUiThread(() -> Toast.makeText(this, "Export failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
-            }
-        }).start();
+            });
+        });
     }
 
     private void importRecipesFromJson(Uri uri) {
-        new Thread(() -> {
-            try {
-                InputStream is = getContentResolver().openInputStream(uri);
-                BufferedReader reader = new BufferedReader(new InputStreamReader(is));
-                StringBuilder sb = new StringBuilder();
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    sb.append(line);
-                }
-                is.close();
-
-                JSONArray jsonArray = new JSONArray(sb.toString());
-                AppDatabase db = AppDatabase.getInstance(getApplicationContext());
-
-                for (int i = 0; i < jsonArray.length(); i++) {
-                    JSONObject obj = jsonArray.getJSONObject(i);
-                    RecipeEntity r = new RecipeEntity(
-                            obj.optString("name"),
-                            obj.optString("chef"),
-                            obj.optString("category"),
-                            obj.optString("videoPath")
-                    );
-
-                    r.setSecretTip(obj.optString("secretTip"));
-                    r.setOccasion(obj.optString("occasion"));
-                    r.setCookingNotes(obj.optString("cookingNotes"));
-                    r.setFavorite(obj.optBoolean("isFavorite", false));
-                    r.setVideoPlaybackPosition(obj.optLong("videoPlaybackPosition", 0L));
-
-                    db.recipeDao().insertRecipe(r);
-                }
-
-                runOnUiThread(() -> Toast.makeText(this, "Recipes imported successfully!", Toast.LENGTH_SHORT).show());
-            } catch (Exception e) {
-                runOnUiThread(() -> Toast.makeText(this, "Import failed: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+        diskExecutor.execute(() -> {
+            List<RecipeEntity> imported = BackupHelper.importRecipesFromJson(getApplicationContext(), uri);
+            if (imported.isEmpty()) {
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.toast_import_empty_or_failed, Toast.LENGTH_SHORT).show();
+                    }
+                });
+                return;
             }
-        }).start();
+            AppDatabase db = AppDatabase.getInstance(getApplicationContext());
+            for (RecipeEntity recipe : imported) {
+                db.recipeDao().insertRecipe(recipe);
+            }
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    Toast.makeText(this,
+                            getString(R.string.toast_import_success_count, imported.size()),
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 }

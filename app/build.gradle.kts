@@ -14,6 +14,12 @@ android {
         versionName = "2.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments["room.schemaLocation"] = "$projectDir/schemas"
+            }
+        }
     }
 
     buildTypes {
@@ -22,7 +28,8 @@ android {
             isDebuggable = true
         }
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -52,26 +59,20 @@ dependencies {
     implementation(libs.cardview)
 
     // Lifecycle components
-    implementation("androidx.lifecycle:lifecycle-livedata:2.11.0")
-    implementation("androidx.lifecycle:lifecycle-viewmodel:2.11.0")
+    implementation(libs.lifecycle.livedata)
+    implementation(libs.lifecycle.viewmodel)
 
     // Room Database for local offline storage
-    implementation("androidx.room:room-runtime:2.8.4")
-    annotationProcessor("androidx.room:room-compiler:2.8.4")
+    implementation(libs.room.runtime)
+    annotationProcessor(libs.room.compiler)
 
     // Media3 ExoPlayer for video streaming and local video playback
-    implementation("androidx.media3:media3-exoplayer:1.10.1")
-    implementation("androidx.media3:media3-ui:1.10.1")
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.ui)
 
     // Glide for thumbnails and images
     implementation(libs.glide)
     annotationProcessor(libs.glide.compiler)
-
-    // Networking
-    implementation("com.squareup.retrofit2:retrofit:2.11.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
-    implementation(libs.okhttp.logging)
-    implementation(libs.gson)
 
     // Testing
     testImplementation(libs.junit)

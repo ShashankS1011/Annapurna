@@ -3,6 +3,7 @@ package com.example.annapurna;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
@@ -14,45 +15,66 @@ import java.util.Locale;
 
 public class TodayMealWidgetProvider extends AppWidgetProvider {
 
-    @Override
-    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
-        for (int appWidgetId : appWidgetIds) {
-            updateAppWidget(context, appWidgetManager, appWidgetId);
+    public static void sendRefreshBroadcast(Context context) {
+        Context appContext = context.getApplicationContext();
+        AppWidgetManager manager = AppWidgetManager.getInstance(appContext);
+        ComponentName componentName = new ComponentName(appContext, TodayMealWidgetProvider.class);
+        int[] ids = manager.getAppWidgetIds(componentName);
+        if (ids != null && ids.length > 0) {
+            Intent updateIntent = new Intent(appContext, TodayMealWidgetProvider.class);
+            updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
+            updateIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
+            appContext.sendBroadcast(updateIntent);
         }
     }
 
-    private static void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_today_meals);
+    @Override
+    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+        final PendingResult pendingResult = goAsync();
+        Context appContext = context.getApplicationContext();
 
-        SimpleDateFormat dayFormat = new SimpleDateFormat("EEEE", Locale.US);
-        String currentDay = dayFormat.format(new Date());
+        Runnable work = () -> {
+            try {
+                Date now = new Date();
+                String queryDay = new SimpleDateFormat("EEEE", Locale.US).format(now);
+                String displayDay = new SimpleDateFormat("EEEE", Locale.getDefault()).format(now);
 
-        views.setTextViewText(R.id.tvWidgetTitle, "Today's Meals (" + currentDay + ")");
+                AppDatabase db = AppDatabase.getInstance(appContext);
+                List<MealPlanEntity> plans = db.mealPlanDao().getMealPlansForDay(queryDay);
 
-        Intent intent = new Intent(context, MealPlannerActivity.class);
-        PendingIntent pendingIntent = PendingIntent.getActivity(
-                context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.widgetContainer, pendingIntent);
+                String noneLabel = appContext.getString(R.string.widget_none);
+                String breakfast = noneLabel, lunch = noneLabel, snacks = noneLabel, dinner = noneLabel;
 
-        new Thread(() -> {
-            AppDatabase db = AppDatabase.getInstance(context.getApplicationContext());
-            List<MealPlanEntity> plans = db.mealPlanDao().getMealPlansForDay(currentDay);
+                for (MealPlanEntity p : plans) {
+                    if ("Breakfast".equalsIgnoreCase(p.getMealType())) breakfast = p.getRecipeName();
+                    else if ("Lunch".equalsIgnoreCase(p.getMealType())) lunch = p.getRecipeName();
+                    else if ("Snacks".equalsIgnoreCase(p.getMealType())) snacks = p.getRecipeName();
+                    else if ("Dinner".equalsIgnoreCase(p.getMealType())) dinner = p.getRecipeName();
+                }
 
-            String breakfast = "None", lunch = "None", snacks = "None", dinner = "None";
+                Intent intent = new Intent(appContext, MealPlannerActivity.class);
+                PendingIntent pendingIntent = PendingIntent.getActivity(
+                        appContext, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
-            for (MealPlanEntity p : plans) {
-                if ("Breakfast".equalsIgnoreCase(p.getMealType())) breakfast = p.getRecipeName();
-                else if ("Lunch".equalsIgnoreCase(p.getMealType())) lunch = p.getRecipeName();
-                else if ("Snacks".equalsIgnoreCase(p.getMealType())) snacks = p.getRecipeName();
-                else if ("Dinner".equalsIgnoreCase(p.getMealType())) dinner = p.getRecipeName();
+                for (int appWidgetId : appWidgetIds) {
+                    RemoteViews views = new RemoteViews(appContext.getPackageName(), R.layout.widget_today_meals);
+                    views.setTextViewText(R.id.tvWidgetTitle, appContext.getString(R.string.widget_title_format, displayDay));
+                    views.setOnClickPendingIntent(R.id.widgetContainer, pendingIntent);
+                    views.setTextViewText(R.id.tvWidgetBreakfast, appContext.getString(R.string.widget_breakfast_format, breakfast));
+                    views.setTextViewText(R.id.tvWidgetLunch, appContext.getString(R.string.widget_lunch_format, lunch));
+                    views.setTextViewText(R.id.tvWidgetSnacks, appContext.getString(R.string.widget_snacks_format, snacks));
+                    views.setTextViewText(R.id.tvWidgetDinner, appContext.getString(R.string.widget_dinner_format, dinner));
+                    appWidgetManager.updateAppWidget(appWidgetId, views);
+                }
+            } finally {
+                pendingResult.finish();
             }
+        };
 
-            views.setTextViewText(R.id.tvWidgetBreakfast, "Breakfast: " + breakfast);
-            views.setTextViewText(R.id.tvWidgetLunch, "Lunch: " + lunch);
-            views.setTextViewText(R.id.tvWidgetSnacks, "Snacks: " + snacks);
-            views.setTextViewText(R.id.tvWidgetDinner, "Dinner: " + dinner);
-
-            appWidgetManager.updateAppWidget(appWidgetId, views);
-        }).start();
+        if (appContext instanceof AnnapurnaApp) {
+            ((AnnapurnaApp) appContext).getDiskIOExecutor().execute(work);
+        } else {
+            new Thread(work).start();
+        }
     }
 }

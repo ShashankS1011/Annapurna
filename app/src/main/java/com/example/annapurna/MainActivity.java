@@ -9,7 +9,9 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -20,6 +22,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
 public class MainActivity extends BaseActivity {
 
@@ -27,8 +30,6 @@ public class MainActivity extends BaseActivity {
     private EditText etSearch;
     private RecyclerView rvRecipes;
     private LinearLayout layoutEmptyState;
-    private MaterialButton btnEmptyAddRecipe;
-    private FloatingActionButton fabAddRecipe, fabSettings;
 
     private RecipeAdapter recipeAdapter;
     private List<RecipeEntity> fullRecipeList = new ArrayList<>();
@@ -43,22 +44,27 @@ public class MainActivity extends BaseActivity {
         etSearch = findViewById(R.id.etSearch);
         rvRecipes = findViewById(R.id.rvRecipes);
         layoutEmptyState = findViewById(R.id.layoutEmptyState);
-        btnEmptyAddRecipe = findViewById(R.id.btnEmptyAddRecipe);
-        fabAddRecipe = findViewById(R.id.fabAddRecipe);
-        fabSettings = findViewById(R.id.fabSettings);
+        MaterialButton btnEmptyAddRecipe = findViewById(R.id.btnEmptyAddRecipe);
+        FloatingActionButton fabAddRecipe = findViewById(R.id.fabAddRecipe);
+        FloatingActionButton fabSettings = findViewById(R.id.fabSettings);
         ImageView btnGrocery = findViewById(R.id.btnGrocery);
         ImageView btnMealPlanner = findViewById(R.id.btnMealPlanner);
 
-        // Setup RecyclerView
         rvRecipes.setLayoutManager(new LinearLayoutManager(this));
         recipeAdapter = new RecipeAdapter(recipe -> {
             Intent intent = new Intent(MainActivity.this, RecipeDetailActivity.class);
-            intent.putExtra("RECIPE_ID", recipe.getId());
+            intent.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, recipe.getId());
             startActivity(intent);
         });
         rvRecipes.setAdapter(recipeAdapter);
 
-        // Click listeners linked to AddRecipeActivity
+        // Observe LiveData from Room via ViewModel (no manual thread/onResume reload needed)
+        RecipeViewModel recipeViewModel = new ViewModelProvider(this).get(RecipeViewModel.class);
+        recipeViewModel.getAllRecipes().observe(this, recipes -> {
+            fullRecipeList = recipes != null ? recipes : new ArrayList<>();
+            filterRecipes(etSearch.getText() != null ? etSearch.getText().toString() : "");
+        });
+
         fabAddRecipe.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AddRecipeActivity.class)));
         btnEmptyAddRecipe.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AddRecipeActivity.class)));
         if (fabSettings != null) {
@@ -76,27 +82,27 @@ public class MainActivity extends BaseActivity {
             btnThemeToggle.setOnClickListener(v -> {
                 int currentMode = ThemeHelper.getSavedAppearance(this);
                 int nextMode;
-                String modeName;
+                int modeLabelRes;
                 if (currentMode == ThemeHelper.APPEARANCE_LIGHT) {
                     nextMode = ThemeHelper.APPEARANCE_DARK;
-                    modeName = "Dark Mode";
+                    modeLabelRes = R.string.theme_mode_dark;
                 } else if (currentMode == ThemeHelper.APPEARANCE_DARK) {
                     nextMode = ThemeHelper.APPEARANCE_SYSTEM;
-                    modeName = "System Theme";
+                    modeLabelRes = R.string.theme_mode_system;
                 } else {
                     nextMode = ThemeHelper.APPEARANCE_LIGHT;
-                    modeName = "Light Mode";
+                    modeLabelRes = R.string.theme_mode_light;
                 }
                 ThemeHelper.saveAppearance(this, nextMode);
-                android.widget.Toast.makeText(this, "Switched to " + modeName, android.widget.Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.toast_switched_theme, getString(modeLabelRes)), Toast.LENGTH_SHORT).show();
                 recreate();
             });
         }
 
-        // Category Filter Chips Listener
         ChipGroup chipGroupCategories = findViewById(R.id.chipGroupCategories);
         if (chipGroupCategories != null) {
-            chipGroupCategories.setOnCheckedChangeListener((group, checkedId) -> {
+            chipGroupCategories.setOnCheckedStateChangeListener((group, checkedIds) -> {
+                int checkedId = checkedIds.isEmpty() ? View.NO_ID : checkedIds.get(0);
                 if (checkedId == R.id.chipFavorites) {
                     selectedCategory = "FAVORITES";
                 } else if (checkedId == R.id.chipQuick) {
@@ -111,14 +117,15 @@ public class MainActivity extends BaseActivity {
                     selectedCategory = "Snacks";
                 } else if (checkedId == R.id.chipBeverages) {
                     selectedCategory = "Beverages";
+                } else if (checkedId == R.id.chipSideDish) {
+                    selectedCategory = "Side Dish";
                 } else {
                     selectedCategory = "ALL";
                 }
-                filterRecipes(etSearch.getText().toString());
+                filterRecipes(etSearch.getText() != null ? etSearch.getText().toString() : "");
             });
         }
 
-        // Live Search Filter Listener
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -132,7 +139,6 @@ public class MainActivity extends BaseActivity {
     protected void onResume() {
         super.onResume();
         updateGreetingHeader();
-        loadRecipesFromDb();
     }
 
     private void updateGreetingHeader() {
@@ -149,39 +155,20 @@ public class MainActivity extends BaseActivity {
             greeting = getString(R.string.good_night);
         }
 
-        txtGreetingHeader.setText(greeting + ", Chef!");
-    }
-
-    private void loadRecipesFromDb() {
-        new Thread(() -> {
-            AppDatabase db = AppDatabase.getInstance(getApplicationContext());
-            fullRecipeList = db.recipeDao().getAllRecipesList();
-
-            runOnUiThread(() -> {
-                filterRecipes(etSearch.getText().toString());
-            });
-        }).start();
+        txtGreetingHeader.setText(getString(R.string.greeting_chef, greeting));
     }
 
     private void filterRecipes(String query) {
-        String lowerQuery = query.toLowerCase().trim();
+        String lowerQuery = query.toLowerCase(Locale.getDefault()).trim();
         List<RecipeEntity> filtered = new ArrayList<>();
 
         for (RecipeEntity r : fullRecipeList) {
-            boolean matchesCategory = true;
-            if ("FAVORITES".equals(selectedCategory)) {
-                matchesCategory = r.isFavorite();
-            } else if ("QUICK".equals(selectedCategory)) {
-                int totalTime = r.getPrepTimeMinutes() + r.getCookTimeMinutes();
-                matchesCategory = totalTime > 0 && totalTime <= 30;
-            } else if (!"ALL".equals(selectedCategory)) {
-                matchesCategory = r.getCategory() != null && r.getCategory().equalsIgnoreCase(selectedCategory);
-            }
-
+            boolean matchesCategory = matchesSelectedCategory(r);
             boolean matchesSearch = lowerQuery.isEmpty() ||
-                    (r.getName() != null && r.getName().toLowerCase().contains(lowerQuery)) ||
-                    (r.getChef() != null && r.getChef().toLowerCase().contains(lowerQuery)) ||
-                    (r.getCategory() != null && r.getCategory().toLowerCase().contains(lowerQuery));
+                    containsIgnoreCase(r.getName(), lowerQuery) ||
+                    containsIgnoreCase(r.getChef(), lowerQuery) ||
+                    containsIgnoreCase(r.getCategory(), lowerQuery) ||
+                    containsIgnoreCase(r.getIngredients(), lowerQuery);
 
             if (matchesCategory && matchesSearch) {
                 filtered.add(r);
@@ -190,6 +177,24 @@ public class MainActivity extends BaseActivity {
 
         recipeAdapter.submitList(filtered);
         updateRecipeListVisibility(filtered);
+    }
+
+    private boolean matchesSelectedCategory(RecipeEntity r) {
+        if ("ALL".equals(selectedCategory)) return true;
+        if ("FAVORITES".equals(selectedCategory)) return r.isFavorite();
+        if ("QUICK".equals(selectedCategory)) {
+            int totalTime = r.getPrepTimeMinutes() + r.getCookTimeMinutes();
+            return totalTime > 0 && totalTime <= 30;
+        }
+        String cat = r.getCategory();
+        if (cat == null) return false;
+        if ("Sweets".equals(selectedCategory) && "Dessert".equalsIgnoreCase(cat)) return true;
+        if ("Beverages".equals(selectedCategory) && "Beverage".equalsIgnoreCase(cat)) return true;
+        return cat.equalsIgnoreCase(selectedCategory);
+    }
+
+    private boolean containsIgnoreCase(String value, String lowerQuery) {
+        return value != null && value.toLowerCase(Locale.getDefault()).contains(lowerQuery);
     }
 
     private void updateRecipeListVisibility(List<RecipeEntity> recipes) {

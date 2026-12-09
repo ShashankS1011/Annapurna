@@ -37,7 +37,10 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                     Objects.equals(oldItem.getChef(), newItem.getChef()) &&
                     Objects.equals(oldItem.getCategory(), newItem.getCategory()) &&
                     oldItem.isFavorite() == newItem.isFavorite() &&
-                    Objects.equals(oldItem.getVideoPath(), newItem.getVideoPath());
+                    Objects.equals(oldItem.getVideoPath(), newItem.getVideoPath()) &&
+                    oldItem.getPrepTimeMinutes() == newItem.getPrepTimeMinutes() &&
+                    oldItem.getCookTimeMinutes() == newItem.getCookTimeMinutes() &&
+                    Objects.equals(oldItem.getDifficulty(), newItem.getDifficulty());
         }
     };
 
@@ -77,9 +80,22 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
             if (txtName != null) txtName.setText(recipe.getName());
             if (txtChef != null) {
                 String chef = recipe.getChef();
-                txtChef.setText(chef != null && !chef.trim().isEmpty() ? "by " + chef : "");
+                txtChef.setText(chef != null && !chef.trim().isEmpty()
+                        ? itemView.getContext().getString(R.string.label_by_chef, chef)
+                        : "");
             }
-            if (txtCategory != null) txtCategory.setText(recipe.getCategory());
+            if (txtCategory != null) {
+                StringBuilder meta = new StringBuilder();
+                if (recipe.getCategory() != null) meta.append(recipe.getCategory());
+                int totalTime = recipe.getPrepTimeMinutes() + recipe.getCookTimeMinutes();
+                if (totalTime > 0) {
+                    meta.append(" • ").append(totalTime).append("m");
+                }
+                if (recipe.getDifficulty() != null && !recipe.getDifficulty().trim().isEmpty()) {
+                    meta.append(" • ").append(recipe.getDifficulty());
+                }
+                txtCategory.setText(meta.toString());
+            }
 
             if (txtBadge != null) {
                 StringBuilder badgeStr = new StringBuilder();

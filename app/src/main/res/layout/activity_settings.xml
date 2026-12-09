@@ -24,7 +24,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Back"
+                android:contentDescription="@string/desc_back"
                 android:padding="4dp"
                 android:src="@android:drawable/ic_menu_revert"
                 app:tint="?attr/kitchenPrimary" />
@@ -34,7 +34,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:fontFamily="sans-serif-bold"
-                android:text="Settings"
+                android:text="@string/title_settings"
                 android:textColor="?attr/kitchenPrimary"
                 android:textSize="22sp" />
         </LinearLayout>
@@ -45,7 +45,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:fontFamily="sans-serif-bold"
-            android:text="Kitchen Theme"
+            android:text="@string/settings_theme_header"
             android:textColor="?attr/kitchenTextMain"
             android:textSize="16sp" />
 
@@ -53,7 +53,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:cardBackgroundColor="?attr/kitchenBg"
+            app:cardBackgroundColor="@color/card_bg"
             app:cardCornerRadius="12dp"
             app:cardElevation="1dp"
             app:strokeColor="?attr/kitchenPrimary"
@@ -71,7 +71,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:paddingVertical="8dp"
-                    android:text="Kesar (Saffron Orange)"
+                    android:text="@string/theme_kesar"
                     android:textColor="?attr/kitchenTextMain"
                     android:textSize="15sp" />
 
@@ -81,7 +81,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:paddingVertical="8dp"
-                    android:text="Tulsi (Botanical Green)"
+                    android:text="@string/theme_tulsi"
                     android:textColor="?attr/kitchenTextMain"
                     android:textSize="15sp" />
 
@@ -91,7 +91,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:paddingVertical="8dp"
-                    android:text="Mitti (Terracotta Brown)"
+                    android:text="@string/theme_mitti"
                     android:textColor="?attr/kitchenTextMain"
                     android:textSize="15sp" />
 
@@ -101,7 +101,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:paddingVertical="8dp"
-                    android:text="Masala (Spiced Crimson)"
+                    android:text="@string/theme_masala"
                     android:textColor="?attr/kitchenTextMain"
                     android:textSize="15sp" />
 
@@ -111,7 +111,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:paddingVertical="8dp"
-                    android:text="Haldi (Turmeric Yellow)"
+                    android:text="@string/theme_haldi"
                     android:textColor="?attr/kitchenTextMain"
                     android:textSize="15sp" />
 
@@ -124,7 +124,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:fontFamily="sans-serif-bold"
-            android:text="Cooking Assistance"
+            android:text="@string/settings_cooking_assistance"
             android:textColor="?attr/kitchenTextMain"
             android:textSize="16sp" />
 
@@ -132,7 +132,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:cardBackgroundColor="?attr/kitchenBg"
+            app:cardBackgroundColor="@color/card_bg"
             app:cardCornerRadius="12dp"
             app:cardElevation="1dp"
             app:strokeColor="?attr/kitchenPrimary"
@@ -144,7 +144,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
                 android:padding="16dp"
-                android:text="Cooking Mode (Keep Screen On)"
+                android:text="@string/settings_cooking_mode_label"
                 android:textColor="?attr/kitchenTextMain"
                 android:textSize="15sp" />
         </com.google.android.material.card.MaterialCardView>
@@ -155,7 +155,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:fontFamily="sans-serif-bold"
-            android:text="Data Management"
+            android:text="@string/settings_backup_header"
             android:textColor="?attr/kitchenTextMain"
             android:textSize="16sp" />
 
@@ -163,7 +163,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:cardBackgroundColor="?attr/kitchenBg"
+            app:cardBackgroundColor="@color/card_bg"
             app:cardCornerRadius="12dp"
             app:cardElevation="1dp"
             app:strokeColor="?attr/kitchenPrimary"
@@ -180,8 +180,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
-                    android:text="Export Recipes to JSON"
-                    android:textColor="?attr/kitchenBg"
+                    android:text="@string/btn_export_json"
+                    android:textColor="@color/white"
                     app:backgroundTint="?attr/kitchenPrimary"
                     app:cornerRadius="8dp" />
 
@@ -192,7 +192,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:fontFamily="sans-serif-medium"
-                    android:text="Import Recipes from JSON"
+                    android:text="@string/btn_import_json"
                     android:textColor="?attr/kitchenPrimary"
                     app:cornerRadius="8dp"
                     app:strokeColor="?attr/kitchenPrimary"
@@ -205,21 +205,22 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:fontFamily="sans-serif-medium"
-                    android:text="Delete Selected Recipes"
-                    android:textColor="#C62828"
+                    android:text="@string/action_delete_selected_recipes"
+                    android:textColor="@color/error"
                     app:cornerRadius="8dp"
-                    app:strokeColor="#C62828"
+                    app:strokeColor="@color/error"
                     app:strokeWidth="1.5dp" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
         <!-- SECTION 4: About Us -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:fontFamily="sans-serif-bold"
-            android:text="About"
+            android:text="@string/section_about"
             android:textColor="?attr/kitchenTextMain"
             android:textSize="16sp" />
 
@@ -228,7 +229,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="24dp"
-            app:cardBackgroundColor="?attr/kitchenBg"
+            app:cardBackgroundColor="@color/card_bg"
             app:cardCornerRadius="12dp"
             app:cardElevation="1dp"
             app:strokeColor="?attr/kitchenPrimary"
@@ -246,7 +247,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
-                    android:text="About Annapurna"
+                    android:text="@string/title_about"
                     android:textColor="?attr/kitchenPrimary"
                     app:cornerRadius="8dp"
                     app:strokeColor="?attr/kitchenPrimary"

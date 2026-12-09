@@ -25,7 +25,7 @@ public class AboutActivity extends BaseActivity {
 
         TextView txtVersion = findViewById(R.id.txtAboutVersion);
         if (txtVersion != null) {
-            txtVersion.setText("Version 1.1.0 (Enterprise)");
+            txtVersion.setText(getString(R.string.version_label, BuildConfig.VERSION_NAME));
         }
 
         TextView txtCreatorCredit = findViewById(R.id.txtCreatorCredit);

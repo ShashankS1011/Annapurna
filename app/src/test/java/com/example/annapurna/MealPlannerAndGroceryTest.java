@@ -4,7 +4,6 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 public class MealPlannerAndGroceryTest {
@@ -28,5 +27,16 @@ public class MealPlannerAndGroceryTest {
         assertEquals("Breakfast", plan.getMealType());
         assertEquals(10, plan.getRecipeId());
         assertEquals("Poha", plan.getRecipeName());
+    }
+
+    @Test
+    public void testPantryItemEntityCreation() {
+        PantryItemEntity pantry = new PantryItemEntity("Turmeric", "100g");
+        assertEquals("Turmeric", pantry.getName());
+        assertEquals("100g", pantry.getQuantity());
+        assertTrue(pantry.isAvailable());
+
+        pantry.setAvailable(false);
+        assertFalse(pantry.isAvailable());
     }
 }

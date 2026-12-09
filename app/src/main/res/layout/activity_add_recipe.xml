@@ -387,6 +387,16 @@
                             android:inputType="textUri" />
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnImportWebUrl"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Import Web Recipe"
+                        android:textColor="?attr/kitchenPrimary"
+                        android:textSize="12sp" />
+
                     <!-- Source Detection Text -->
                     <TextView
                         android:id="@+id/txtDetectedSource"

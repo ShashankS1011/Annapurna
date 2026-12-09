@@ -89,6 +89,19 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Today Meals Home Screen App Widget -->
+        <receiver
+            android:name=".TodayMealWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_meals_info" />
+        </receiver>
     </application>
 
 </manifest>

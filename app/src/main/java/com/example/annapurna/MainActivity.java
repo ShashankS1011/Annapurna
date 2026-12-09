@@ -98,6 +98,8 @@ public class MainActivity extends BaseActivity {
             chipGroupCategories.setOnCheckedChangeListener((group, checkedId) -> {
                 if (checkedId == R.id.chipFavorites) {
                     selectedCategory = "FAVORITES";
+                } else if (checkedId == R.id.chipQuick) {
+                    selectedCategory = "QUICK";
                 } else if (checkedId == R.id.chipBreakfast) {
                     selectedCategory = "Breakfast";
                 } else if (checkedId == R.id.chipMainCourse) {
@@ -168,6 +170,9 @@ public class MainActivity extends BaseActivity {
             boolean matchesCategory = true;
             if ("FAVORITES".equals(selectedCategory)) {
                 matchesCategory = r.isFavorite();
+            } else if ("QUICK".equals(selectedCategory)) {
+                int totalTime = r.getPrepTimeMinutes() + r.getCookTimeMinutes();
+                matchesCategory = totalTime > 0 && totalTime <= 30;
             } else if (!"ALL".equals(selectedCategory)) {
                 matchesCategory = r.getCategory() != null && r.getCategory().equalsIgnoreCase(selectedCategory);
             }

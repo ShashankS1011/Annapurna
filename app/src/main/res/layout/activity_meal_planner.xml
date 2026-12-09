@@ -41,7 +41,17 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Generate Grocery"
+            android:text="Grocery"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShareMealPlan"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Share Plan"
             android:textColor="@color/white"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -138,6 +148,44 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
+
+            <!-- DAILY NUTRITION MACROS CARD -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardDailyNutrition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="?attr/kitchenBg"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:strokeColor="?attr/kitchenPrimary"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-bold"
+                        android:text="Daily Nutrition Summary"
+                        android:textColor="?attr/kitchenPrimary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvDailyNutritionSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Calories: 0 kcal | Protein: 0g | Carbs: 0g | Fats: 0g"
+                        android:textColor="?attr/kitchenTextSecondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- BREAKFAST CARD -->
             <com.google.android.material.card.MaterialCardView

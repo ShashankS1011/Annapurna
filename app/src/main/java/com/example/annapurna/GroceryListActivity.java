@@ -34,6 +34,7 @@ public class GroceryListActivity extends BaseActivity {
     private MaterialButton btnAddGroceryItem;
     private ImageButton btnClearPurchased;
     private MaterialButton btnClearAll;
+    private MaterialButton btnCheckPantry;
 
     private GroceryAdapter groceryAdapter;
     private final List<GroceryItemEntity> groceryItems = new ArrayList<>();
@@ -59,6 +60,7 @@ public class GroceryListActivity extends BaseActivity {
         btnAddGroceryItem = findViewById(R.id.btnAddGroceryItem);
         btnClearPurchased = findViewById(R.id.btnClearPurchased);
         btnClearAll = findViewById(R.id.btnClearAll);
+        btnCheckPantry = findViewById(R.id.btnCheckPantry);
 
         rvGroceryList.setLayoutManager(new LinearLayoutManager(this));
         groceryAdapter = new GroceryAdapter(groceryItems, new GroceryAdapter.OnGroceryItemClickListener() {
@@ -81,6 +83,9 @@ public class GroceryListActivity extends BaseActivity {
         btnAddGroceryItem.setOnClickListener(v -> addManualGroceryItem());
         btnClearPurchased.setOnClickListener(v -> clearPurchasedItems());
         btnClearAll.setOnClickListener(v -> clearAllItems());
+        if (btnCheckPantry != null) {
+            btnCheckPantry.setOnClickListener(v -> checkPantryItems());
+        }
 
         observeGroceryItems();
     }
@@ -152,6 +157,35 @@ public class GroceryListActivity extends BaseActivity {
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
+    }
+
+    private void checkPantryItems() {
+        new Thread(() -> {
+            List<PantryItemEntity> pantryItems = db.pantryDao().getAvailablePantryItemsList();
+            if (pantryItems.isEmpty()) {
+                runOnUiThread(() -> Toast.makeText(this, "No items in pantry to match", Toast.LENGTH_SHORT).show());
+                return;
+            }
+
+            List<GroceryItemEntity> allGrocery = db.groceryDao().getAllGroceryItemsList();
+            int matched = 0;
+
+            for (GroceryItemEntity g : allGrocery) {
+                if (!g.isPurchased() && g.getName() != null) {
+                    String gName = g.getName().toLowerCase();
+                    for (PantryItemEntity p : pantryItems) {
+                        if (p.getName() != null && gName.contains(p.getName().toLowerCase())) {
+                            db.groceryDao().updatePurchasedStatus(g.getId(), true);
+                            matched++;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            final int count = matched;
+            runOnUiThread(() -> Toast.makeText(this, "Matched " + count + " items from Pantry!", Toast.LENGTH_SHORT).show());
+        }).start();
     }
 
     private static class GroceryAdapter extends RecyclerView.Adapter<GroceryAdapter.ViewHolder> {

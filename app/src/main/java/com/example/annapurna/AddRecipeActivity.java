@@ -32,7 +32,7 @@ public class AddRecipeActivity extends AppCompatActivity {
     private TextInputEditText editCalories, editProtein, editCarbs, editFats;
     private Spinner spinnerCategory;
     private TextView txtDetectedSource, txtSelectedVideoPath;
-    private Button btnSelectVideo, btnSaveRecipe;
+    private Button btnSelectVideo, btnSaveRecipe, btnImportWebUrl;
     private MaterialCardView cardVideoPicker, cardPreviewContainer;
 
     // Data State
@@ -155,6 +155,11 @@ public class AddRecipeActivity extends AppCompatActivity {
         imgVideoPreview = findViewById(R.id.imgVideoPreview);
 
         btnSaveRecipe = findViewById(R.id.btnSaveRecipe);
+        btnImportWebUrl = findViewById(R.id.btnImportWebUrl);
+
+        if (btnImportWebUrl != null) {
+            btnImportWebUrl.setOnClickListener(v -> importRecipeFromWebUrl(editVideoUrl != null ? editVideoUrl.getText().toString() : ""));
+        }
     }
 
     private void setupCategorySpinner() {
@@ -307,5 +312,49 @@ public class AddRecipeActivity extends AppCompatActivity {
         }
 
         finish();
+    }
+
+    private void importRecipeFromWebUrl(String urlString) {
+        if (urlString == null || urlString.trim().isEmpty()) {
+            Toast.makeText(this, "Please enter a valid web recipe link first", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        new Thread(() -> {
+            try {
+                java.net.URL url = new java.net.URL(urlString);
+                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
+                conn.setConnectTimeout(5000);
+                conn.setReadTimeout(5000);
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0");
+
+                java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(conn.getInputStream()));
+                StringBuilder html = new StringBuilder();
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    html.append(line).append("\n");
+                }
+                reader.close();
+
+                String pageStr = html.toString();
+                String title = "";
+                int tStart = pageStr.indexOf("<title>");
+                int tEnd = pageStr.indexOf("</title>");
+                if (tStart != -1 && tEnd != -1 && tEnd > tStart) {
+                    title = pageStr.substring(tStart + 7, tEnd).replaceAll("(?i)<[^>]*>", "").replaceAll("\\s+", " ").trim();
+                }
+
+                final String extractedTitle = title;
+                runOnUiThread(() -> {
+                    if (!extractedTitle.isEmpty() && editRecipeName != null) {
+                        editRecipeName.setText(extractedTitle);
+                    }
+                    Toast.makeText(this, "Recipe title imported from web!", Toast.LENGTH_SHORT).show();
+                });
+
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(this, "Could not fetch web page details", Toast.LENGTH_SHORT).show());
+            }
+        }).start();
     }
 }

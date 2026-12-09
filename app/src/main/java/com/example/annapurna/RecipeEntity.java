@@ -188,4 +188,18 @@ public class RecipeEntity {
 
     public String getFats() { return fats; }
     public void setFats(String fats) { this.fats = fats; }
+
+    // NEW FIELDS FOR PREP TIME, COOK TIME, DIFFICULTY
+    private int prepTimeMinutes;
+    private int cookTimeMinutes;
+    private String difficulty;
+
+    public int getPrepTimeMinutes() { return prepTimeMinutes; }
+    public void setPrepTimeMinutes(int prepTimeMinutes) { this.prepTimeMinutes = prepTimeMinutes; }
+
+    public int getCookTimeMinutes() { return cookTimeMinutes; }
+    public void setCookTimeMinutes(int cookTimeMinutes) { this.cookTimeMinutes = cookTimeMinutes; }
+
+    public String getDifficulty() { return difficulty; }
+    public void setDifficulty(String difficulty) { this.difficulty = difficulty; }
 }

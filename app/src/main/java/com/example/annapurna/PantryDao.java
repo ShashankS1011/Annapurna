@@ -1,0 +1,33 @@
+package com.example.annapurna;
+
+import androidx.lifecycle.LiveData;
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
+import androidx.room.Query;
+import androidx.room.Update;
+
+import java.util.List;
+
+@Dao
+public interface PantryDao {
+
+    @Query("SELECT * FROM pantry_items ORDER BY isAvailable DESC, id DESC")
+    LiveData<List<PantryItemEntity>> getAllPantryItems();
+
+    @Query("SELECT * FROM pantry_items WHERE isAvailable = 1")
+    List<PantryItemEntity> getAvailablePantryItemsList();
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    long insertPantryItem(PantryItemEntity item);
+
+    @Update
+    void updatePantryItem(PantryItemEntity item);
+
+    @Delete
+    void deletePantryItem(PantryItemEntity item);
+
+    @Query("DELETE FROM pantry_items")
+    void deleteAllPantryItems();
+}

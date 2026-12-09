@@ -17,6 +17,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.WebChromeClient;
+import android.speech.tts.TextToSpeech;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -50,6 +51,7 @@ public class RecipeDetailActivity extends BaseActivity {
     private RecipeViewModel recipeViewModel;
     private int recipeId = -1;
     private RecipeEntity currentRecipe;
+    private TextToSpeech textToSpeech;
 
     // View References
     private ImageView btnBack;
@@ -62,7 +64,7 @@ public class RecipeDetailActivity extends BaseActivity {
     private TextView txtTimerDisplay;
     private Button btnStartTimer, btnResetTimer;
     private Button btnEditRecipe, btnOpenExternal, btnDeleteRecipe;
-    private Button btnAddToGroceryList, btnAddToMealPlan;
+    private Button btnAddToGroceryList, btnAddToMealPlan, btnSpeakInstructions;
     private int servingCount = 2;
     private TextView txtServingCount;
     private Button btnDecreaseServings, btnIncreaseServings;
@@ -236,11 +238,13 @@ public class RecipeDetailActivity extends BaseActivity {
         btnDeleteRecipe = findViewById(R.id.btnDeleteRecipe);
         btnAddToGroceryList = findViewById(R.id.btnAddToGroceryList);
         btnAddToMealPlan = findViewById(R.id.btnAddToMealPlan);
+        btnSpeakInstructions = findViewById(R.id.btnSpeakInstructions);
 
         playerView = findViewById(R.id.playerView);
         webViewPlayer = findViewById(R.id.webViewPlayer);
 
         setupWebView();
+        initTextToSpeech();
         setupListeners();
     }
 
@@ -332,6 +336,33 @@ public class RecipeDetailActivity extends BaseActivity {
 
         if (btnAddToMealPlan != null) {
             btnAddToMealPlan.setOnClickListener(v -> showAddToMealPlanDialog());
+        }
+
+        if (btnSpeakInstructions != null) {
+            btnSpeakInstructions.setOnClickListener(v -> toggleSpeakInstructions());
+        }
+    }
+
+    private void initTextToSpeech() {
+        textToSpeech = new TextToSpeech(this, status -> {
+            if (status == TextToSpeech.SUCCESS && textToSpeech != null) {
+                textToSpeech.setLanguage(Locale.US);
+            }
+        });
+    }
+
+    private void toggleSpeakInstructions() {
+        if (textToSpeech == null) return;
+        if (textToSpeech.isSpeaking()) {
+            textToSpeech.stop();
+            if (btnSpeakInstructions != null) btnSpeakInstructions.setText("Read Aloud");
+        } else {
+            if (currentRecipe != null && currentRecipe.getInstructions() != null && !currentRecipe.getInstructions().trim().isEmpty()) {
+                textToSpeech.speak(currentRecipe.getInstructions(), TextToSpeech.QUEUE_FLUSH, null, "RecipeInstructionsTTS");
+                if (btnSpeakInstructions != null) btnSpeakInstructions.setText("Stop Reading");
+            } else {
+                Toast.makeText(this, "No instructions to read aloud", Toast.LENGTH_SHORT).show();
+            }
         }
     }
 
@@ -728,6 +759,10 @@ public class RecipeDetailActivity extends BaseActivity {
         super.onDestroy();
         timerHandler.removeCallbacks(timerRunnable);
         releaseWakeLock();
+        if (textToSpeech != null) {
+            textToSpeech.stop();
+            textToSpeech.shutdown();
+        }
         if (webViewPlayer != null) {
             webViewPlayer.destroy();
         }

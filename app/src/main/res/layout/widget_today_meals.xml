@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_category"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/tvWidgetTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-bold"
+        android:text="Today's Meals"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvWidgetBreakfast"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Breakfast: None"
+        android:textColor="#EEEEEE"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvWidgetLunch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Lunch: None"
+        android:textColor="#EEEEEE"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvWidgetSnacks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Snacks: None"
+        android:textColor="#EEEEEE"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvWidgetDinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Dinner: None"
+        android:textColor="#EEEEEE"
+        android:textSize="12sp" />
+
+</LinearLayout>

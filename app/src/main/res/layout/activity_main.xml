@@ -161,6 +161,13 @@
                 android:text="⭐ Favorites" />
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chipQuick"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quick (&lt;30m)" />
+
+            <com.google.android.material.chip.Chip
                 android:id="@+id/chipBreakfast"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"

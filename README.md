@@ -32,6 +32,14 @@
 
 ---
 
+## Screenshots
+
+| Recipe Vault | Recipe & Kitchen Assistant | Weekly Meal Planner | Grocery & Pantry List |
+| :---: | :---: | :---: | :---: |
+| ![Recipe Vault](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Recipe Detail](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![Weekly Meal Planner](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Grocery Shopping List](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
+
+---
+
 ## Visual Showcase & Spice Themes
 
 Annapurna ships with 5 adaptive Spice Themes (`Kesar`, `Tulsi`, `Mitti`, `Masala`, and `Haldi`) supporting System Default, Light, and Dark appearance modes across activities and the home screen widget.

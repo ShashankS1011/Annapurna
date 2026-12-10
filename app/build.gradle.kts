@@ -1,6 +1,32 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
+
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun resolveSigningProp(propName: String, envName: String): String? {
+    val fromFile = keystoreProperties.getProperty(propName)?.trim()
+    if (!fromFile.isNullOrEmpty()) return fromFile
+    val fromEnv = System.getenv(envName)?.trim()
+    return if (!fromEnv.isNullOrEmpty()) fromEnv else null
+}
+
+val releaseStorePath = resolveSigningProp("storeFile", "ANNAPURNA_KEYSTORE_PATH")
+val releaseStorePassword = resolveSigningProp("storePassword", "ANNAPURNA_KEYSTORE_PASSWORD")
+val releaseKeyAlias = resolveSigningProp("keyAlias", "ANNAPURNA_KEY_ALIAS")
+val releaseKeyPassword = resolveSigningProp("keyPassword", "ANNAPURNA_KEY_PASSWORD")
+val hasReleaseSigning = releaseStorePath != null
+        && rootProject.file(releaseStorePath).exists()
+        && releaseStorePassword != null
+        && releaseKeyAlias != null
+        && releaseKeyPassword != null
 
 android {
     namespace = "com.example.annapurna"
@@ -22,6 +48,17 @@ android {
         }
     }
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = rootProject.file(releaseStorePath!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -30,6 +67,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

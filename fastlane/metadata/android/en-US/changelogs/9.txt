@@ -1,0 +1,5 @@
+- Fixed inline YouTube WebView playback (Error 153) and enabled one-tap playback inside Recipe Detail
+- Hardened WebView navigation, popup blocking, and lifecycle cleanup
+- Improved local video copy persistence, ExoPlayer playback position restore, and video card play badges
+- Improved incoming share URL deduplication and Instagram caption parsing
+- Switched official release builds to signed, R8-optimized app-release.apk

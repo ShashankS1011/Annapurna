@@ -7,10 +7,13 @@
     <string name="version_label">संस्करण %1$s</string>
 
     <!-- Splash & About Screen -->
-    <string name="creator_credit">होम शेफ के लिए \u2764\uFE0F से निर्मित</string>
+    <string name="creator_credit">शशांक सिंह द्वारा \u2764\uFE0F और अतिरिक्त मसाले के साथ निर्मित • GitHub ↗</string>
     <string name="title_about">अन्नपूर्णा के बारे में</string>
     <string name="about_capabilities_title">मुख्य विशेषताएं</string>
     <string name="about_capabilities_body">• ऑफ़लाइन पारिवारिक Room डेटाबेस\n• स्मार्ट वीडियो और टाइमस्टैम्प रेज़्यूमे\n• Schema.org वेब व्यंजन आयातक\n• सक्रिय रसोई सहायता (स्क्रीन चालू रखें)\n• डायनामिक स्पाइस थीम (केसर, तुलसी, मिट्टी, मसाला, हल्दी)\n• स्मार्ट किराना सूची और पैंट्री मिलान\n• काउंटडाउन और स्टॉपवॉच कुकिंग टाइमर\n• चरण-दर-चरण वॉयस कुकिंग सहायक\n• YouTube और Instagram के लिए सिस्टम शेयर टारगेट</string>
+    <string name="about_developer_title">👨‍💻 डेवलपर और क्रिएटर</string>
+    <string name="about_developer_name">शशांक सिंह — चीफ तड़का और बग-रिमूवल ऑफिसर</string>
+    <string name="about_developer_bio">यह ऐप इसलिए बनाया क्योंकि &quot;स्वादानुसार नमक डाल लो बेटा&quot; कोई असली माप की इकाई नहीं है।\n\nचाय, देर रात की कोडिंग और मम्मी की सीक्रेट रेसिपीज़ से प्रेरित—ताकि आपको घबराकर घर संदेश न भेजना पड़े कि दाल में एक सीटी लगानी है या तीन!\n\nइस रसोई को बनाने में किसी बग को नुकसान नहीं पहुँचा; बस कुछ रोटियाँ ज़रूर जलीं।</string>
 
     <!-- Greetings -->
     <string name="good_morning">शुभ प्रभात</string>

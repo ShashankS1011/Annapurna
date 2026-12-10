@@ -3,6 +3,7 @@ package com.example.annapurna;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -28,12 +29,22 @@ public class AboutActivity extends BaseActivity {
             txtVersion.setText(getString(R.string.version_label, BuildConfig.VERSION_NAME));
         }
 
-        TextView txtCreatorCredit = findViewById(R.id.txtCreatorCredit);
-        if (txtCreatorCredit != null) {
-            txtCreatorCredit.setOnClickListener(v -> {
+        View.OnClickListener openGithub = v -> {
+            try {
                 Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_PROFILE));
                 startActivity(intent);
-            });
+            } catch (Exception ignored) {
+            }
+        };
+
+        View cardDeveloperProfile = findViewById(R.id.cardDeveloperProfile);
+        if (cardDeveloperProfile != null) {
+            cardDeveloperProfile.setOnClickListener(openGithub);
+        }
+
+        TextView txtCreatorCredit = findViewById(R.id.txtCreatorCredit);
+        if (txtCreatorCredit != null) {
+            txtCreatorCredit.setOnClickListener(openGithub);
         }
     }
 }

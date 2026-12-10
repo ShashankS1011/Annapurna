@@ -7,10 +7,13 @@
     <string name="version_label">Version %1$s</string>
 
     <!-- Splash & About Screen -->
-    <string name="creator_credit">Made with \u2764\uFE0F for Home Chefs</string>
+    <string name="creator_credit">Crafted with \u2764\uFE0F &amp; extra masala by Shashank Singh • GitHub ↗</string>
     <string name="title_about">About Annapurna</string>
     <string name="about_capabilities_title">Key Capabilities</string>
     <string name="about_capabilities_body">• Offline Generational Room Database\n• Smart Video Integration &amp; Timestamp Resume\n• Schema.org Web Recipe Importer\n• Active Kitchen Assistance (Keep Screen On)\n• Dynamic Spice Themes (Kesar, Tulsi, Mitti, Masala, Haldi)\n• Smart Grocery List &amp; Pantry Matching\n• Countdown &amp; Stopwatch Cooking Timers\n• Step-by-Step Voice Cooking Assistant\n• System Share Sheet Target for YouTube &amp; Instagram</string>
+    <string name="about_developer_title">👨‍💻 Developer &amp; Creator</string>
+    <string name="about_developer_name">Shashank Singh — Chief Tadka &amp; Bug-Squashing Officer</string>
+    <string name="about_developer_bio">Built this app because &quot;just eyeball the salt, beta&quot; is not an actual unit of measurement.\n\nFueled by chai, late-night coding, and Mom\'s secret recipes—so you never have to text your family in panic asking whether the dal needs one whistle or three.\n\nNo bugs were harmed in the making of this kitchen; only a few burnt rotis.</string>
 
     <!-- Greetings -->
     <string name="good_morning">Good Morning</string>

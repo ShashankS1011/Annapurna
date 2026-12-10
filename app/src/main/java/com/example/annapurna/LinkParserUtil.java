@@ -16,6 +16,7 @@ public class LinkParserUtil {
     public static final String SOURCE_LOCAL = "LOCAL";
     public static final String SOURCE_YOUTUBE = "YOUTUBE";
     public static final String SOURCE_INSTAGRAM = "INSTAGRAM";
+    public static final String EMBED_APP_ORIGIN = "https://com.example.annapurna";
 
     private static final Pattern URL_PATTERN = Pattern.compile("(https?://\\S+)");
     private static final Pattern BARE_SOCIAL_URL_PATTERN = Pattern.compile(
@@ -32,6 +33,7 @@ public class LinkParserUtil {
             "youtube.com",
             "www.youtube.com",
             "m.youtube.com",
+            "consent.youtube.com",
             "youtu.be",
             "instagram.com",
             "www.instagram.com"
@@ -181,16 +183,22 @@ public class LinkParserUtil {
         return cleanUrl + "embed/captioned/";
     }
 
-    // Format responsive HTML for embedding YouTube in WebView with strict origin/referrer headers
+    // Format responsive HTML for embedding YouTube in WebView with valid app Referer/origin (avoids Error 153)
     public static String getYouTubeEmbedHtml(String videoId) {
         String safeId = (videoId != null && SAFE_YOUTUBE_ID.matcher(videoId).matches()) ? videoId : "";
+        String encodedOrigin;
+        try {
+            encodedOrigin = URLEncoder.encode(EMBED_APP_ORIGIN, StandardCharsets.UTF_8.name());
+        } catch (UnsupportedEncodingException e) {
+            encodedOrigin = "https%3A%2F%2Fcom.example.annapurna";
+        }
         return "<!DOCTYPE html><html><head>" +
                 "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">" +
                 "<style>html,body{margin:0;padding:0;width:100%;height:100%;background-color:#000000;overflow:hidden;}" +
                 "iframe{width:100%;height:100%;border:0;display:block;}</style>" +
                 "</head><body>" +
-                "<iframe src=\"https://www.youtube-nocookie.com/embed/" + safeId +
-                "?playsinline=1&enablejsapi=1&rel=0&fs=1&autoplay=0&origin=https%3A%2F%2Fwww.youtube-nocookie.com\" " +
+                "<iframe src=\"https://www.youtube.com/embed/" + safeId +
+                "?playsinline=1&enablejsapi=1&rel=0&fs=1&autoplay=1&origin=" + encodedOrigin + "\" " +
                 "referrerpolicy=\"strict-origin-when-cross-origin\" " +
                 "allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen\" " +
                 "allowfullscreen></iframe>" +

@@ -89,8 +89,10 @@ public class LinkParserUtilTest {
     @Test
     public void testEmbedHtml() {
         String ytHtml = LinkParserUtil.getYouTubeEmbedHtml("vid123");
-        assertTrue(ytHtml.contains("vid123"));
+        assertTrue(ytHtml.contains("https://www.youtube.com/embed/vid123"));
+        assertTrue(ytHtml.contains("autoplay=1"));
         assertTrue(ytHtml.contains("strict-origin-when-cross-origin"));
+        assertTrue(LinkParserUtil.isAllowedEmbedUri("https://consent.youtube.com/m?continue=https://www.youtube.com"));
 
         String igHtml = LinkParserUtil.getInstagramEmbedHtml("https://instagram.com/p/abc?igsh=123");
         assertTrue(igHtml.contains("https://www.instagram.com/p/abc/embed"));

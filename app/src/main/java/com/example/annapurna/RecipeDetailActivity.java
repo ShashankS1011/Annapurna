@@ -18,6 +18,7 @@ import android.text.InputType;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.WindowManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -944,9 +945,8 @@ public class RecipeDetailActivity extends BaseActivity {
             settings.setMediaPlaybackRequiresUserGesture(false);
             settings.setAllowFileAccess(false);
             settings.setAllowContentAccess(false);
-
-            String defaultUserAgent = settings.getUserAgentString();
-            settings.setUserAgentString(defaultUserAgent.replace("Android", "Android 10; Mobile"));
+            settings.setJavaScriptCanOpenWindowsAutomatically(false);
+            settings.setSupportMultipleWindows(false);
 
             webViewPlayer.setWebViewClient(new WebViewClient() {
                 @Override
@@ -956,9 +956,15 @@ public class RecipeDetailActivity extends BaseActivity {
                     if (LinkParserUtil.isAllowedEmbedUri(uri.toString())) {
                         return false;
                     }
-                    try {
-                        startActivity(new Intent(Intent.ACTION_VIEW, uri));
-                    } catch (Exception ignored) {
+                    if (!request.isForMainFrame()) {
+                        return true;
+                    }
+                    String scheme = uri.getScheme();
+                    if ("https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme)) {
+                        try {
+                            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                        } catch (Exception ignored) {
+                        }
                     }
                     return true;
                 }
@@ -1114,7 +1120,7 @@ public class RecipeDetailActivity extends BaseActivity {
                 if (layoutVideoPlayOverlay != null) layoutVideoPlayOverlay.setVisibility(View.GONE);
                 webViewPlayer.setVisibility(View.VISIBLE);
                 String htmlData = LinkParserUtil.getYouTubeEmbedHtml(videoId);
-                webViewPlayer.loadDataWithBaseURL("https://www.youtube-nocookie.com", htmlData, "text/html", "utf-8", null);
+                webViewPlayer.loadDataWithBaseURL(LinkParserUtil.EMBED_APP_ORIGIN, htmlData, "text/html", "utf-8", null);
                 if (btnMediaPlayToggle != null) {
                     btnMediaPlayToggle.setText(R.string.action_show_cover);
                 }
@@ -1453,6 +1459,11 @@ public class RecipeDetailActivity extends BaseActivity {
             textToSpeech.shutdown();
         }
         if (webViewPlayer != null) {
+            ViewParent parent = webViewPlayer.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(webViewPlayer);
+            }
+            webViewPlayer.loadUrl("about:blank");
             webViewPlayer.destroy();
         }
     }

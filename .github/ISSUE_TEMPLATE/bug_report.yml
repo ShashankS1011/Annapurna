@@ -1,0 +1,53 @@
+name: Bug Report
+description: Report a crash, layout issue, or unexpected behavior in Annapurna
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. Please provide clear reproduction details so we can diagnose it quickly.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+      placeholder: Opening a recipe with a local video crashes when rotating...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      value: |
+        1. Open Annapurna and go to '...'
+        2. Tap on '...'
+        3. Observe '...'
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App Version
+      placeholder: v2.3.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device & Android Version
+      placeholder: e.g. Pixel 7, Android 15
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme / Appearance
+      options:
+        - System Default
+        - Light Mode
+        - Dark Mode
+        - Kesar / Tulsi / Mitti / Masala / Haldi
+  - type: textarea
+    id: logs
+    attributes:
+      label: Stack Trace or Logs (Optional)
+      render: text

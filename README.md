@@ -4,14 +4,37 @@
 [![CodeQL](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
+[![Good First Issues](https://img.shields.io/github/issues/ShashankS1011/Annapurna/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 Annapurna is an offline-first native Android application built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. Built with Java 11, Room Persistence Library (Schema v6), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
+
+![Annapurna Showcase Banner](docs/social-preview.png)
 
 ---
 
 ## Download
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v2.2.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download_APK-v2.3.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
+
+---
+
+## Visual Showcase & Spice Themes
+
+Annapurna ships with 5 adaptive Spice Themes (`Kesar`, `Tulsi`, `Mitti`, `Masala`, and `Haldi`) supporting System Default, Light, and Dark appearance modes across activities and the home screen widget.
+
+![Annapurna Spice Themes Palette](docs/spice-themes-palette.png)
+
+### Screen Gallery Checklist
+
+When capturing or updating real device screenshots under `docs/screenshots/`, match the slots below to display them side-by-side:
+
+| Screen | Purpose | Target Asset Path |
+| :--- | :--- | :--- |
+| **Recipe Vault** | Search, category chips, sorting, and favorite toggles | `docs/screenshots/01-recipe-vault.png` |
+| **Recipe Detail & Scaler** | Dynamic serving scaling, timers, TTS steps, and video playback | `docs/screenshots/02-recipe-detail.png` |
+| **7-Day Meal Planner** | Weekly Breakfast/Lunch/Snack/Dinner slots and daily macros | `docs/screenshots/03-meal-planner.png` |
+| **Grocery & Pantry** | Progress bar, pantry auto-matching, and checklist sharing | `docs/screenshots/04-grocery-pantry.png` |
+| **Themes & Settings** | 5 Spice Themes, Light/Dark modes, and v3 JSON backup | `docs/screenshots/05-settings-themes.png` |
 
 ---
 
@@ -132,7 +155,12 @@ Annapurna/
 │       │       └── values-hi/                      # Hindi translations & plurals
 │       ├── test/                                   # Local JVM unit tests
 │       └── androidTest/                            # Instrumented Room, Backup & WebParser tests
-├── .github/workflows/                              # Android CI & CodeQL workflows
+├── docs/                                           # Social preview banner & theme palette visuals
+├── .github/
+│   ├── ISSUE_TEMPLATE/                             # Bug report & feature request forms
+│   ├── PULL_REQUEST_TEMPLATE.md                    # PR verification checklist
+│   └── workflows/                                  # Android CI & CodeQL workflows
+├── CONTRIBUTING.md                                 # Contributor setup & style guide
 └── README.md
 ```
 
@@ -151,7 +179,7 @@ Annapurna/
 git clone https://github.com/ShashankS1011/Annapurna.git
 cd Annapurna
 
-# Run local unit tests
+# Run local JVM unit tests
 ./gradlew testDebugUnitTest
 
 # Run Android Lint checks
@@ -160,6 +188,12 @@ cd Annapurna
 # Build debug & release APKs
 ./gradlew assembleDebug assembleRelease
 ```
+
+---
+
+## Contributing
+
+Contributions, translations, bug reports, and UI improvements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and check open [`good first issue`](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) tickets if you are looking for a great place to start.
 
 ---
 

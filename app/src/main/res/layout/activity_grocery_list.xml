@@ -22,7 +22,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
             android:padding="4dp"
-            android:src="@android:drawable/ic_menu_revert"
+            android:src="@drawable/ic_back"
             app:tint="@color/white" />
 
         <TextView
@@ -44,7 +44,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_share_grocery"
             android:padding="6dp"
-            android:src="@android:drawable/ic_menu_share"
+            android:src="@drawable/ic_share"
             app:tint="@color/white" />
 
         <ImageButton
@@ -54,7 +54,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_clear_purchased"
             android:padding="6dp"
-            android:src="@android:drawable/ic_menu_delete"
+            android:src="@drawable/ic_delete"
             app:tint="@color/white" />
 
     </LinearLayout>

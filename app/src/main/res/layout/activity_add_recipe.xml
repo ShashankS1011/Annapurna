@@ -22,7 +22,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
             android:padding="8dp"
-            android:src="@android:drawable/ic_menu_revert"
+            android:src="@drawable/ic_back"
             app:tint="?attr/kitchenPrimary" />
 
         <TextView
@@ -84,7 +84,8 @@
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
-                        app:startIconDrawable="@android:drawable/ic_menu_edit">
+                        app:startIconDrawable="@drawable/ic_restaurant_menu"
+                        app:startIconTint="?attr/kitchenPrimary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editRecipeName"
@@ -105,7 +106,8 @@
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
-                        app:startIconDrawable="@android:drawable/ic_menu_myplaces">
+                        app:startIconDrawable="@drawable/ic_person_chef"
+                        app:startIconTint="?attr/kitchenPrimary">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/editChefName"
@@ -369,7 +371,8 @@
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
-                        app:startIconDrawable="@android:drawable/btn_star">
+                        app:startIconDrawable="@drawable/ic_lightbulb"
+                        app:startIconTint="?attr/kitchenPrimary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editSecretTip"
@@ -391,7 +394,8 @@
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
-                        app:startIconDrawable="@android:drawable/ic_menu_today">
+                        app:startIconDrawable="@drawable/ic_celebration"
+                        app:startIconTint="?attr/kitchenPrimary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editOccasion"
@@ -584,7 +588,8 @@
                         app:boxCornerRadiusBottomStart="12dp"
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
-                        app:startIconDrawable="@android:drawable/ic_menu_share">
+                        app:startIconDrawable="@drawable/ic_link"
+                        app:startIconTint="?attr/kitchenPrimary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editVideoUrl"
@@ -651,7 +656,7 @@
                                 android:layout_width="32dp"
                                 android:layout_height="32dp"
                                 android:contentDescription="@string/desc_video_camera"
-                                android:src="@android:drawable/ic_menu_camera"
+                                android:src="@drawable/ic_videocam"
                                 app:tint="?attr/kitchenPrimary" />
 
                             <Button

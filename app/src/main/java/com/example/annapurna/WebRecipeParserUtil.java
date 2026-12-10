@@ -31,18 +31,8 @@ public class WebRecipeParserUtil {
         public boolean hasRichDetails = false;
     }
 
-    private static final Pattern JSON_LD_PATTERN = Pattern.compile(
-            "(?is)<script[^>]*type=[\"']application/ld\\+json[\"'][^>]*>(.*?)</script>"
-    );
-    private static final Pattern OG_TITLE_PATTERN = Pattern.compile(
-            "(?is)<meta[^>]*property=[\"']og:title[\"'][^>]*content=[\"'](.*?)[\"'][^>]*>"
-    );
-    private static final Pattern OG_IMAGE_PATTERN = Pattern.compile(
-            "(?is)<meta[^>]*property=[\"']og:image[\"'][^>]*content=[\"'](.*?)[\"'][^>]*>"
-    );
-    private static final Pattern TITLE_TAG_PATTERN = Pattern.compile(
-            "(?is)<title[^>]*>(.*?)</title>"
-    );
+    private static final int MAX_HTML_LENGTH = 2_000_000;
+
     private static final Pattern ISO_DURATION_PATTERN = Pattern.compile(
             "P(?:\\d+D)?T?(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+)S)?",
             Pattern.CASE_INSENSITIVE
@@ -53,36 +43,146 @@ public class WebRecipeParserUtil {
         if (html == null || html.trim().isEmpty()) {
             return result;
         }
+        String boundedHtml = html.length() > MAX_HTML_LENGTH ? html.substring(0, MAX_HTML_LENGTH) : html;
+        String lowerHtml = boundedHtml.toLowerCase(Locale.ROOT);
 
-        Matcher ldMatcher = JSON_LD_PATTERN.matcher(html);
-        while (ldMatcher.find()) {
-            String jsonBlock = ldMatcher.group(1);
-            if (jsonBlock == null) continue;
-            JSONObject recipeObj = findRecipeNode(jsonBlock.trim());
-            if (recipeObj != null) {
-                populateFromJsonLd(recipeObj, result);
-                if (!result.name.isEmpty()) {
-                    return result;
+        int searchFrom = 0;
+        while (searchFrom < lowerHtml.length()) {
+            int scriptStart = lowerHtml.indexOf("<script", searchFrom);
+            if (scriptStart < 0) break;
+            int tagEnd = boundedHtml.indexOf('>', scriptStart + 7);
+            if (tagEnd < 0) break;
+
+            String openTagLower = lowerHtml.substring(scriptStart, tagEnd + 1);
+            int scriptClose = lowerHtml.indexOf("</script", tagEnd + 1);
+            if (scriptClose < 0) break;
+            int scriptCloseEnd = boundedHtml.indexOf('>', scriptClose + 8);
+            searchFrom = scriptCloseEnd >= 0 ? scriptCloseEnd + 1 : scriptClose + 8;
+
+            if (openTagLower.contains("application/ld+json")) {
+                String jsonBlock = boundedHtml.substring(tagEnd + 1, scriptClose).trim();
+                JSONObject recipeObj = findRecipeNode(jsonBlock);
+                if (recipeObj != null) {
+                    populateFromJsonLd(recipeObj, result);
+                    if (!result.name.isEmpty()) {
+                        return result;
+                    }
                 }
             }
         }
 
-        // Fallback to OpenGraph / <title>
-        Matcher ogTitleMatcher = OG_TITLE_PATTERN.matcher(html);
-        if (ogTitleMatcher.find()) {
-            result.name = cleanHtmlText(ogTitleMatcher.group(1));
+        // Fallback to OpenGraph / <title> using linear-time scanning
+        String ogTitle = extractMetaPropertyContent(boundedHtml, lowerHtml, "og:title");
+        if (!ogTitle.isEmpty()) {
+            result.name = cleanHtmlText(ogTitle);
         }
         if (result.name.isEmpty()) {
-            Matcher titleMatcher = TITLE_TAG_PATTERN.matcher(html);
-            if (titleMatcher.find()) {
-                result.name = cleanHtmlText(titleMatcher.group(1));
+            String titleInner = extractTitleTagText(boundedHtml, lowerHtml);
+            if (!titleInner.isEmpty()) {
+                result.name = cleanHtmlText(titleInner);
             }
         }
-        Matcher ogImgMatcher = OG_IMAGE_PATTERN.matcher(html);
-        if (ogImgMatcher.find()) {
-            result.thumbnailUrl = cleanHtmlText(ogImgMatcher.group(1));
+        String ogImage = extractMetaPropertyContent(boundedHtml, lowerHtml, "og:image");
+        if (!ogImage.isEmpty()) {
+            result.thumbnailUrl = cleanHtmlText(ogImage);
         }
         return result;
+    }
+
+    private static String extractMetaPropertyContent(String html, String lowerHtml, String propertyValue) {
+        int searchFrom = 0;
+        while (searchFrom < lowerHtml.length()) {
+            int metaStart = lowerHtml.indexOf("<meta", searchFrom);
+            if (metaStart < 0) break;
+            int tagEnd = findTagCloseIndex(html, metaStart + 5);
+            if (tagEnd < 0) break;
+            searchFrom = tagEnd + 1;
+
+            String tag = html.substring(metaStart, tagEnd + 1);
+            String lowerTag = lowerHtml.substring(metaStart, tagEnd + 1);
+            String prop = extractHtmlAttribute(tag, lowerTag, "property");
+            if (propertyValue.equalsIgnoreCase(prop)) {
+                String content = extractHtmlAttribute(tag, lowerTag, "content");
+                if (!content.isEmpty()) {
+                    return content;
+                }
+            }
+        }
+        return "";
+    }
+
+    private static String extractTitleTagText(String html, String lowerHtml) {
+        String openPrefix = "<title";
+        String closePrefix = "</title";
+        int searchFrom = 0;
+        while (searchFrom < lowerHtml.length()) {
+            int start = lowerHtml.indexOf(openPrefix, searchFrom);
+            if (start < 0) break;
+            int afterName = start + openPrefix.length();
+            if (afterName >= lowerHtml.length()) break;
+            char boundary = lowerHtml.charAt(afterName);
+            if (boundary != '>' && !Character.isWhitespace(boundary)) {
+                searchFrom = afterName;
+                continue;
+            }
+            int tagEnd = findTagCloseIndex(html, afterName);
+            if (tagEnd < 0) break;
+            int closeStart = lowerHtml.indexOf(closePrefix, tagEnd + 1);
+            if (closeStart < 0) break;
+            return html.substring(tagEnd + 1, closeStart);
+        }
+        return "";
+    }
+
+    private static int findTagCloseIndex(String html, int fromIndex) {
+        char activeQuote = 0;
+        for (int i = fromIndex; i < html.length(); i++) {
+            char c = html.charAt(i);
+            if (activeQuote != 0) {
+                if (c == activeQuote) activeQuote = 0;
+            } else {
+                if (c == '"' || c == '\'') {
+                    activeQuote = c;
+                } else if (c == '>') {
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
+    private static String extractHtmlAttribute(String tag, String lowerTag, String attrName) {
+        int searchFrom = 0;
+        while (searchFrom < lowerTag.length()) {
+            int idx = lowerTag.indexOf(attrName, searchFrom);
+            if (idx < 0) return "";
+            if (idx > 0 && Character.isLetterOrDigit(lowerTag.charAt(idx - 1))) {
+                searchFrom = idx + attrName.length();
+                continue;
+            }
+            int pos = idx + attrName.length();
+            while (pos < lowerTag.length() && Character.isWhitespace(lowerTag.charAt(pos))) pos++;
+            if (pos >= lowerTag.length() || lowerTag.charAt(pos) != '=') {
+                searchFrom = pos;
+                continue;
+            }
+            pos++;
+            while (pos < lowerTag.length() && Character.isWhitespace(lowerTag.charAt(pos))) pos++;
+            if (pos >= tag.length()) return "";
+
+            char quote = tag.charAt(pos);
+            if (quote == '"' || quote == '\'') {
+                int end = tag.indexOf(quote, pos + 1);
+                return end > pos ? tag.substring(pos + 1, end) : "";
+            } else {
+                int end = pos;
+                while (end < tag.length() && !Character.isWhitespace(tag.charAt(end)) && tag.charAt(end) != '>') {
+                    end++;
+                }
+                return tag.substring(pos, end);
+            }
+        }
+        return "";
     }
 
     private static JSONObject findRecipeNode(String rawJson) {
@@ -289,17 +389,49 @@ public class WebRecipeParserUtil {
     }
 
     static String cleanHtmlText(String text) {
-        if (text == null) return "";
-        return text.replaceAll("(?i)<[^>]*>", " ")
+        if (text == null || text.isEmpty()) return "";
+        StringBuilder stripped = new StringBuilder(text.length());
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c == '<') {
+                int close = text.indexOf('>', i + 1);
+                if (close >= 0) {
+                    stripped.append(' ');
+                    i = close;
+                    continue;
+                }
+            }
+            stripped.append(c);
+        }
+
+        String decoded = stripped.toString()
                 .replace("&amp;", "&")
                 .replace("&quot;", "\"")
                 .replace("&#39;", "'")
                 .replace("&apos;", "'")
                 .replace("&lt;", "<")
                 .replace("&gt;", ">")
-                .replace("&nbsp;", " ")
-                .replaceAll("\\s+", " ")
-                .trim();
+                .replace("&nbsp;", " ");
+
+        StringBuilder normalized = new StringBuilder(decoded.length());
+        boolean lastWasSpace = true;
+        for (int i = 0; i < decoded.length(); i++) {
+            char c = decoded.charAt(i);
+            if (Character.isWhitespace(c)) {
+                if (!lastWasSpace) {
+                    normalized.append(' ');
+                    lastWasSpace = true;
+                }
+            } else {
+                normalized.append(c);
+                lastWasSpace = false;
+            }
+        }
+        int len = normalized.length();
+        if (len > 0 && normalized.charAt(len - 1) == ' ') {
+            normalized.setLength(len - 1);
+        }
+        return normalized.toString();
     }
 
     public static String mapWebCategoryToAppCategory(String webCategory) {

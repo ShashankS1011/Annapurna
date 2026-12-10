@@ -759,9 +759,13 @@ public class RecipeDetailActivity extends BaseActivity {
         }
 
         if (btnFavorite != null) {
-            btnFavorite.setImageResource(
-                    recipe.isFavorite() ? android.R.drawable.btn_star_big_on : android.R.drawable.btn_star_big_off
-            );
+            if (recipe.isFavorite()) {
+                btnFavorite.setImageResource(R.drawable.ic_star_filled);
+                btnFavorite.clearColorFilter();
+            } else {
+                btnFavorite.setImageResource(R.drawable.ic_star_outline);
+                btnFavorite.setColorFilter(android.graphics.Color.WHITE);
+            }
         }
 
         if (recipe.getSecretTip() != null && !recipe.getSecretTip().trim().isEmpty()) {

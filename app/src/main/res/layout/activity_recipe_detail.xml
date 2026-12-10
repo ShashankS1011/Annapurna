@@ -21,7 +21,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
             android:padding="4dp"
-            android:src="@android:drawable/ic_menu_revert"
+            android:src="@drawable/ic_back"
             app:tint="@color/white" />
 
         <LinearLayout
@@ -37,7 +37,8 @@
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/desc_favorite"
-                android:src="@android:drawable/btn_star_big_off" />
+                android:src="@drawable/ic_star_outline"
+                app:tint="@color/white" />
 
             <ImageButton
                 android:id="@+id/btnDetailShare"
@@ -45,7 +46,7 @@
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/desc_share"
-                android:src="@android:drawable/ic_menu_share"
+                android:src="@drawable/ic_share"
                 app:tint="@color/white" />
         </LinearLayout>
     </RelativeLayout>

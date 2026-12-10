@@ -161,8 +161,8 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
             if (btnFavorite != null) {
                 btnFavorite.setImageResource(
                         recipe.isFavorite()
-                                ? android.R.drawable.btn_star_big_on
-                                : android.R.drawable.btn_star_big_off
+                                ? R.drawable.ic_star_filled
+                                : R.drawable.ic_star_outline
                 );
                 btnFavorite.setOnClickListener(v -> {
                     if (listener != null) listener.onFavoriteToggle(recipe);

@@ -77,4 +77,22 @@ public class WebRecipeParserUtilTest {
         assertEquals("Homemade Gulab Jamun & Syrup", parsed.name);
         assertEquals("https://example.com/jamun.jpg", parsed.thumbnailUrl);
     }
+
+    @Test
+    public void testTitleFallbackReversedMetaAndAdversarialHtml() {
+        StringBuilder adversarial = new StringBuilder("<html><head>");
+        for (int i = 0; i < 500; i++) {
+            adversarial.append("<script type='text/plain'><meta property='og:title' ").append(i);
+        }
+        adversarial.append("<meta content=\"<b>Palak</b>   Paneer\" property=\"og:title\" />");
+        adversarial.append("</head><body></body></html>");
+
+        WebRecipeParserUtil.ParsedWebRecipe parsed = WebRecipeParserUtil.parseHtml(adversarial.toString());
+        assertEquals("Palak Paneer", parsed.name);
+
+        WebRecipeParserUtil.ParsedWebRecipe titleOnly = WebRecipeParserUtil.parseHtml(
+                "<html><head><title>  Dal   Tadka Recipe </title></head></html>"
+        );
+        assertEquals("Dal Tadka Recipe", titleOnly.name);
+    }
 }

@@ -35,7 +35,7 @@ public class AnnapurnaApp extends Application {
         ShortcutInfoCompat addRecipeShortcut = new ShortcutInfoCompat.Builder(this, "add_recipe")
                 .setShortLabel(getString(R.string.shortcut_add_recipe_short))
                 .setLongLabel(getString(R.string.shortcut_add_recipe_long))
-                .setIcon(IconCompat.createWithResource(this, android.R.drawable.ic_input_add))
+                .setIcon(IconCompat.createWithResource(this, R.drawable.ic_shortcut_add))
                 .setIntent(addRecipeIntent)
                 .build();
 
@@ -44,7 +44,7 @@ public class AnnapurnaApp extends Application {
         ShortcutInfoCompat groceryShortcut = new ShortcutInfoCompat.Builder(this, "grocery_list")
                 .setShortLabel(getString(R.string.shortcut_grocery_short))
                 .setLongLabel(getString(R.string.shortcut_grocery_long))
-                .setIcon(IconCompat.createWithResource(this, android.R.drawable.ic_menu_agenda))
+                .setIcon(IconCompat.createWithResource(this, R.drawable.ic_shortcut_grocery))
                 .setIntent(groceryIntent)
                 .build();
 

@@ -56,7 +56,7 @@
                 android:contentDescription="@string/desc_toggle_theme"
                 android:focusable="true"
                 android:padding="10dp"
-                android:src="@android:drawable/ic_menu_view"
+                android:src="@drawable/ic_theme_mode"
                 app:tint="?attr/kitchenPrimary" />
 
             <ImageView
@@ -68,7 +68,7 @@
                 android:contentDescription="@string/desc_meal_planner"
                 android:focusable="true"
                 android:padding="10dp"
-                android:src="@android:drawable/ic_menu_today"
+                android:src="@drawable/ic_calendar_today"
                 app:tint="?attr/kitchenPrimary" />
 
             <ImageView
@@ -80,7 +80,7 @@
                 android:contentDescription="@string/desc_grocery_list"
                 android:focusable="true"
                 android:padding="10dp"
-                android:src="@android:drawable/ic_menu_agenda"
+                android:src="@drawable/ic_grocery_list"
                 app:tint="?attr/kitchenPrimary" />
         </LinearLayout>
     </RelativeLayout>
@@ -111,8 +111,9 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@null"
-                android:drawableStart="@android:drawable/ic_menu_search"
+                android:drawableStart="@drawable/ic_search"
                 android:drawablePadding="12dp"
+                android:drawableTint="?attr/kitchenPrimary"
                 android:fontFamily="sans-serif"
                 android:hint="@string/search_recipes"
                 android:importantForAutofill="no"
@@ -128,7 +129,7 @@
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/desc_sort_recipes"
-                android:src="@android:drawable/ic_menu_sort_by_size"
+                android:src="@drawable/ic_sort"
                 app:tint="?attr/kitchenPrimary" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
@@ -314,7 +315,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@string/title_settings"
-            android:src="@android:drawable/ic_menu_manage"
+            android:src="@drawable/ic_settings"
             app:backgroundTint="?attr/kitchenPrimary"
             app:tint="@color/white" />
 
@@ -328,7 +329,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@string/desc_new_recipe"
-            android:src="@android:drawable/ic_input_add"
+            android:src="@drawable/ic_add"
             app:backgroundTint="?attr/kitchenPrimary"
             app:tint="@color/white" />
     </LinearLayout>

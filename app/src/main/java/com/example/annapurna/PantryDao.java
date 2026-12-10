@@ -19,6 +19,9 @@ public interface PantryDao {
     @Query("SELECT * FROM pantry_items WHERE isAvailable = 1")
     List<PantryItemEntity> getAvailablePantryItemsList();
 
+    @Query("SELECT * FROM pantry_items ORDER BY isAvailable DESC, id DESC")
+    List<PantryItemEntity> getAllPantryItemsList();
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insertPantryItem(PantryItemEntity item);
 

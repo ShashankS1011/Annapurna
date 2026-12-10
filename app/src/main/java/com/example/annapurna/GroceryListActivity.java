@@ -25,7 +25,6 @@ import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 
@@ -111,7 +110,8 @@ public class GroceryListActivity extends BaseActivity {
                 }
             }
 
-            tvProgressCount.setText(getString(R.string.grocery_progress_count, purchased, total));
+            tvProgressCount.setText(getResources().getQuantityString(
+                    R.plurals.grocery_progress_count_plurals, total, purchased, total));
             pbGroceryProgress.setMax(total > 0 ? total : 1);
             pbGroceryProgress.setProgress(purchased);
 
@@ -133,6 +133,19 @@ public class GroceryListActivity extends BaseActivity {
         }
 
         diskExecutor.execute(() -> {
+            List<GroceryItemEntity> existing = db.groceryDao().getAllGroceryItemsList();
+            for (GroceryItemEntity g : existing) {
+                if (!g.isPurchased() && g.getName() != null
+                        && g.getName().trim().equalsIgnoreCase(name)) {
+                    runOnUiThread(() -> {
+                        if (!isFinishing() && !isDestroyed()) {
+                            Toast.makeText(GroceryListActivity.this, R.string.toast_item_already_in_list, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                    return;
+                }
+            }
+
             GroceryItemEntity newItem = new GroceryItemEntity(name, getString(R.string.source_manual_add));
             db.groceryDao().insertGroceryItem(newItem);
             runOnUiThread(() -> {
@@ -189,10 +202,8 @@ public class GroceryListActivity extends BaseActivity {
 
             for (GroceryItemEntity g : allGrocery) {
                 if (!g.isPurchased() && g.getName() != null) {
-                    String gName = g.getName().toLowerCase(Locale.getDefault());
                     for (PantryItemEntity p : pantryItems) {
-                        if (p.getName() != null && !p.getName().trim().isEmpty()
-                                && gName.contains(p.getName().trim().toLowerCase(Locale.getDefault()))) {
+                        if (RecipeScalerUtil.matchesPantryItem(g.getName(), p.getName())) {
                             db.groceryDao().updatePurchasedStatus(g.getId(), true);
                             matched++;
                             break;
@@ -204,7 +215,9 @@ public class GroceryListActivity extends BaseActivity {
             final int count = matched;
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {
-                    Toast.makeText(this, getString(R.string.toast_matched_pantry, count), Toast.LENGTH_SHORT).show();
+                    String msg = getResources().getQuantityString(
+                            R.plurals.toast_matched_pantry_plurals, count, count);
+                    Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
                 }
             });
         });
@@ -254,7 +267,7 @@ public class GroceryListActivity extends BaseActivity {
                         LinearLayout row = new LinearLayout(this);
                         row.setOrientation(LinearLayout.HORIZONTAL);
                         TextView name = new TextView(this);
-                        name.setText("• " + item.getName());
+                        name.setText(getString(R.string.bullet_item_format, item.getName()));
                         name.setTextSize(15f);
                         name.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
                         MaterialButton btnRemove = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);

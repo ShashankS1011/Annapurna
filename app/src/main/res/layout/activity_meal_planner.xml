@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/kitchenBg"
     android:orientation="vertical">
 
     <!-- Top Navigation Header -->
@@ -20,7 +20,7 @@
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
+            android:contentDescription="@string/desc_back"
             android:padding="4dp"
             android:src="@android:drawable/ic_menu_revert"
             app:tint="@color/white" />
@@ -31,7 +31,7 @@
             android:layout_marginStart="16dp"
             android:layout_weight="1"
             android:fontFamily="sans-serif-bold"
-            android:text="Weekly Meal Planner"
+            android:text="@string/meal_planner_header"
             android:textColor="@color/white"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -41,7 +41,7 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Grocery"
+            android:text="@string/action_grocery"
             android:textColor="@color/white"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -51,7 +51,7 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Share Plan"
+            android:text="@string/action_share_plan"
             android:textColor="@color/white"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -61,7 +61,6 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/kitchenBg"
         android:clipToPadding="false"
         android:paddingHorizontal="12dp"
         android:paddingVertical="12dp"
@@ -80,49 +79,49 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Mon" />
+                android:text="@string/day_mon" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTuesday"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tue" />
+                android:text="@string/day_tue" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipWednesday"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Wed" />
+                android:text="@string/day_wed" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipThursday"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Thu" />
+                android:text="@string/day_thu" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFriday"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Fri" />
+                android:text="@string/day_fri" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSaturday"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sat" />
+                android:text="@string/day_sat" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSunday"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sun" />
+                android:text="@string/day_sun" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
@@ -130,12 +129,12 @@
         android:id="@+id/tvSelectedDayHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-bold"
         android:paddingHorizontal="16dp"
         android:paddingBottom="8dp"
-        android:fontFamily="sans-serif-bold"
-        android:text="Monday's Meal Schedule"
         android:textColor="?attr/kitchenTextMain"
-        android:textSize="16sp" />
+        android:textSize="16sp"
+        tools:text="Monday's Meal Schedule" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -171,7 +170,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-bold"
-                        android:text="Daily Nutrition Summary"
+                        android:text="@string/label_daily_nutrition_summary"
                         android:textColor="?attr/kitchenPrimary"
                         android:textSize="14sp" />
 
@@ -181,9 +180,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="sans-serif-medium"
-                        android:text="Calories: 0 kcal | Protein: 0g | Carbs: 0g | Fats: 0g"
                         android:textColor="?attr/kitchenTextSecondary"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        tools:text="Calories: 0 kcal | Protein: 0g | Carbs: 0g | Fats: 0g" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -216,7 +215,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-bold"
-                            android:text="Breakfast"
+                            android:text="@string/meal_breakfast"
                             android:textColor="?attr/kitchenPrimary"
                             android:textSize="16sp" />
 
@@ -225,7 +224,7 @@
                             style="@style/Widget.MaterialComponents.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="+ Plan"
+                            android:text="@string/action_plan_plus"
                             android:textColor="?attr/kitchenPrimary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -236,7 +235,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="sans-serif-medium"
-                        android:text="No meal planned"
+                        android:text="@string/label_no_meal_planned"
                         android:textColor="?attr/kitchenTextSecondary"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -271,7 +270,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-bold"
-                            android:text="Lunch"
+                            android:text="@string/meal_lunch"
                             android:textColor="?attr/kitchenPrimary"
                             android:textSize="16sp" />
 
@@ -280,7 +279,7 @@
                             style="@style/Widget.MaterialComponents.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="+ Plan"
+                            android:text="@string/action_plan_plus"
                             android:textColor="?attr/kitchenPrimary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -291,7 +290,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="sans-serif-medium"
-                        android:text="No meal planned"
+                        android:text="@string/label_no_meal_planned"
                         android:textColor="?attr/kitchenTextSecondary"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -326,7 +325,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-bold"
-                            android:text="Snacks"
+                            android:text="@string/meal_snacks"
                             android:textColor="?attr/kitchenPrimary"
                             android:textSize="16sp" />
 
@@ -335,7 +334,7 @@
                             style="@style/Widget.MaterialComponents.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="+ Plan"
+                            android:text="@string/action_plan_plus"
                             android:textColor="?attr/kitchenPrimary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -346,7 +345,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="sans-serif-medium"
-                        android:text="No meal planned"
+                        android:text="@string/label_no_meal_planned"
                         android:textColor="?attr/kitchenTextSecondary"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -381,7 +380,7 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-bold"
-                            android:text="Dinner"
+                            android:text="@string/meal_dinner"
                             android:textColor="?attr/kitchenPrimary"
                             android:textSize="16sp" />
 
@@ -390,7 +389,7 @@
                             style="@style/Widget.MaterialComponents.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="+ Plan"
+                            android:text="@string/action_plan_plus"
                             android:textColor="?attr/kitchenPrimary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -401,7 +400,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="sans-serif-medium"
-                        android:text="No meal planned"
+                        android:text="@string/label_no_meal_planned"
                         android:textColor="?attr/kitchenTextSecondary"
                         android:textSize="14sp" />
                 </LinearLayout>

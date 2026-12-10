@@ -17,7 +17,7 @@ import java.util.List;
 public interface RecipeDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    void insertRecipe(RecipeEntity recipe);
+    long insertRecipe(RecipeEntity recipe);
 
     @Update
     void updateRecipe(RecipeEntity recipe);

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/kitchenBg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -17,14 +17,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            tools:ignore="UseCompoundDrawables">
 
             <ImageView
                 android:id="@+id/btnAboutBack"
                 android:layout_width="36dp"
                 android:layout_height="36dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Back"
+                android:contentDescription="@string/desc_back"
                 android:padding="6dp"
                 android:src="@android:drawable/ic_menu_revert"
                 app:tint="?attr/kitchenPrimary" />
@@ -72,9 +73,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:fontFamily="sans-serif"
-                android:text="Version 1.1.0 (Enterprise)"
                 android:textColor="?attr/kitchenTextSecondary"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                tools:text="Version 2.2.0" />
 
             <TextView
                 android:id="@+id/txtAboutTagline"
@@ -146,7 +147,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-bold"
-                    android:text="Enterprise Capabilities"
+                    android:text="@string/about_capabilities_title"
                     android:textColor="?attr/kitchenPrimary"
                     android:textSize="18sp" />
 
@@ -156,7 +157,7 @@
                     android:layout_marginTop="8dp"
                     android:fontFamily="sans-serif"
                     android:lineSpacingExtra="4dp"
-                    android:text="• Offline Generational Room Database\n• Smart Video Integration &amp; Timestamp Resume\n• Active Kitchen Assistance (Wake Lock)\n• Dynamic Spice Themes (Kesar, Tulsi, Mitti, Masala, Haldi)\n• Smart Grocery List Generator\n• Interactive Cooking Timers &amp; Multi-Timer Support\n• Voice-Controlled Hands-Free Cooking Assistant\n• System Share Sheet Target for YouTube &amp; Instagram"
+                    android:text="@string/about_capabilities_body"
                     android:textColor="?attr/kitchenTextMain"
                     android:textSize="14sp" />
             </LinearLayout>

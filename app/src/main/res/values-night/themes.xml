@@ -4,6 +4,7 @@
     <style name="Theme.Annapurna" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:statusBarColor">@color/black</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">?attr/kitchenBg</item>
 
         <item name="kitchenPrimary">@color/kesar_accent</item>
         <item name="kitchenPrimaryDark">@color/black</item>
@@ -11,6 +12,12 @@
         <item name="kitchenBg">@color/kesar_bg_dark</item>
         <item name="kitchenTextMain">@color/text_light</item>
         <item name="kitchenTextSecondary">@color/text_muted_dark</item>
+    </style>
+
+    <style name="Theme.Annapurna.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/kesar_bg_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.Annapurna</item>
     </style>
 
     <style name="Theme.Annapurna.Kesar" parent="Theme.Annapurna">

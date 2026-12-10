@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Network permissions for streaming YouTube / Instagram videos -->
+    <!-- Network permissions for streaming YouTube / Instagram videos and importing recipe URLs -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
-    <!-- Permissions for picking and playing local video files -->
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
 
     <application
         android:name=".AnnapurnaApp"
@@ -23,27 +17,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Annapurna">
 
-        <!-- Splash Activity (Launcher) -->
+        <!-- Main Dashboard Activity (Launcher with Android 12+ SplashScreen) -->
         <activity
-            android:name=".SplashActivity"
+            android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.Annapurna">
+            android:theme="@style/Theme.Annapurna.Starting"
+            android:windowSoftInputMode="adjustPan">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
         </activity>
-
-        <!-- Main Dashboard Activity -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustPan" />
 
         <!-- Add Recipe Activity -->
         <activity

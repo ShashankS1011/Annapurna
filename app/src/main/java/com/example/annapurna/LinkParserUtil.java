@@ -1,5 +1,10 @@
 package com.example.annapurna;
 
+import java.net.URI;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -12,6 +17,16 @@ public class LinkParserUtil {
     private static final Pattern URL_PATTERN = Pattern.compile("(https?://\\S+)");
     private static final Pattern YOUTUBE_ID_PATTERN = Pattern.compile("(?<=watch\\?v=|/videos/|embed/|youtu\\.be/|/shorts/|&v=)[^#&?]*");
     private static final Pattern SAFE_YOUTUBE_ID = Pattern.compile("^[A-Za-z0-9_-]{1,20}$");
+    private static final Set<String> ALLOWED_EMBED_HOSTS = new HashSet<>(Arrays.asList(
+            "youtube-nocookie.com",
+            "www.youtube-nocookie.com",
+            "youtube.com",
+            "www.youtube.com",
+            "m.youtube.com",
+            "youtu.be",
+            "instagram.com",
+            "www.instagram.com"
+    ));
 
     // Extract raw HTTP/HTTPS URL from text shared by external apps
     public static String extractUrl(String text) {
@@ -28,13 +43,36 @@ public class LinkParserUtil {
         if (url == null || url.trim().isEmpty()) {
             return SOURCE_LOCAL;
         }
-        String lowerUrl = url.toLowerCase();
+        String lowerUrl = url.toLowerCase(Locale.ROOT);
         if (lowerUrl.contains("youtube.com") || lowerUrl.contains("youtu.be")) {
             return SOURCE_YOUTUBE;
         } else if (lowerUrl.contains("instagram.com")) {
             return SOURCE_INSTAGRAM;
         }
         return SOURCE_LOCAL;
+    }
+
+    /**
+     * Allowlist check for WebView top-level/frame navigation URLs inside embedded players.
+     */
+    public static boolean isAllowedEmbedUri(String url) {
+        if (url == null || url.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            URI uri = URI.create(url.trim());
+            String scheme = uri.getScheme();
+            String host = uri.getHost();
+            if (scheme == null || host == null) {
+                return false;
+            }
+            if (!"https".equalsIgnoreCase(scheme)) {
+                return false;
+            }
+            return ALLOWED_EMBED_HOSTS.contains(host.toLowerCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     // Extract YouTube video ID from standard URLs, short links, or Shorts

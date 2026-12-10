@@ -93,4 +93,16 @@ public class RecipeScalerUtil {
         }
         return formatted;
     }
+
+    /**
+     * Whole-word case-insensitive pantry matching (prevents e.g. "oil" matching "boiled eggs").
+     */
+    public static boolean matchesPantryItem(String groceryItemName, String pantryItemName) {
+        if (groceryItemName == null || pantryItemName == null) return false;
+        String g = groceryItemName.trim().toLowerCase(Locale.ROOT);
+        String p = pantryItemName.trim().toLowerCase(Locale.ROOT);
+        if (g.isEmpty() || p.isEmpty()) return false;
+        Pattern wordPattern = Pattern.compile("(?<![\\p{L}\\p{N}])" + Pattern.quote(p) + "(?![\\p{L}\\p{N}])");
+        return wordPattern.matcher(g).find();
+    }
 }

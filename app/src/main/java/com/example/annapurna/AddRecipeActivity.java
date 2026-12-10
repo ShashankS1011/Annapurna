@@ -30,10 +30,17 @@ public class AddRecipeActivity extends BaseActivity {
 
     public static final String EXTRA_RECIPE_ID = "RECIPE_ID";
 
+    private static final String[] CATEGORY_KEYS = new String[]{
+            "Main Course", "Breakfast", "Snacks", "Sweets", "Beverages", "Side Dish", "General"
+    };
+    private static final String[] DIFFICULTY_KEYS = new String[]{
+            "Easy", "Medium", "Hard"
+    };
+
     // View References
     private ImageView btnBack, imgVideoPreview;
     private TextView txtAddRecipeTitle;
-    private TextInputEditText editRecipeName, editChefName, editPrepTime, editCookTime;
+    private TextInputEditText editRecipeName, editChefName, editPrepTime, editCookTime, editServings;
     private TextInputEditText editIngredients, editInstructions;
     private TextInputEditText editSecretTip, editOccasion, editNotes, editVideoUrl;
     private TextInputEditText editCalories, editProtein, editCarbs, editFats;
@@ -60,8 +67,7 @@ public class AddRecipeActivity extends BaseActivity {
                                     videoUri,
                                     Intent.FLAG_GRANT_READ_URI_PERMISSION
                             );
-                        } catch (SecurityException e) {
-                            // Best-effort persistable permission
+                        } catch (SecurityException ignored) {
                         }
 
                         selectedVideoPath = videoUri.toString();
@@ -103,6 +109,9 @@ public class AddRecipeActivity extends BaseActivity {
             btnSaveRecipe.setText(R.string.action_update_recipe);
             loadExistingRecipe(recipeId);
         } else {
+            if (editServings != null) {
+                editServings.setText(String.valueOf(RecipeScalerUtil.DEFAULT_BASE_SERVINGS));
+            }
             handleIncomingSharedText(getIntent());
         }
 
@@ -138,6 +147,7 @@ public class AddRecipeActivity extends BaseActivity {
         spinnerDifficulty = findViewById(R.id.spinnerDifficulty);
         editPrepTime = findViewById(R.id.editPrepTime);
         editCookTime = findViewById(R.id.editCookTime);
+        editServings = findViewById(R.id.editServings);
 
         editIngredients = findViewById(R.id.editIngredients);
         editInstructions = findViewById(R.id.editInstructions);
@@ -174,17 +184,27 @@ public class AddRecipeActivity extends BaseActivity {
     }
 
     private void setupCategorySpinner() {
-        String[] categories = new String[]{
-                "Main Course", "Breakfast", "Snacks", "Sweets", "Beverages", "Side Dish", "General"
+        String[] localizedCategories = new String[]{
+                getString(R.string.cat_main_course),
+                getString(R.string.cat_breakfast),
+                getString(R.string.cat_snacks),
+                getString(R.string.cat_sweets),
+                getString(R.string.cat_beverages),
+                getString(R.string.cat_side_dish),
+                getString(R.string.cat_general)
         };
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, categories);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, localizedCategories);
         spinnerCategory.setAdapter(adapter);
     }
 
     private void setupDifficultySpinner() {
         if (spinnerDifficulty == null) return;
-        String[] levels = new String[]{"Easy", "Medium", "Hard"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, levels);
+        String[] localizedLevels = new String[]{
+                getString(R.string.diff_easy),
+                getString(R.string.diff_medium),
+                getString(R.string.diff_hard)
+        };
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, localizedLevels);
         spinnerDifficulty.setAdapter(adapter);
     }
 
@@ -206,35 +226,23 @@ public class AddRecipeActivity extends BaseActivity {
                 if (editCookTime != null && recipe.getCookTimeMinutes() > 0) {
                     editCookTime.setText(String.valueOf(recipe.getCookTimeMinutes()));
                 }
+                if (editServings != null) {
+                    editServings.setText(String.valueOf(recipe.getServings()));
+                }
 
                 if (editCalories != null) editCalories.setText(recipe.getCalories());
                 if (editProtein != null) editProtein.setText(recipe.getProtein());
                 if (editCarbs != null) editCarbs.setText(recipe.getCarbs());
                 if (editFats != null) editFats.setText(recipe.getFats());
 
-                @SuppressWarnings("unchecked")
-                ArrayAdapter<String> adapter = (ArrayAdapter<String>) spinnerCategory.getAdapter();
-                if (adapter != null) {
-                    String cat = normalizeCategoryForSpinner(recipe.getCategory());
-                    int position = adapter.getPosition(cat);
-                    if (position >= 0) {
-                        spinnerCategory.setSelection(position);
-                    }
-                }
+                selectCategorySpinnerByKey(normalizeCategoryForSpinner(recipe.getCategory()));
+                selectDifficultySpinnerByKey(recipe.getDifficulty());
 
-                if (spinnerDifficulty != null && recipe.getDifficulty() != null) {
-                    @SuppressWarnings("unchecked")
-                    ArrayAdapter<String> diffAdapter = (ArrayAdapter<String>) spinnerDifficulty.getAdapter();
-                    if (diffAdapter != null) {
-                        int diffPos = diffAdapter.getPosition(recipe.getDifficulty());
-                        if (diffPos >= 0) {
-                            spinnerDifficulty.setSelection(diffPos);
-                        }
-                    }
-                }
+                generatedThumbnailUrl = recipe.getThumbnailUrl() != null ? recipe.getThumbnailUrl() : "";
 
                 if (recipe.getVideoPath() != null && !recipe.getVideoPath().isEmpty()) {
-                    if (LinkParserUtil.SOURCE_LOCAL.equalsIgnoreCase(recipe.getVideoSource())) {
+                    if (LinkParserUtil.SOURCE_LOCAL.equalsIgnoreCase(recipe.getVideoSource())
+                            && !recipe.getVideoPath().startsWith("http")) {
                         selectedVideoPath = recipe.getVideoPath();
                         currentVideoSource = LinkParserUtil.SOURCE_LOCAL;
                         txtDetectedSource.setText(getString(R.string.source_local_video));
@@ -247,6 +255,25 @@ public class AddRecipeActivity extends BaseActivity {
                 }
             }
         });
+    }
+
+    private void selectCategorySpinnerByKey(String categoryKey) {
+        for (int i = 0; i < CATEGORY_KEYS.length; i++) {
+            if (CATEGORY_KEYS[i].equalsIgnoreCase(categoryKey)) {
+                spinnerCategory.setSelection(i);
+                return;
+            }
+        }
+    }
+
+    private void selectDifficultySpinnerByKey(String difficultyKey) {
+        if (spinnerDifficulty == null || difficultyKey == null) return;
+        for (int i = 0; i < DIFFICULTY_KEYS.length; i++) {
+            if (DIFFICULTY_KEYS[i].equalsIgnoreCase(difficultyKey)) {
+                spinnerDifficulty.setSelection(i);
+                return;
+            }
+        }
     }
 
     private String normalizeCategoryForSpinner(String category) {
@@ -268,12 +295,16 @@ public class AddRecipeActivity extends BaseActivity {
 
     private void processEnteredUrl(String rawText) {
         if (rawText == null || rawText.trim().isEmpty()) {
-            if (currentVideoSource.equals(LinkParserUtil.SOURCE_LOCAL) && !selectedVideoPath.isEmpty()) {
+            if (LinkParserUtil.SOURCE_LOCAL.equals(currentVideoSource)
+                    && !selectedVideoPath.isEmpty()
+                    && !selectedVideoPath.startsWith("http")) {
                 txtDetectedSource.setText(getString(R.string.source_local_video));
             } else {
                 txtDetectedSource.setText("");
                 cardPreviewContainer.setVisibility(View.GONE);
                 selectedVideoPath = "";
+                generatedThumbnailUrl = "";
+                currentVideoSource = LinkParserUtil.SOURCE_LOCAL;
             }
             return;
         }
@@ -324,10 +355,11 @@ public class AddRecipeActivity extends BaseActivity {
     private void saveRecipe() {
         String name = safeText(editRecipeName);
         String chef = safeText(editChefName);
-        String category = spinnerCategory.getSelectedItem() != null ? spinnerCategory.getSelectedItem().toString() : "General";
-        String difficulty = spinnerDifficulty != null && spinnerDifficulty.getSelectedItem() != null
-                ? spinnerDifficulty.getSelectedItem().toString()
-                : "Easy";
+        int catIdx = spinnerCategory.getSelectedItemPosition();
+        String category = (catIdx >= 0 && catIdx < CATEGORY_KEYS.length) ? CATEGORY_KEYS[catIdx] : "General";
+
+        int diffIdx = spinnerDifficulty != null ? spinnerDifficulty.getSelectedItemPosition() : 0;
+        String difficulty = (diffIdx >= 0 && diffIdx < DIFFICULTY_KEYS.length) ? DIFFICULTY_KEYS[diffIdx] : "Easy";
 
         if (name.isEmpty()) {
             editRecipeName.setError(getString(R.string.error_recipe_title_required));
@@ -341,6 +373,11 @@ public class AddRecipeActivity extends BaseActivity {
             return;
         }
 
+        int parsedServings = parseNonNegativeInt(editServings);
+        if (parsedServings <= 0) {
+            parsedServings = RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
+        }
+
         RecipeEntity recipe = existingRecipe != null ? existingRecipe : new RecipeEntity();
         recipe.setName(name);
         recipe.setChef(chef);
@@ -348,6 +385,7 @@ public class AddRecipeActivity extends BaseActivity {
         recipe.setDifficulty(difficulty);
         recipe.setPrepTimeMinutes(parseNonNegativeInt(editPrepTime));
         recipe.setCookTimeMinutes(parseNonNegativeInt(editCookTime));
+        recipe.setServings(parsedServings);
 
         recipe.setIngredients(safeText(editIngredients));
         recipe.setInstructions(safeText(editInstructions));
@@ -388,38 +426,63 @@ public class AddRecipeActivity extends BaseActivity {
             try {
                 URL url = new URL(cleanUrl);
                 conn = (HttpURLConnection) url.openConnection();
-                conn.setConnectTimeout(5000);
-                conn.setReadTimeout(5000);
+                conn.setConnectTimeout(7000);
+                conn.setReadTimeout(7000);
                 conn.setRequestProperty("User-Agent", "Mozilla/5.0");
 
                 StringBuilder html = new StringBuilder();
                 try (BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()))) {
                     String line;
-                    while ((line = reader.readLine()) != null && html.length() < 200_000) {
+                    while ((line = reader.readLine()) != null && html.length() < 400_000) {
                         html.append(line).append("\n");
                     }
                 }
 
-                String pageStr = html.toString();
-                String title = "";
-                int tStart = pageStr.indexOf("<title>");
-                int tEnd = pageStr.indexOf("</title>");
-                if (tStart != -1 && tEnd != -1 && tEnd > tStart) {
-                    title = pageStr.substring(tStart + 7, tEnd)
-                            .replaceAll("(?i)<[^>]*>", "")
-                            .replaceAll("\\s+", " ")
-                            .trim();
-                }
+                WebRecipeParserUtil.ParsedWebRecipe parsed = WebRecipeParserUtil.parseHtml(html.toString());
 
-                final String extractedTitle = title;
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
-                    if (!extractedTitle.isEmpty() && editRecipeName != null) {
-                        editRecipeName.setText(extractedTitle);
-                        Toast.makeText(this, R.string.toast_web_title_imported, Toast.LENGTH_SHORT).show();
-                    } else {
+                    if (parsed.name.isEmpty() && !parsed.hasRichDetails) {
                         Toast.makeText(this, R.string.toast_web_import_failed, Toast.LENGTH_SHORT).show();
+                        return;
                     }
+                    if (!parsed.name.isEmpty() && editRecipeName != null) {
+                        editRecipeName.setText(parsed.name);
+                    }
+                    if (!parsed.chef.isEmpty() && editChefName != null && safeText(editChefName).isEmpty()) {
+                        editChefName.setText(parsed.chef);
+                    }
+                    if (!parsed.category.isEmpty()) {
+                        selectCategorySpinnerByKey(WebRecipeParserUtil.mapWebCategoryToAppCategory(parsed.category));
+                    }
+                    if (parsed.prepTimeMinutes > 0 && editPrepTime != null) {
+                        editPrepTime.setText(String.valueOf(parsed.prepTimeMinutes));
+                    }
+                    if (parsed.cookTimeMinutes > 0 && editCookTime != null) {
+                        editCookTime.setText(String.valueOf(parsed.cookTimeMinutes));
+                    }
+                    if (parsed.servings > 0 && editServings != null) {
+                        editServings.setText(String.valueOf(parsed.servings));
+                    }
+                    if (!parsed.ingredients.isEmpty() && editIngredients != null) {
+                        editIngredients.setText(parsed.ingredients);
+                    }
+                    if (!parsed.instructions.isEmpty() && editInstructions != null) {
+                        editInstructions.setText(parsed.instructions);
+                    }
+                    if (!parsed.calories.isEmpty() && editCalories != null) editCalories.setText(parsed.calories);
+                    if (!parsed.protein.isEmpty() && editProtein != null) editProtein.setText(parsed.protein);
+                    if (!parsed.carbs.isEmpty() && editCarbs != null) editCarbs.setText(parsed.carbs);
+                    if (!parsed.fats.isEmpty() && editFats != null) editFats.setText(parsed.fats);
+                    if (!parsed.thumbnailUrl.isEmpty() && generatedThumbnailUrl.isEmpty()) {
+                        generatedThumbnailUrl = parsed.thumbnailUrl;
+                        cardPreviewContainer.setVisibility(View.VISIBLE);
+                        Glide.with(this).load(generatedThumbnailUrl).into(imgVideoPreview);
+                    }
+
+                    Toast.makeText(this,
+                            parsed.hasRichDetails ? R.string.toast_web_recipe_imported : R.string.toast_web_title_imported,
+                            Toast.LENGTH_SHORT).show();
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {

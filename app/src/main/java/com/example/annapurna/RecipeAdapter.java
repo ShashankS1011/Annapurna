@@ -1,5 +1,6 @@
 package com.example.annapurna;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,7 +41,8 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                     Objects.equals(oldItem.getVideoPath(), newItem.getVideoPath()) &&
                     oldItem.getPrepTimeMinutes() == newItem.getPrepTimeMinutes() &&
                     oldItem.getCookTimeMinutes() == newItem.getCookTimeMinutes() &&
-                    Objects.equals(oldItem.getDifficulty(), newItem.getDifficulty());
+                    Objects.equals(oldItem.getDifficulty(), newItem.getDifficulty()) &&
+                    oldItem.getServings() == newItem.getServings();
         }
     };
 
@@ -62,6 +64,30 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
         holder.bind(recipe, listener);
     }
 
+    public static String localizeCategory(Context context, String category) {
+        if (category == null) return "";
+        if ("Main Course".equalsIgnoreCase(category)) return context.getString(R.string.cat_main_course);
+        if ("Breakfast".equalsIgnoreCase(category)) return context.getString(R.string.cat_breakfast);
+        if ("Snacks".equalsIgnoreCase(category)) return context.getString(R.string.cat_snacks);
+        if ("Sweets".equalsIgnoreCase(category) || "Dessert".equalsIgnoreCase(category)) {
+            return context.getString(R.string.cat_sweets);
+        }
+        if ("Beverages".equalsIgnoreCase(category) || "Beverage".equalsIgnoreCase(category)) {
+            return context.getString(R.string.cat_beverages);
+        }
+        if ("Side Dish".equalsIgnoreCase(category)) return context.getString(R.string.cat_side_dish);
+        if ("General".equalsIgnoreCase(category)) return context.getString(R.string.cat_general);
+        return category;
+    }
+
+    public static String localizeDifficulty(Context context, String difficulty) {
+        if (difficulty == null) return "";
+        if ("Easy".equalsIgnoreCase(difficulty)) return context.getString(R.string.diff_easy);
+        if ("Medium".equalsIgnoreCase(difficulty)) return context.getString(R.string.diff_medium);
+        if ("Hard".equalsIgnoreCase(difficulty)) return context.getString(R.string.diff_hard);
+        return difficulty;
+    }
+
     static class RecipeViewHolder extends RecyclerView.ViewHolder {
         private final TextView txtName;
         private final TextView txtChef;
@@ -77,22 +103,25 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
         }
 
         public void bind(RecipeEntity recipe, OnRecipeClickListener listener) {
+            Context ctx = itemView.getContext();
             if (txtName != null) txtName.setText(recipe.getName());
             if (txtChef != null) {
                 String chef = recipe.getChef();
                 txtChef.setText(chef != null && !chef.trim().isEmpty()
-                        ? itemView.getContext().getString(R.string.label_by_chef, chef)
+                        ? ctx.getString(R.string.label_by_chef, chef)
                         : "");
             }
             if (txtCategory != null) {
                 StringBuilder meta = new StringBuilder();
-                if (recipe.getCategory() != null) meta.append(recipe.getCategory());
+                if (recipe.getCategory() != null) {
+                    meta.append(localizeCategory(ctx, recipe.getCategory()));
+                }
                 int totalTime = recipe.getPrepTimeMinutes() + recipe.getCookTimeMinutes();
                 if (totalTime > 0) {
                     meta.append(" • ").append(totalTime).append("m");
                 }
                 if (recipe.getDifficulty() != null && !recipe.getDifficulty().trim().isEmpty()) {
-                    meta.append(" • ").append(recipe.getDifficulty());
+                    meta.append(" • ").append(localizeDifficulty(ctx, recipe.getDifficulty()));
                 }
                 txtCategory.setText(meta.toString());
             }

@@ -6,11 +6,15 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.core.content.pm.ShortcutManagerCompat;
+import androidx.core.splashscreen.SplashScreen;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -26,6 +30,11 @@ import java.util.Locale;
 
 public class MainActivity extends BaseActivity {
 
+    private static final int SORT_NEWEST = 0;
+    private static final int SORT_AZ = 1;
+    private static final int SORT_QUICKEST = 2;
+    private static final int SORT_FAVORITES = 3;
+
     private TextView txtGreetingHeader;
     private EditText etSearch;
     private RecyclerView rvRecipes;
@@ -34,14 +43,22 @@ public class MainActivity extends BaseActivity {
     private RecipeAdapter recipeAdapter;
     private List<RecipeEntity> fullRecipeList = new ArrayList<>();
     private String selectedCategory = "ALL";
+    private int currentSortMode = SORT_NEWEST;
+
+    @Override
+    protected void onBeforeCreate() {
+        SplashScreen.installSplashScreen(this);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        handleShortcutIntent(getIntent());
 
         txtGreetingHeader = findViewById(R.id.txtGreetingHeader);
         etSearch = findViewById(R.id.etSearch);
+        ImageButton btnSortRecipes = findViewById(R.id.btnSortRecipes);
         rvRecipes = findViewById(R.id.rvRecipes);
         layoutEmptyState = findViewById(R.id.layoutEmptyState);
         MaterialButton btnEmptyAddRecipe = findViewById(R.id.btnEmptyAddRecipe);
@@ -65,13 +82,26 @@ public class MainActivity extends BaseActivity {
             filterRecipes(etSearch.getText() != null ? etSearch.getText().toString() : "");
         });
 
-        fabAddRecipe.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AddRecipeActivity.class)));
-        btnEmptyAddRecipe.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AddRecipeActivity.class)));
+        if (btnSortRecipes != null) {
+            btnSortRecipes.setOnClickListener(this::showSortMenu);
+        }
+
+        fabAddRecipe.setOnClickListener(v -> {
+            ShortcutManagerCompat.reportShortcutUsed(this, "add_recipe");
+            startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
+        });
+        btnEmptyAddRecipe.setOnClickListener(v -> {
+            ShortcutManagerCompat.reportShortcutUsed(this, "add_recipe");
+            startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
+        });
         if (fabSettings != null) {
             fabSettings.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
         }
         if (btnGrocery != null) {
-            btnGrocery.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, GroceryListActivity.class)));
+            btnGrocery.setOnClickListener(v -> {
+                ShortcutManagerCompat.reportShortcutUsed(this, "grocery_list");
+                startActivity(new Intent(MainActivity.this, GroceryListActivity.class));
+            });
         }
         if (btnMealPlanner != null) {
             btnMealPlanner.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MealPlannerActivity.class)));
@@ -135,6 +165,20 @@ public class MainActivity extends BaseActivity {
         });
     }
 
+    private void showSortMenu(View anchor) {
+        PopupMenu popup = new PopupMenu(this, anchor);
+        popup.getMenu().add(0, SORT_NEWEST, 0, R.string.sort_newest);
+        popup.getMenu().add(0, SORT_AZ, 1, R.string.sort_az);
+        popup.getMenu().add(0, SORT_QUICKEST, 2, R.string.sort_quickest);
+        popup.getMenu().add(0, SORT_FAVORITES, 3, R.string.sort_favorites);
+        popup.setOnMenuItemClickListener(item -> {
+            currentSortMode = item.getItemId();
+            filterRecipes(etSearch.getText() != null ? etSearch.getText().toString() : "");
+            return true;
+        });
+        popup.show();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -175,8 +219,34 @@ public class MainActivity extends BaseActivity {
             }
         }
 
+        sortRecipes(filtered);
         recipeAdapter.submitList(filtered);
         updateRecipeListVisibility(filtered);
+    }
+
+    private void sortRecipes(List<RecipeEntity> list) {
+        if (currentSortMode == SORT_AZ) {
+            list.sort((a, b) -> {
+                String na = a.getName() != null ? a.getName() : "";
+                String nb = b.getName() != null ? b.getName() : "";
+                return na.compareToIgnoreCase(nb);
+            });
+        } else if (currentSortMode == SORT_QUICKEST) {
+            list.sort((a, b) -> {
+                int ta = a.getPrepTimeMinutes() + a.getCookTimeMinutes();
+                int tb = b.getPrepTimeMinutes() + b.getCookTimeMinutes();
+                int scoreA = ta > 0 ? ta : Integer.MAX_VALUE;
+                int scoreB = tb > 0 ? tb : Integer.MAX_VALUE;
+                return Integer.compare(scoreA, scoreB);
+            });
+        } else if (currentSortMode == SORT_FAVORITES) {
+            list.sort((a, b) -> {
+                int favCmp = Boolean.compare(b.isFavorite(), a.isFavorite());
+                return favCmp != 0 ? favCmp : Integer.compare(b.getId(), a.getId());
+            });
+        } else {
+            list.sort((a, b) -> Integer.compare(b.getId(), a.getId()));
+        }
     }
 
     private boolean matchesSelectedCategory(RecipeEntity r) {
@@ -195,6 +265,27 @@ public class MainActivity extends BaseActivity {
 
     private boolean containsIgnoreCase(String value, String lowerQuery) {
         return value != null && value.toLowerCase(Locale.getDefault()).contains(lowerQuery);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleShortcutIntent(intent);
+    }
+
+    private void handleShortcutIntent(Intent intent) {
+        if (intent == null) return;
+        String action = intent.getAction();
+        if (AnnapurnaApp.ACTION_SHORTCUT_ADD_RECIPE.equals(action)) {
+            intent.setAction(null);
+            ShortcutManagerCompat.reportShortcutUsed(this, "add_recipe");
+            startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
+        } else if (AnnapurnaApp.ACTION_SHORTCUT_GROCERY.equals(action)) {
+            intent.setAction(null);
+            ShortcutManagerCompat.reportShortcutUsed(this, "grocery_list");
+            startActivity(new Intent(MainActivity.this, GroceryListActivity.class));
+        }
     }
 
     private void updateRecipeListVisibility(List<RecipeEntity> recipes) {

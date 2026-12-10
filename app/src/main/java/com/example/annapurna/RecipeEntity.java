@@ -189,10 +189,11 @@ public class RecipeEntity {
     public String getFats() { return fats; }
     public void setFats(String fats) { this.fats = fats; }
 
-    // NEW FIELDS FOR PREP TIME, COOK TIME, DIFFICULTY
+    // NEW FIELDS FOR PREP TIME, COOK TIME, DIFFICULTY, BASE SERVINGS
     private int prepTimeMinutes;
     private int cookTimeMinutes;
     private String difficulty;
+    private int servings = RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
 
     public int getPrepTimeMinutes() { return prepTimeMinutes; }
     public void setPrepTimeMinutes(int prepTimeMinutes) { this.prepTimeMinutes = prepTimeMinutes; }
@@ -202,4 +203,12 @@ public class RecipeEntity {
 
     public String getDifficulty() { return difficulty; }
     public void setDifficulty(String difficulty) { this.difficulty = difficulty; }
+
+    public int getServings() {
+        return servings > 0 ? servings : RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
+    }
+
+    public void setServings(int servings) {
+        this.servings = servings > 0 ? servings : RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
+    }
 }

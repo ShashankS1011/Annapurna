@@ -10,30 +10,42 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.ChipGroup;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 
 public class MealPlannerActivity extends BaseActivity {
+
+    private static final String[] CANONICAL_DAYS = new String[]{
+            "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+    };
 
     private TextView tvSelectedDayHeader;
     private TextView tvDailyNutritionSummary;
 
     private TextView tvBreakfastRecipeName;
     private MaterialButton btnPlanBreakfast;
+    private MaterialCardView cardBreakfast;
 
     private TextView tvLunchRecipeName;
     private MaterialButton btnPlanLunch;
+    private MaterialCardView cardLunch;
 
     private TextView tvSnacksRecipeName;
     private MaterialButton btnPlanSnacks;
+    private MaterialCardView cardSnacks;
 
     private TextView tvDinnerRecipeName;
     private MaterialButton btnPlanDinner;
+    private MaterialCardView cardDinner;
 
     private String currentDay = "Monday";
     private AppDatabase db;
@@ -56,15 +68,19 @@ public class MealPlannerActivity extends BaseActivity {
         ChipGroup cgDaysOfWeek = findViewById(R.id.cgDaysOfWeek);
         tvSelectedDayHeader = findViewById(R.id.tvSelectedDayHeader);
 
+        cardBreakfast = findViewById(R.id.cardBreakfast);
         tvBreakfastRecipeName = findViewById(R.id.tvBreakfastRecipeName);
         btnPlanBreakfast = findViewById(R.id.btnPlanBreakfast);
 
+        cardLunch = findViewById(R.id.cardLunch);
         tvLunchRecipeName = findViewById(R.id.tvLunchRecipeName);
         btnPlanLunch = findViewById(R.id.btnPlanLunch);
 
+        cardSnacks = findViewById(R.id.cardSnacks);
         tvSnacksRecipeName = findViewById(R.id.tvSnacksRecipeName);
         btnPlanSnacks = findViewById(R.id.btnPlanSnacks);
 
+        cardDinner = findViewById(R.id.cardDinner);
         tvDinnerRecipeName = findViewById(R.id.tvDinnerRecipeName);
         btnPlanDinner = findViewById(R.id.btnPlanDinner);
 
@@ -72,6 +88,7 @@ public class MealPlannerActivity extends BaseActivity {
         MaterialButton btnShareMealPlan = findViewById(R.id.btnShareMealPlan);
         tvDailyNutritionSummary = findViewById(R.id.tvDailyNutritionSummary);
 
+        tvSelectedDayHeader.setText(getString(R.string.day_meal_schedule, localizeDay(currentDay)));
         setupDaySelector(cgDaysOfWeek);
         setupSlotListeners();
 
@@ -82,7 +99,11 @@ public class MealPlannerActivity extends BaseActivity {
         if (btnShareMealPlan != null) {
             btnShareMealPlan.setOnClickListener(v -> shareWeeklyMealPlan());
         }
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
         loadMealPlansForDay(currentDay);
     }
 
@@ -99,7 +120,7 @@ public class MealPlannerActivity extends BaseActivity {
             else if (checkedId == R.id.chipSaturday) currentDay = "Saturday";
             else if (checkedId == R.id.chipSunday) currentDay = "Sunday";
 
-            tvSelectedDayHeader.setText(getString(R.string.day_meal_schedule, currentDay));
+            tvSelectedDayHeader.setText(getString(R.string.day_meal_schedule, localizeDay(currentDay)));
             loadMealPlansForDay(currentDay);
         });
     }
@@ -109,6 +130,22 @@ public class MealPlannerActivity extends BaseActivity {
         btnPlanLunch.setOnClickListener(v -> openRecipePickerDialog("Lunch"));
         btnPlanSnacks.setOnClickListener(v -> openRecipePickerDialog("Snacks"));
         btnPlanDinner.setOnClickListener(v -> openRecipePickerDialog("Dinner"));
+
+        if (cardBreakfast != null) cardBreakfast.setOnClickListener(v -> openPlannedRecipe("Breakfast"));
+        if (cardLunch != null) cardLunch.setOnClickListener(v -> openPlannedRecipe("Lunch"));
+        if (cardSnacks != null) cardSnacks.setOnClickListener(v -> openPlannedRecipe("Snacks"));
+        if (cardDinner != null) cardDinner.setOnClickListener(v -> openPlannedRecipe("Dinner"));
+    }
+
+    private void openPlannedRecipe(String mealType) {
+        MealPlanEntity plan = currentDayPlans.get(mealType);
+        if (plan == null || plan.getRecipeId() <= 0) {
+            openRecipePickerDialog(mealType);
+            return;
+        }
+        Intent intent = new Intent(this, RecipeDetailActivity.class);
+        intent.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, plan.getRecipeId());
+        startActivity(intent);
     }
 
     private void loadMealPlansForDay(String day) {
@@ -128,7 +165,13 @@ public class MealPlannerActivity extends BaseActivity {
                 }
             }
 
-            final String summary = getString(R.string.daily_nutrition_format, totalCal, totalProt, totalCarb, totalFat);
+            final String summary = getString(
+                    R.string.daily_nutrition_format,
+                    String.valueOf(totalCal),
+                    String.valueOf(totalProt),
+                    String.valueOf(totalCarb),
+                    String.valueOf(totalFat)
+            );
 
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
@@ -182,13 +225,13 @@ public class MealPlannerActivity extends BaseActivity {
                 List<String> recipeOptions = new ArrayList<>();
                 recipeOptions.add(getString(R.string.action_clear_meal_plan));
                 for (RecipeEntity r : recipes) {
-                    recipeOptions.add(r.getName() + " (" + r.getCategory() + ")");
+                    recipeOptions.add(r.getName() + " (" + RecipeAdapter.localizeCategory(this, r.getCategory()) + ")");
                 }
 
                 CharSequence[] items = recipeOptions.toArray(new CharSequence[0]);
 
                 new AlertDialog.Builder(this)
-                        .setTitle(getString(R.string.dialog_select_recipe_slot, currentDay, mealType))
+                        .setTitle(getString(R.string.dialog_select_recipe_slot, localizeDay(currentDay), localizeMealType(mealType)))
                         .setItems(items, (dialog, which) -> {
                             if (which == 0) {
                                 clearMealSlot(currentDay, mealType);
@@ -211,7 +254,7 @@ public class MealPlannerActivity extends BaseActivity {
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {
                     Toast.makeText(this,
-                            getString(R.string.toast_meal_planned, recipe.getName(), day, mealType),
+                            getString(R.string.toast_meal_planned, recipe.getName(), localizeDay(day), localizeMealType(mealType)),
                             Toast.LENGTH_SHORT).show();
                     loadMealPlansForDay(day);
                 }
@@ -226,7 +269,7 @@ public class MealPlannerActivity extends BaseActivity {
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {
                     Toast.makeText(this,
-                            getString(R.string.toast_meal_cleared, day, mealType),
+                            getString(R.string.toast_meal_cleared, localizeDay(day), localizeMealType(mealType)),
                             Toast.LENGTH_SHORT).show();
                     loadMealPlansForDay(day);
                 }
@@ -246,18 +289,22 @@ public class MealPlannerActivity extends BaseActivity {
                 return;
             }
 
-            List<GroceryItemEntity> itemsToAdd = new ArrayList<>();
-            int count = 0;
+            Set<String> existingKeys = new HashSet<>();
+            for (GroceryItemEntity g : db.groceryDao().getAllGroceryItemsList()) {
+                if (!g.isPurchased() && g.getName() != null) {
+                    existingKeys.add(g.getName().trim().toLowerCase(Locale.ROOT));
+                }
+            }
 
+            List<GroceryItemEntity> itemsToAdd = new ArrayList<>();
             for (MealPlanEntity plan : allPlans) {
                 RecipeEntity r = db.recipeDao().getRecipeByIdDirect(plan.getRecipeId());
                 if (r != null && r.getIngredients() != null && !r.getIngredients().trim().isEmpty()) {
                     String[] lines = r.getIngredients().split("\n|,");
                     for (String line : lines) {
                         String clean = line.trim().replaceAll("^[•\\-\\*]\\s*", "");
-                        if (!clean.isEmpty()) {
-                            itemsToAdd.add(new GroceryItemEntity(clean, plan.getRecipeName() + " (" + plan.getDayOfWeek() + ")"));
-                            count++;
+                        if (!clean.isEmpty() && existingKeys.add(clean.toLowerCase(Locale.ROOT))) {
+                            itemsToAdd.add(new GroceryItemEntity(clean, plan.getRecipeName() + " (" + localizeDay(plan.getDayOfWeek()) + ")"));
                         }
                     }
                 }
@@ -267,12 +314,14 @@ public class MealPlannerActivity extends BaseActivity {
                 db.groceryDao().insertGroceryItems(itemsToAdd);
             }
 
-            final int addedCount = count;
+            final int addedCount = itemsToAdd.size();
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
+                String message = getResources().getQuantityString(
+                        R.plurals.dialog_grocery_generated_plurals, addedCount, addedCount);
                 new AlertDialog.Builder(this)
                         .setTitle(R.string.dialog_grocery_generated_title)
-                        .setMessage(getString(R.string.dialog_grocery_generated_message, addedCount))
+                        .setMessage(message)
                         .setPositiveButton(R.string.action_view_grocery_list, (dialog, which) ->
                                 startActivity(new Intent(this, GroceryListActivity.class)))
                         .setNegativeButton(R.string.action_ok, null)
@@ -296,13 +345,13 @@ public class MealPlannerActivity extends BaseActivity {
             StringBuilder sb = new StringBuilder();
             sb.append("📅 *").append(getString(R.string.title_meal_planner)).append("*\n\n");
 
-            String[] days = new String[]{"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
-            for (String d : days) {
-                sb.append("*").append(d).append("*\n");
+            for (String d : CANONICAL_DAYS) {
+                sb.append("*").append(localizeDay(d)).append("*\n");
                 boolean hasAny = false;
                 for (MealPlanEntity p : plans) {
                     if (d.equalsIgnoreCase(p.getDayOfWeek())) {
-                        sb.append(" • ").append(p.getMealType()).append(": ").append(p.getRecipeName()).append("\n");
+                        sb.append(" • ").append(localizeMealType(p.getMealType())).append(": ")
+                                .append(p.getRecipeName()).append("\n");
                         hasAny = true;
                     }
                 }
@@ -322,5 +371,24 @@ public class MealPlannerActivity extends BaseActivity {
                 startActivity(Intent.createChooser(shareIntent, getString(R.string.share_meal_plan_chooser)));
             });
         });
+    }
+
+    private String localizeDay(String canonicalDay) {
+        if ("Monday".equalsIgnoreCase(canonicalDay)) return getString(R.string.day_monday);
+        if ("Tuesday".equalsIgnoreCase(canonicalDay)) return getString(R.string.day_tuesday);
+        if ("Wednesday".equalsIgnoreCase(canonicalDay)) return getString(R.string.day_wednesday);
+        if ("Thursday".equalsIgnoreCase(canonicalDay)) return getString(R.string.day_thursday);
+        if ("Friday".equalsIgnoreCase(canonicalDay)) return getString(R.string.day_friday);
+        if ("Saturday".equalsIgnoreCase(canonicalDay)) return getString(R.string.day_saturday);
+        if ("Sunday".equalsIgnoreCase(canonicalDay)) return getString(R.string.day_sunday);
+        return canonicalDay;
+    }
+
+    private String localizeMealType(String canonicalMeal) {
+        if ("Breakfast".equalsIgnoreCase(canonicalMeal)) return getString(R.string.meal_breakfast);
+        if ("Lunch".equalsIgnoreCase(canonicalMeal)) return getString(R.string.meal_lunch);
+        if ("Snacks".equalsIgnoreCase(canonicalMeal)) return getString(R.string.meal_snacks);
+        if ("Dinner".equalsIgnoreCase(canonicalMeal)) return getString(R.string.meal_dinner);
+        return canonicalMeal;
     }
 }

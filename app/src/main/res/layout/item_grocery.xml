@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
@@ -36,18 +37,18 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:text="Ingredient Item"
                 android:textColor="?attr/kitchenTextMain"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                tools:text="Ingredient Item" />
 
             <TextView
                 android:id="@+id/tvGrocerySource"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
-                android:text="Source: Recipe Name"
                 android:textColor="?attr/kitchenTextSecondary"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                tools:text="Source: Recipe Name" />
         </LinearLayout>
 
         <ImageButton
@@ -55,7 +56,7 @@
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Delete item"
+            android:contentDescription="@string/desc_delete_item"
             android:padding="6dp"
             android:src="@android:drawable/ic_menu_delete"
             app:tint="?attr/kitchenTextSecondary" />

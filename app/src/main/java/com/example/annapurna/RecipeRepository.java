@@ -1,6 +1,7 @@
 package com.example.annapurna;
 
 import android.app.Application;
+import android.content.Context;
 
 import androidx.lifecycle.LiveData;
 
@@ -10,13 +11,17 @@ import java.util.concurrent.Executors;
 
 public class RecipeRepository {
 
+    private final Context appContext;
     private final RecipeDao recipeDao;
+    private final MealPlanDao mealPlanDao;
     private final LiveData<List<RecipeEntity>> allRecipes;
     private final ExecutorService executorService;
 
     public RecipeRepository(Application application) {
+        this.appContext = application.getApplicationContext();
         AppDatabase db = AppDatabase.getInstance(application);
         recipeDao = db.recipeDao();
+        mealPlanDao = db.mealPlanDao();
         allRecipes = recipeDao.getAllRecipes();
         executorService = application instanceof AnnapurnaApp
                 ? ((AnnapurnaApp) application).getDiskIOExecutor()
@@ -36,11 +41,19 @@ public class RecipeRepository {
     }
 
     public void update(RecipeEntity recipe) {
-        executorService.execute(() -> recipeDao.updateRecipe(recipe));
+        executorService.execute(() -> {
+            recipeDao.updateRecipe(recipe);
+            mealPlanDao.updateRecipeNameForMealPlans(recipe.getId(), recipe.getName());
+            TodayMealWidgetProvider.sendRefreshBroadcast(appContext);
+        });
     }
 
     public void delete(RecipeEntity recipe) {
-        executorService.execute(() -> recipeDao.deleteRecipe(recipe));
+        executorService.execute(() -> {
+            mealPlanDao.deleteMealPlansByRecipeId(recipe.getId());
+            recipeDao.deleteRecipe(recipe);
+            TodayMealWidgetProvider.sendRefreshBroadcast(appContext);
+        });
     }
 
     public void updateFavoriteStatus(int id, boolean isFavorite) {

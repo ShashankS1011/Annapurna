@@ -29,6 +29,15 @@ public interface MealPlanDao {
     @Query("DELETE FROM meal_plans WHERE dayOfWeek = :dayOfWeek AND mealType = :mealType")
     void deleteMealPlan(String dayOfWeek, String mealType);
 
+    @Query("DELETE FROM meal_plans WHERE recipeId = :recipeId")
+    void deleteMealPlansByRecipeId(int recipeId);
+
+    @Query("DELETE FROM meal_plans WHERE recipeId IN (:recipeIds)")
+    void deleteMealPlansByRecipeIds(List<Integer> recipeIds);
+
+    @Query("UPDATE meal_plans SET recipeName = :recipeName WHERE recipeId = :recipeId")
+    void updateRecipeNameForMealPlans(int recipeId, String recipeName);
+
     @Query("DELETE FROM meal_plans")
     void clearAllMealPlans();
 }

@@ -2,13 +2,16 @@ package com.example.annapurna;
 
 import android.content.Context;
 
+import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.migration.Migration;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 
 @Database(
         entities = {RecipeEntity.class, GroceryItemEntity.class, MealPlanEntity.class, PantryItemEntity.class},
-        version = 5,
+        version = 6,
         exportSchema = true
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -17,6 +20,13 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract GroceryDao groceryDao();
     public abstract MealPlanDao mealPlanDao();
     public abstract PantryDao pantryDao();
+
+    public static final Migration MIGRATION_5_6 = new Migration(5, 6) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE recipes ADD COLUMN servings INTEGER NOT NULL DEFAULT 2");
+        }
+    };
 
     private static volatile AppDatabase INSTANCE;
 
@@ -29,7 +39,8 @@ public abstract class AppDatabase extends RoomDatabase {
                                     AppDatabase.class,
                                     "annapurna_database"
                             )
-                            // Allow destructive upgrade only from legacy dev schemas 1..4; future v6+ must supply explicit Migrations
+                            .addMigrations(MIGRATION_5_6)
+                            // Allow destructive upgrade only from legacy dev schemas 1..4; future versions must supply explicit Migrations
                             .fallbackToDestructiveMigrationFrom(true, 1, 2, 3, 4)
                             .build();
                 }

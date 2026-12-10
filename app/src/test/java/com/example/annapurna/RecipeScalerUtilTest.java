@@ -3,6 +3,8 @@ package com.example.annapurna;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class RecipeScalerUtilTest {
 
@@ -33,5 +35,15 @@ public class RecipeScalerUtilTest {
         assertEquals("125", RecipeScalerUtil.scaleNutritionValue("250", 2, 1));
         assertEquals("12.5", RecipeScalerUtil.scaleNutritionValue("25", 2, 1));
         assertEquals("N/A", RecipeScalerUtil.scaleNutritionValue("N/A", 2, 4));
+    }
+
+    @Test
+    public void testMatchesPantryItemUsesWordBoundaries() {
+        assertTrue(RecipeScalerUtil.matchesPantryItem("1 tbsp Olive Oil", "oil"));
+        assertTrue(RecipeScalerUtil.matchesPantryItem("1/2 tsp Sea Salt", "Salt"));
+        assertFalse(RecipeScalerUtil.matchesPantryItem("2 Boiled Eggs", "oil"));
+        assertFalse(RecipeScalerUtil.matchesPantryItem("1 cup Basmati Rice", "ic"));
+        assertFalse(RecipeScalerUtil.matchesPantryItem(null, "salt"));
+        assertFalse(RecipeScalerUtil.matchesPantryItem("Salt", " "));
     }
 }

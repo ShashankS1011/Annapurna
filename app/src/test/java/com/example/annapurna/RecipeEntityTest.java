@@ -10,6 +10,8 @@ public class RecipeEntityTest {
     @Test
     public void testRecipeEntityCreationAndGetters() {
         RecipeEntity recipe = new RecipeEntity("Shahi Paneer", "Mom", "Main Course", "video.mp4");
+        assertEquals(2, recipe.getServings());
+
         recipe.setId(1);
         recipe.setSecretTip("Add a pinch of kasuri methi at the end.");
         recipe.setOccasion("Diwali Special");
@@ -22,6 +24,7 @@ public class RecipeEntityTest {
         recipe.setFats("24");
         recipe.setPrepTimeMinutes(15);
         recipe.setCookTimeMinutes(20);
+        recipe.setServings(6);
         recipe.setDifficulty("Medium");
         recipe.setFavorite(true);
         recipe.setVideoSource(LinkParserUtil.SOURCE_YOUTUBE);
@@ -43,9 +46,13 @@ public class RecipeEntityTest {
         assertEquals("24", recipe.getFats());
         assertEquals(15, recipe.getPrepTimeMinutes());
         assertEquals(20, recipe.getCookTimeMinutes());
+        assertEquals(6, recipe.getServings());
         assertEquals("Medium", recipe.getDifficulty());
         assertTrue(recipe.isFavorite());
         assertEquals(LinkParserUtil.SOURCE_YOUTUBE, recipe.getVideoSource());
         assertEquals("https://img.youtube.com/vi/abc/hqdefault.jpg", recipe.getThumbnailUrl());
+
+        recipe.setServings(0);
+        assertEquals(2, recipe.getServings());
     }
 }

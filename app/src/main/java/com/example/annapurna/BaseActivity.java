@@ -15,8 +15,12 @@ public abstract class BaseActivity extends AppCompatActivity {
     private String currentAppliedTheme;
     private int currentAppliedAppearance;
 
+    protected void onBeforeCreate() {
+    }
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        onBeforeCreate();
         currentAppliedAppearance = ThemeHelper.getSavedAppearance(this);
         currentAppliedTheme = ThemeHelper.getSavedKitchenTheme(this);
 

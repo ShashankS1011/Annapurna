@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/widgetContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-bold"
-        android:text="Today's Meals"
+        android:text="@string/widget_title_default"
         android:textColor="#FFFFFF"
         android:textSize="15sp"
         android:textStyle="bold" />
@@ -22,35 +23,35 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Breakfast: None"
         android:textColor="#EEEEEE"
-        android:textSize="12sp" />
+        android:textSize="12sp"
+        tools:text="Breakfast: None" />
 
     <TextView
         android:id="@+id/tvWidgetLunch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:text="Lunch: None"
         android:textColor="#EEEEEE"
-        android:textSize="12sp" />
+        android:textSize="12sp"
+        tools:text="Lunch: None" />
 
     <TextView
         android:id="@+id/tvWidgetSnacks"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:text="Snacks: None"
         android:textColor="#EEEEEE"
-        android:textSize="12sp" />
+        android:textSize="12sp"
+        tools:text="Snacks: None" />
 
     <TextView
         android:id="@+id/tvWidgetDinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:text="Dinner: None"
         android:textColor="#EEEEEE"
-        android:textSize="12sp" />
+        android:textSize="12sp"
+        tools:text="Dinner: None" />
 
 </LinearLayout>

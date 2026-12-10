@@ -15,7 +15,12 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 
 public class SettingsActivity extends BaseActivity {
@@ -72,7 +77,7 @@ public class SettingsActivity extends BaseActivity {
                 ThemeHelper.setCookingModeEnabled(this, isChecked)
         );
 
-        btnExportJson.setOnClickListener(v -> createJsonLauncher.launch("Annapurna_Recipes_Backup.json"));
+        btnExportJson.setOnClickListener(v -> createJsonLauncher.launch("Annapurna_Backup.json"));
         btnImportJson.setOnClickListener(v -> openJsonLauncher.launch(new String[]{"application/json"}));
         btnClearData.setOnClickListener(v -> showSelectiveDeleteDialog());
         btnAboutUs.setOnClickListener(v -> startActivity(new Intent(SettingsActivity.this, AboutActivity.class)));
@@ -141,12 +146,14 @@ public class SettingsActivity extends BaseActivity {
         diskExecutor.execute(() -> {
             try {
                 AppDatabase db = AppDatabase.getInstance(getApplicationContext());
+                db.mealPlanDao().deleteMealPlansByRecipeIds(recipeIds);
                 db.recipeDao().deleteRecipesByIds(recipeIds);
+                TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
-                        Toast.makeText(this,
-                                getString(R.string.toast_recipes_deleted_count, recipeIds.size()),
-                                Toast.LENGTH_SHORT).show();
+                        String msg = getResources().getQuantityString(
+                                R.plurals.toast_recipes_deleted_plurals, recipeIds.size(), recipeIds.size());
+                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
                     }
                 });
             } catch (Exception e) {
@@ -162,8 +169,13 @@ public class SettingsActivity extends BaseActivity {
     private void exportRecipesToJson(Uri uri) {
         diskExecutor.execute(() -> {
             AppDatabase db = AppDatabase.getInstance(getApplicationContext());
-            List<RecipeEntity> recipes = db.recipeDao().getAllRecipesList();
-            boolean success = BackupHelper.exportRecipesToJson(getApplicationContext(), uri, recipes);
+            BackupHelper.BackupBundle bundle = new BackupHelper.BackupBundle();
+            bundle.recipes.addAll(db.recipeDao().getAllRecipesList());
+            bundle.mealPlans.addAll(db.mealPlanDao().getAllMealPlansList());
+            bundle.groceryItems.addAll(db.groceryDao().getAllGroceryItemsList());
+            bundle.pantryItems.addAll(db.pantryDao().getAllPantryItemsList());
+
+            boolean success = BackupHelper.exportFullBackupToJson(getApplicationContext(), uri, bundle);
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {
                     Toast.makeText(this,
@@ -176,8 +188,9 @@ public class SettingsActivity extends BaseActivity {
 
     private void importRecipesFromJson(Uri uri) {
         diskExecutor.execute(() -> {
-            List<RecipeEntity> imported = BackupHelper.importRecipesFromJson(getApplicationContext(), uri);
-            if (imported.isEmpty()) {
+            BackupHelper.BackupBundle bundle = BackupHelper.importFullBackupFromJson(getApplicationContext(), uri);
+            if (bundle.recipes.isEmpty() && bundle.mealPlans.isEmpty()
+                    && bundle.groceryItems.isEmpty() && bundle.pantryItems.isEmpty()) {
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
                         Toast.makeText(this, R.string.toast_import_empty_or_failed, Toast.LENGTH_SHORT).show();
@@ -185,15 +198,74 @@ public class SettingsActivity extends BaseActivity {
                 });
                 return;
             }
+
             AppDatabase db = AppDatabase.getInstance(getApplicationContext());
-            for (RecipeEntity recipe : imported) {
-                db.recipeDao().insertRecipe(recipe);
+            List<RecipeEntity> existingRecipes = db.recipeDao().getAllRecipesList();
+            List<RecipeEntity> uniqueNew = BackupHelper.deduplicateNewRecipes(existingRecipes, bundle.recipes);
+            int skippedDuplicates = bundle.recipes.size() - uniqueNew.size();
+
+            Map<String, Integer> recipeIdsByName = new HashMap<>();
+            for (RecipeEntity existing : existingRecipes) {
+                if (existing.getName() != null) {
+                    recipeIdsByName.put(existing.getName().trim().toLowerCase(Locale.ROOT), existing.getId());
+                }
             }
+            for (RecipeEntity recipe : uniqueNew) {
+                long newId = db.recipeDao().insertRecipe(recipe);
+                if (recipe.getName() != null) {
+                    recipeIdsByName.put(recipe.getName().trim().toLowerCase(Locale.ROOT), (int) newId);
+                }
+            }
+
+            // Restore meal plans (remapping recipeId by name when present)
+            for (MealPlanEntity plan : bundle.mealPlans) {
+                MealPlanEntity existingSlot = db.mealPlanDao().getMealPlan(plan.getDayOfWeek(), plan.getMealType());
+                if (existingSlot == null) {
+                    String nameKey = plan.getRecipeName() != null ? plan.getRecipeName().trim().toLowerCase(Locale.ROOT) : "";
+                    Integer mappedId = recipeIdsByName.get(nameKey);
+                    if (mappedId != null) {
+                        plan.setRecipeId(mappedId);
+                    }
+                    db.mealPlanDao().insertOrUpdateMealPlan(plan);
+                }
+            }
+
+            // Restore grocery items (avoid duplicates)
+            Set<String> existingGrocery = new HashSet<>();
+            for (GroceryItemEntity g : db.groceryDao().getAllGroceryItemsList()) {
+                if (g.getName() != null) existingGrocery.add(g.getName().trim().toLowerCase(Locale.ROOT));
+            }
+            List<GroceryItemEntity> newGrocery = new ArrayList<>();
+            for (GroceryItemEntity g : bundle.groceryItems) {
+                String key = g.getName() != null ? g.getName().trim().toLowerCase(Locale.ROOT) : "";
+                if (!key.isEmpty() && existingGrocery.add(key)) {
+                    newGrocery.add(g);
+                }
+            }
+            if (!newGrocery.isEmpty()) {
+                db.groceryDao().insertGroceryItems(newGrocery);
+            }
+
+            // Restore pantry items (avoid duplicates)
+            Set<String> existingPantry = new HashSet<>();
+            for (PantryItemEntity p : db.pantryDao().getAllPantryItemsList()) {
+                if (p.getName() != null) existingPantry.add(p.getName().trim().toLowerCase(Locale.ROOT));
+            }
+            for (PantryItemEntity p : bundle.pantryItems) {
+                String key = p.getName() != null ? p.getName().trim().toLowerCase(Locale.ROOT) : "";
+                if (!key.isEmpty() && existingPantry.add(key)) {
+                    db.pantryDao().insertPantryItem(p);
+                }
+            }
+
+            TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
+
+            final int importedCount = uniqueNew.size();
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {
-                    Toast.makeText(this,
-                            getString(R.string.toast_import_success_count, imported.size()),
-                            Toast.LENGTH_SHORT).show();
+                    String msg = getResources().getQuantityString(
+                            R.plurals.toast_import_summary_plurals, importedCount, importedCount, skippedDuplicates);
+                    Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
                 }
             });
         });

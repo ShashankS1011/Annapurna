@@ -14,7 +14,9 @@ Annapurna is an offline-first native Android application built to preserve gener
 
 ## Download
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v2.3.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest)
+[![Download APK](https://img.shields.io/badge/Download_APK-v2.4.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.4.0)
+
+[Direct APK Download (v2.4.0)](https://github.com/ShashankS1011/Annapurna/releases/download/v2.4.0/app-debug.apk) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
 
 ---
 
@@ -83,9 +85,9 @@ graph TD
 * **Persistent Sorting:** Sort recipes by Newest First, Name (A-Z), Quickest First, or Favorites First, with an automatic filter-reset empty state.
 * **Unsaved Changes Guard:** Prevents accidental data loss when backing out of recipe edits.
 
-### 2. Schema.org Web Recipe Import & Media Playback
-* **Rich Web Recipe Importer:** Fetches Schema.org JSON-LD Recipe metadata, OpenGraph tags, and HTML titles over `HttpURLConnection` using linear-time parsing (`WebRecipeParserUtil`) with zero polynomial regex backtracking.
-* **Multi-Source Video Support:** Plays local gallery videos with Jetpack Media3 ExoPlayer (saving and resuming playback timestamps), embeds YouTube/Instagram links safely, and accepts links directly via Android's System Share Sheet.
+### 2. YouTube, Instagram & Schema.org Web Recipe Import
+* **Smart Video & Web Recipe Importer:** Automatically extracts YouTube oEmbed titles, channel names, thumbnails, and structured ingredients/steps from video descriptions, parses Instagram Reel captions and handles, and fetches Schema.org JSON-LD Recipe metadata using linear-time scanning (`WebRecipeParserUtil`).
+* **Interactive Video Player & Media Bar:** Displays a clickable cover thumbnail and Play overlay for YouTube (Standard, Shorts, Live) and Instagram Reels with an inline `WebView` player (`Play Here`) plus one-tap `Open in YouTube` / `Open in Instagram` actions, alongside Jetpack Media3 ExoPlayer with timestamp resume for local gallery videos and Android System Share Sheet support.
 
 ### 3. Hands-Free Cooking Assistant
 * **Dynamic Serving Size Scaler:** Adjust servings on the fly; scales integer, decimal, fraction (`1/2`), mixed fraction (`1 1/2`), and nutrition figures automatically and sends scaled quantities straight to the grocery list.

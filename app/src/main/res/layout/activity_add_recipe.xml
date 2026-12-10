@@ -599,26 +599,46 @@
                             android:textColor="?attr/kitchenTextMain" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnImportWebUrl"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="@string/action_import_web_recipe"
-                        android:textColor="?attr/kitchenPrimary"
-                        android:textSize="12sp" />
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnImportWebUrl"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:text="@string/action_import_web_recipe"
+                            android:textColor="?attr/kitchenPrimary"
+                            android:textSize="12sp"
+                            app:cornerRadius="8dp"
+                            app:strokeColor="?attr/kitchenPrimary" />
+
+                        <ProgressBar
+                            android:id="@+id/progressImport"
+                            style="?android:attr/progressBarStyleSmall"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_marginStart="10dp"
+                            android:indeterminateTint="?attr/kitchenPrimary"
+                            android:visibility="gone" />
+                    </LinearLayout>
 
                     <!-- Source Detection Text -->
                     <TextView
                         android:id="@+id/txtDetectedSource"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="8dp"
                         android:layout_marginStart="4dp"
-                        android:textColor="?attr/kitchenTextSecondary"
+                        android:textColor="?attr/kitchenPrimary"
                         android:textSize="12sp"
-                        android:textStyle="italic"
+                        android:textStyle="bold"
                         tools:text="Source: YouTube Video Detected" />
 
                     <!-- Divider OR text -->
@@ -650,23 +670,21 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:orientation="vertical"
-                            android:padding="16dp">
+                            android:padding="14dp">
 
-                            <ImageView
-                                android:layout_width="32dp"
-                                android:layout_height="32dp"
-                                android:contentDescription="@string/desc_video_camera"
-                                android:src="@drawable/ic_videocam"
-                                app:tint="?attr/kitchenPrimary" />
-
-                            <Button
+                            <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnSelectVideo"
                                 style="@style/Widget.MaterialComponents.Button.TextButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/action_attach_gallery_video"
                                 android:textColor="?attr/kitchenPrimary"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                app:icon="@drawable/ic_videocam"
+                                app:iconGravity="top"
+                                app:iconPadding="6dp"
+                                app:iconSize="28dp"
+                                app:iconTint="?attr/kitchenPrimary" />
 
                             <TextView
                                 android:id="@+id/txtSelectedVideoPath"
@@ -680,13 +698,14 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Preview Frame for YouTube Thumbnails / Selected Gallery Videos -->
+                    <!-- Preview Frame for YouTube / Instagram Thumbnails / Selected Gallery Videos -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/cardPreviewContainer"
                         android:layout_width="match_parent"
-                        android:layout_height="160dp"
+                        android:layout_height="170dp"
                         android:layout_marginTop="12dp"
                         android:visibility="gone"
+                        app:cardBackgroundColor="@color/black"
                         app:cardCornerRadius="12dp"
                         app:cardElevation="0dp">
 
@@ -694,8 +713,48 @@
                             android:id="@+id/imgVideoPreview"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
+                            android:alpha="0.82"
                             android:contentDescription="@string/desc_video_preview"
                             android:scaleType="centerCrop" />
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_category"
+                            android:contentDescription="@string/desc_play_video"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_play_arrow"
+                            app:tint="@color/white" />
+
+                        <TextView
+                            android:id="@+id/txtPreviewBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:layout_margin="10dp"
+                            android:background="@drawable/bg_category"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:textColor="@color/white"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            tools:text="YouTube Video" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnClearVideo"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="34dp"
+                            android:layout_gravity="bottom|end"
+                            android:layout_margin="8dp"
+                            android:backgroundTint="#CC000000"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:paddingHorizontal="10dp"
+                            android:text="@string/action_clear_media"
+                            android:textColor="@color/white"
+                            android:textSize="11sp" />
                     </com.google.android.material.card.MaterialCardView>
 
                 </LinearLayout>

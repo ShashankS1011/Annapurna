@@ -33,4 +33,36 @@ public class WebRecipeParserCleanTest {
         assertEquals("Beverages", WebRecipeParserUtil.mapWebCategoryToAppCategory("Indian Tea / Beverage"));
         assertEquals("Sweets", WebRecipeParserUtil.mapWebCategoryToAppCategory("Festival Mithai"));
     }
+
+    @Test
+    public void testParseYouTubeHtmlAndDescriptionSections() {
+        String html = "<html><head>"
+                + "<meta property=\"og:title\" content=\"Masala Chai Recipe - YouTube\">"
+                + "<link itemprop=\"name\" content=\"Chef Ranveer\">"
+                + "</head><body><script>var yt = {\"shortDescription\":\"Quick evening chai! Serves 4\\n\\nIngredients:\\n- 2 cups water\\n- 2 tsp tea leaves\\n\\nMethod:\\n1. Boil water with ginger.\\n2. Add milk and simmer.\"};</script></body></html>";
+        WebRecipeParserUtil.ParsedWebRecipe parsed = WebRecipeParserUtil.parseYouTubeHtml(html, "abc123");
+        assertEquals("Masala Chai Recipe", parsed.name);
+        assertEquals("Chef Ranveer", parsed.chef);
+        assertEquals(4, parsed.servings);
+        assertEquals("Beverages", parsed.category);
+        assertEquals("2 cups water\n2 tsp tea leaves", parsed.ingredients);
+        assertEquals("1. Boil water with ginger.\n2. Add milk and simmer.", parsed.instructions);
+        assertEquals("https://img.youtube.com/vi/abc123/hqdefault.jpg", parsed.thumbnailUrl);
+    }
+
+    @Test
+    public void testParseInstagramHtmlCaption() {
+        String html = "<html><head>"
+                + "<meta property=\"og:title\" content=\"Grandma Kitchen on Instagram: &quot;Crispy Poha Recipe&quot;\">"
+                + "<meta property=\"og:description\" content=\"10K likes, 45 comments - grandmakitchen on June 1, 2026: &quot;Crispy Poha Breakfast\\nIngredients:\\n- 2 cups flattened rice\\n- 1 tsp mustard seeds\\nInstructions:\\nRinse poha and temper spices.&quot;\">"
+                + "<meta property=\"og:image\" content=\"https://cdn.example.com/poha.jpg\">"
+                + "</head></html>";
+        WebRecipeParserUtil.ParsedWebRecipe parsed = WebRecipeParserUtil.parseInstagramHtml(html);
+        assertEquals("grandmakitchen", parsed.chef);
+        assertEquals("Crispy Poha Breakfast", parsed.name);
+        assertEquals("Breakfast", parsed.category);
+        assertEquals("https://cdn.example.com/poha.jpg", parsed.thumbnailUrl);
+        assertEquals("2 cups flattened rice\n1 tsp mustard seeds", parsed.ingredients);
+        assertEquals("1. Rinse poha and temper spices.", parsed.instructions);
+    }
 }

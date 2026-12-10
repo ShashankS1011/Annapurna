@@ -81,7 +81,13 @@
     <string name="hint_carbs">कार्ब्स (g)</string>
     <string name="hint_fats">फैट्स (g)</string>
     <string name="hint_video_url">YouTube, Instagram या रेसिपी पेज लिंक पेस्ट करें</string>
-    <string name="action_import_web_recipe">वेब व्यंजन आयात करें</string>
+    <string name="action_import_web_recipe">वीडियो / वेब जानकारी आयात करें</string>
+    <string name="action_importing_recipe">आयात हो रहा है…</string>
+    <string name="action_clear_media">वीडियो हटाएं</string>
+    <string name="media_badge_youtube">YouTube वीडियो</string>
+    <string name="media_badge_instagram">Instagram Reel</string>
+    <string name="media_badge_local">लोकल गैलरी वीडियो</string>
+    <string name="media_badge_web">वेब व्यंजन लिंक</string>
     <string name="label_or_divider">— या —</string>
     <string name="action_attach_gallery_video">गैलरी से वीडियो चुनें</string>
     <string name="label_video_selected">वीडियो संलग्न (तैयार)</string>
@@ -98,6 +104,8 @@
     <string name="toast_invalid_web_url">कृपया पहले एक मान्य वेब लिंक दर्ज करें</string>
     <string name="toast_web_title_imported">वेब से व्यंजन का शीर्षक आयात किया गया!</string>
     <string name="toast_web_recipe_imported">वेब से व्यंजन का पूरा विवरण आयात किया गया!</string>
+    <string name="toast_youtube_imported">YouTube वीडियो का विवरण आयात किया गया!</string>
+    <string name="toast_instagram_imported">Instagram Reel का विवरण आयात किया गया!</string>
     <string name="toast_web_import_failed">वेब पेज का विवरण प्राप्त नहीं हो सका</string>
     <string name="dialog_discard_title">बदलाव छोड़ें?</string>
     <string name="dialog_discard_message">आपके पास सहेजे न गए बदलाव हैं। क्या आप सहेजे बिना बाहर जाना चाहते हैं?</string>
@@ -152,6 +160,13 @@
     <string name="action_add_to_meal_plan">मील प्लान में जोड़ें</string>
     <string name="action_edit">संपादित करें</string>
     <string name="action_open_link">लिंक खोलें</string>
+    <string name="action_open_in_youtube">YouTube में खोलें</string>
+    <string name="action_open_in_instagram">Instagram में खोलें</string>
+    <string name="action_play_here">यहाँ चलाएं</string>
+    <string name="action_show_cover">कवर</string>
+    <string name="hint_tap_to_play_video">वीडियो चलाने के लिए टैप करें</string>
+    <string name="hint_tap_to_play_youtube">YouTube वीडियो देखने के लिए टैप करें</string>
+    <string name="hint_tap_to_play_instagram">Instagram Reel देखने के लिए टैप करें</string>
     <string name="action_delete">हटाएं</string>
     <string name="toast_recipe_not_found">व्यंजन नहीं मिला</string>
     <string name="toast_no_valid_link">खोलने के लिए कोई मान्य लिंक नहीं है</string>
@@ -324,6 +339,7 @@
     <string name="desc_delete_item">वस्तु हटाएं</string>
     <string name="desc_video_camera">गैलरी वीडियो चुनें</string>
     <string name="desc_video_preview">व्यंजन वीडियो पूर्वावलोकन</string>
+    <string name="desc_play_video">व्यंजन वीडियो चलाएं</string>
     <string name="desc_recipe_hero">व्यंजन की तस्वीर</string>
 
     <string name="about_annapurna_title">माता अन्नपूर्णा</string>

@@ -81,7 +81,13 @@
     <string name="hint_carbs">Carbs (g)</string>
     <string name="hint_fats">Fats (g)</string>
     <string name="hint_video_url">Paste YouTube, Instagram, or Recipe Page Link</string>
-    <string name="action_import_web_recipe">Import Web Recipe</string>
+    <string name="action_import_web_recipe">Import Video / Recipe Info</string>
+    <string name="action_importing_recipe">Importing…</string>
+    <string name="action_clear_media">Remove Video</string>
+    <string name="media_badge_youtube">YouTube Video</string>
+    <string name="media_badge_instagram">Instagram Reel</string>
+    <string name="media_badge_local">Local Gallery Video</string>
+    <string name="media_badge_web">Web Recipe Link</string>
     <string name="label_or_divider">— OR —</string>
     <string name="action_attach_gallery_video">Attach Gallery Video File</string>
     <string name="label_video_selected">Video Attached (Ready)</string>
@@ -98,6 +104,8 @@
     <string name="toast_invalid_web_url">Please enter a valid web recipe link first</string>
     <string name="toast_web_title_imported">Recipe title imported from web!</string>
     <string name="toast_web_recipe_imported">Full recipe details imported from web!</string>
+    <string name="toast_youtube_imported">YouTube video details imported!</string>
+    <string name="toast_instagram_imported">Instagram reel details imported!</string>
     <string name="toast_web_import_failed">Could not fetch web page details</string>
     <string name="dialog_discard_title">Discard Changes?</string>
     <string name="dialog_discard_message">You have unsaved changes. Are you sure you want to leave without saving?</string>
@@ -152,6 +160,13 @@
     <string name="action_add_to_meal_plan">Add to Meal Plan</string>
     <string name="action_edit">Edit</string>
     <string name="action_open_link">Open Link</string>
+    <string name="action_open_in_youtube">Open in YouTube</string>
+    <string name="action_open_in_instagram">Open in Instagram</string>
+    <string name="action_play_here">Play Here</string>
+    <string name="action_show_cover">Cover</string>
+    <string name="hint_tap_to_play_video">Tap to Play Video</string>
+    <string name="hint_tap_to_play_youtube">Tap to Watch YouTube Video</string>
+    <string name="hint_tap_to_play_instagram">Tap to Watch Instagram Reel</string>
     <string name="action_delete">Delete</string>
     <string name="toast_recipe_not_found">Recipe not found</string>
     <string name="toast_no_valid_link">No valid link to open</string>
@@ -324,6 +339,7 @@
     <string name="desc_delete_item">Delete item</string>
     <string name="desc_video_camera">Select gallery video</string>
     <string name="desc_video_preview">Recipe video preview</string>
+    <string name="desc_play_video">Play recipe video</string>
     <string name="desc_recipe_hero">Recipe photo</string>
 
     <string name="about_annapurna_title">Mata Annapurna</string>

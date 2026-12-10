@@ -56,6 +56,27 @@ public class LinkParserUtilTest {
 
         String id2 = LinkParserUtil.extractYouTubeId("https://youtu.be/xyzABC98765");
         assertEquals("xyzABC98765", id2);
+
+        String id3 = LinkParserUtil.extractYouTubeId("https://youtube.com/shorts/shortVid123?feature=share");
+        assertEquals("shortVid123", id3);
+
+        String id4 = LinkParserUtil.extractYouTubeId("https://www.youtube.com/live/liveVid_99?si=abc");
+        assertEquals("liveVid_99", id4);
+    }
+
+    @Test
+    public void testNormalizeBareSocialUrlsAndInstagramCleanup() {
+        assertEquals(
+                "https://www.youtube.com/watch?v=abc123",
+                LinkParserUtil.normalizeWebUrl("Check this www.youtube.com/watch?v=abc123!")
+        );
+        assertEquals(
+                "https://www.instagram.com/reel/C9xYz123/",
+                LinkParserUtil.buildCleanInstagramPostUrl("https://www.instagram.com/reels/C9xYz123/?igsh=MzRlODBiNWFlZA==")
+        );
+        String oEmbed = LinkParserUtil.getYouTubeOEmbedUrl("https://youtu.be/abc123");
+        assertNotNull(oEmbed);
+        assertTrue(oEmbed.contains("youtube.com/oembed"));
     }
 
     @Test
@@ -69,8 +90,9 @@ public class LinkParserUtilTest {
     public void testEmbedHtml() {
         String ytHtml = LinkParserUtil.getYouTubeEmbedHtml("vid123");
         assertTrue(ytHtml.contains("vid123"));
+        assertTrue(ytHtml.contains("strict-origin-when-cross-origin"));
 
-        String igHtml = LinkParserUtil.getInstagramEmbedHtml("https://instagram.com/p/abc");
-        assertTrue(igHtml.contains("instagram.com"));
+        String igHtml = LinkParserUtil.getInstagramEmbedHtml("https://instagram.com/p/abc?igsh=123");
+        assertTrue(igHtml.contains("https://www.instagram.com/p/abc/embed"));
     }
 }

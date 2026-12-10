@@ -9,8 +9,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Parses Schema.org JSON-LD Recipe metadata, OpenGraph tags, and HTML titles
- * from recipe web pages without requiring external HTML parsing libraries.
+ * Parses Schema.org JSON-LD Recipe metadata, YouTube oEmbed/watch metadata,
+ * Instagram caption metadata, OpenGraph tags, and HTML titles using linear-time scanning.
  */
 public class WebRecipeParserUtil {
 
@@ -20,6 +20,7 @@ public class WebRecipeParserUtil {
         public String category = "";
         public String ingredients = "";
         public String instructions = "";
+        public String notes = "";
         public int prepTimeMinutes = 0;
         public int cookTimeMinutes = 0;
         public int servings = 0;
@@ -71,8 +72,8 @@ public class WebRecipeParserUtil {
             }
         }
 
-        // Fallback to OpenGraph / <title> using linear-time scanning
-        String ogTitle = extractMetaPropertyContent(boundedHtml, lowerHtml, "og:title");
+        // Fallback to OpenGraph / <meta> / <title> using linear-time scanning
+        String ogTitle = extractMetaContent(boundedHtml, lowerHtml, "property", "og:title");
         if (!ogTitle.isEmpty()) {
             result.name = cleanHtmlText(ogTitle);
         }
@@ -82,26 +83,502 @@ public class WebRecipeParserUtil {
                 result.name = cleanHtmlText(titleInner);
             }
         }
-        String ogImage = extractMetaPropertyContent(boundedHtml, lowerHtml, "og:image");
+        String ogImage = extractMetaContent(boundedHtml, lowerHtml, "property", "og:image");
         if (!ogImage.isEmpty()) {
             result.thumbnailUrl = cleanHtmlText(ogImage);
+        }
+        String description = extractMetaContent(boundedHtml, lowerHtml, "property", "og:description");
+        if (description.isEmpty()) {
+            description = extractMetaContent(boundedHtml, lowerHtml, "name", "description");
+        }
+        if (!description.isEmpty()) {
+            extractRecipeFromVideoDescription(cleanHtmlTextPreservingNewlines(description), result);
         }
         return result;
     }
 
-    private static String extractMetaPropertyContent(String html, String lowerHtml, String propertyValue) {
+    public static ParsedWebRecipe parseYouTubeOEmbedJson(String json, String videoId) {
+        ParsedWebRecipe result = new ParsedWebRecipe();
+        if (videoId != null && !videoId.isEmpty()) {
+            String fallbackThumb = LinkParserUtil.getYouTubeThumbnailUrl(videoId);
+            if (fallbackThumb != null) {
+                result.thumbnailUrl = fallbackThumb;
+            }
+        }
+        if (json == null || json.trim().isEmpty()) {
+            return result;
+        }
+        try {
+            JSONObject obj = new JSONObject(json);
+            String title = cleanHtmlText(obj.optString("title", ""));
+            String author = cleanHtmlText(obj.optString("author_name", ""));
+            String thumb = cleanHtmlText(obj.optString("thumbnail_url", ""));
+
+            if (!title.isEmpty()) {
+                result.name = title;
+            }
+            if (!author.isEmpty()) {
+                result.chef = author;
+            }
+            if (!thumb.isEmpty()) {
+                result.thumbnailUrl = thumb;
+            }
+            if (result.category.isEmpty() && !result.name.isEmpty()) {
+                result.category = mapWebCategoryToAppCategory(result.name);
+            }
+        } catch (JSONException ignored) {
+        }
+        return result;
+    }
+
+    public static ParsedWebRecipe parseYouTubeHtml(String html, String videoId) {
+        ParsedWebRecipe result = new ParsedWebRecipe();
+        if (videoId != null && !videoId.isEmpty()) {
+            String fallbackThumb = LinkParserUtil.getYouTubeThumbnailUrl(videoId);
+            if (fallbackThumb != null) {
+                result.thumbnailUrl = fallbackThumb;
+            }
+        }
+        if (html == null || html.trim().isEmpty()) {
+            return result;
+        }
+
+        String boundedHtml = html.length() > MAX_HTML_LENGTH ? html.substring(0, MAX_HTML_LENGTH) : html;
+        String lowerHtml = boundedHtml.toLowerCase(Locale.ROOT);
+
+        String ogTitle = extractMetaContent(boundedHtml, lowerHtml, "property", "og:title");
+        if (ogTitle.isEmpty()) {
+            ogTitle = extractTitleTagText(boundedHtml, lowerHtml);
+        }
+        String cleanedTitle = stripSuffixIgnoreCase(cleanHtmlText(ogTitle), " - YouTube");
+        if (!cleanedTitle.isEmpty() && !"YouTube".equalsIgnoreCase(cleanedTitle)) {
+            result.name = cleanedTitle;
+        }
+
+        String ogImage = extractMetaContent(boundedHtml, lowerHtml, "property", "og:image");
+        if (!ogImage.isEmpty()) {
+            result.thumbnailUrl = cleanHtmlText(ogImage);
+        }
+
+        String authorName = extractTagAttributeContent(boundedHtml, lowerHtml, "<link", "itemprop", "name");
+        if (authorName.isEmpty()) {
+            authorName = extractMetaContent(boundedHtml, lowerHtml, "itemprop", "name");
+        }
+        if (authorName.isEmpty()) {
+            authorName = extractJsonStringProperty(boundedHtml, "\"author\"");
+        }
+        if (!authorName.isEmpty()) {
+            result.chef = cleanHtmlText(authorName);
+        }
+
+        String description = extractJsonStringProperty(boundedHtml, "\"shortDescription\"");
+        if (description.isEmpty()) {
+            description = extractMetaContent(boundedHtml, lowerHtml, "property", "og:description");
+        }
+        if (description.isEmpty()) {
+            description = extractMetaContent(boundedHtml, lowerHtml, "name", "description");
+        }
+        if (!description.isEmpty()) {
+            extractRecipeFromVideoDescription(description, result);
+        }
+
+        if (result.category.isEmpty() && !result.name.isEmpty()) {
+            result.category = mapWebCategoryToAppCategory(result.name + " " + result.notes);
+        }
+        return result;
+    }
+
+    public static ParsedWebRecipe parseInstagramHtml(String html) {
+        ParsedWebRecipe result = new ParsedWebRecipe();
+        if (html == null || html.trim().isEmpty()) {
+            return result;
+        }
+
+        String boundedHtml = html.length() > MAX_HTML_LENGTH ? html.substring(0, MAX_HTML_LENGTH) : html;
+        String lowerHtml = boundedHtml.toLowerCase(Locale.ROOT);
+
+        String ogTitle = cleanHtmlTextPreservingNewlines(
+                extractMetaContent(boundedHtml, lowerHtml, "property", "og:title"));
+        String ogDesc = cleanHtmlTextPreservingNewlines(
+                extractMetaContent(boundedHtml, lowerHtml, "property", "og:description"));
+        if (ogDesc.isEmpty()) {
+            ogDesc = cleanHtmlTextPreservingNewlines(
+                    extractMetaContent(boundedHtml, lowerHtml, "name", "description"));
+        }
+        ogDesc = unescapeLiteralNewlines(ogDesc);
+        ogTitle = unescapeLiteralNewlines(ogTitle);
+        String ogImage = extractMetaContent(boundedHtml, lowerHtml, "property", "og:image");
+        if (!ogImage.isEmpty()) {
+            result.thumbnailUrl = cleanHtmlText(ogImage);
+        }
+
+        // Common Instagram og:title / og:description header formats:
+        // "Chef Name on Instagram: \"Recipe caption...\""
+        // "12K likes, 50 comments - username on Month Day, Year: \"Recipe caption...\""
+        String captionSource = !ogDesc.isEmpty() ? ogDesc : ogTitle;
+        String extractedCaption = captionSource;
+
+        int colonQuote = captionSource.indexOf(": \"");
+        if (colonQuote > 0 && colonQuote < 180) {
+            String header = captionSource.substring(0, colonQuote).trim();
+            extractedCaption = captionSource.substring(colonQuote + 3);
+            if (extractedCaption.endsWith("\"")) {
+                extractedCaption = extractedCaption.substring(0, extractedCaption.length() - 1);
+            }
+            String chefCandidate = extractInstagramAuthorFromHeader(header);
+            if (!chefCandidate.isEmpty()) {
+                result.chef = chefCandidate;
+            }
+        } else if (!ogTitle.isEmpty()) {
+            int onIgIdx = ogTitle.toLowerCase(Locale.ROOT).indexOf(" on instagram");
+            if (onIgIdx > 0) {
+                result.chef = ogTitle.substring(0, onIgIdx).trim();
+            }
+        }
+
+        if (!extractedCaption.isEmpty()) {
+            extractRecipeFromVideoDescription(extractedCaption, result);
+            String firstLine = firstMeaningfulLine(extractedCaption);
+            if (!firstLine.isEmpty() && !"Instagram".equalsIgnoreCase(firstLine)) {
+                result.name = firstLine.length() > 70 ? firstLine.substring(0, 70).trim() : firstLine;
+            }
+        }
+
+        if (result.name.isEmpty() && !ogTitle.isEmpty() && !"Instagram".equalsIgnoreCase(ogTitle.trim())) {
+            String fallbackTitle = stripSuffixIgnoreCase(cleanHtmlText(ogTitle), " on Instagram");
+            result.name = fallbackTitle.length() > 70 ? fallbackTitle.substring(0, 70).trim() : fallbackTitle;
+        }
+
+        if (result.category.isEmpty() && (!result.name.isEmpty() || !result.notes.isEmpty())) {
+            result.category = mapWebCategoryToAppCategory(result.name + " " + result.notes);
+        }
+        return result;
+    }
+
+    /**
+     * Parses structured recipe sections ("Ingredients:", "Method:", "Instructions:", "Steps:")
+     * from a YouTube video description or Instagram Reel caption in linear time.
+     */
+    public static void extractRecipeFromVideoDescription(String description, ParsedWebRecipe result) {
+        if (description == null || description.trim().isEmpty() || result == null) {
+            return;
+        }
+
+        String normalized = description.replace("\r\n", "\n").replace('\r', '\n');
+        String[] lines = normalized.split("\n");
+
+        StringBuilder ingredientsSb = new StringBuilder();
+        StringBuilder instructionsSb = new StringBuilder();
+        StringBuilder notesSb = new StringBuilder();
+
+        int mode = 0; // 0 = general, 1 = ingredients, 2 = instructions
+        int stepCounter = 1;
+
+        for (String rawLine : lines) {
+            String line = rawLine.trim();
+            if (line.isEmpty()) {
+                if (mode == 1 && ingredientsSb.length() > 0) {
+                    mode = 0;
+                }
+                continue;
+            }
+
+            if (result.servings == 0) {
+                int parsedServings = extractServingsHint(line);
+                if (parsedServings > 0) {
+                    result.servings = parsedServings;
+                }
+            }
+
+            String lowerNoColon = stripTrailingColonAndPunctuation(line).toLowerCase(Locale.ROOT);
+            if (isIngredientsHeader(lowerNoColon)) {
+                mode = 1;
+                String inlineRest = extractTextAfterFirstColon(line);
+                if (!inlineRest.isEmpty()) {
+                    appendLine(ingredientsSb, cleanBulletPrefix(inlineRest));
+                }
+                continue;
+            }
+
+            if (isInstructionsHeader(lowerNoColon)) {
+                mode = 2;
+                String inlineRest = extractTextAfterFirstColon(line);
+                if (!inlineRest.isEmpty()) {
+                    appendInstructionStep(instructionsSb, stepCounter++, inlineRest);
+                }
+                continue;
+            }
+
+            if (isStopSectionHeader(lowerNoColon)) {
+                mode = 0;
+                continue;
+            }
+
+            if (mode == 1) {
+                String cleanIng = cleanBulletPrefix(line);
+                if (!cleanIng.isEmpty()) {
+                    appendLine(ingredientsSb, cleanIng);
+                }
+            } else if (mode == 2) {
+                appendInstructionStep(instructionsSb, stepCounter++, line);
+            } else if (!isSocialPromoLine(line) && notesSb.length() < 600) {
+                appendLine(notesSb, line);
+            }
+        }
+
+        if (result.ingredients.isEmpty() && ingredientsSb.length() > 0) {
+            result.ingredients = ingredientsSb.toString();
+        }
+        if (result.instructions.isEmpty() && instructionsSb.length() > 0) {
+            result.instructions = instructionsSb.toString();
+        }
+        if (result.notes.isEmpty() && notesSb.length() > 0) {
+            result.notes = notesSb.toString();
+        }
+
+        result.hasRichDetails = !result.ingredients.isEmpty()
+                || !result.instructions.isEmpty()
+                || result.prepTimeMinutes > 0
+                || result.cookTimeMinutes > 0;
+    }
+
+    private static boolean isIngredientsHeader(String lowerLine) {
+        String key = lowerLine;
+        int colonIdx = key.indexOf(':');
+        if (colonIdx > 0) key = key.substring(0, colonIdx).trim();
+        return key.equals("ingredients")
+                || key.equals("ingredients needed")
+                || key.equals("what you need")
+                || key.equals("you will need")
+                || key.equals("samagri")
+                || key.equals("सामग्री");
+    }
+
+    private static boolean isInstructionsHeader(String lowerLine) {
+        String key = lowerLine;
+        int colonIdx = key.indexOf(':');
+        if (colonIdx > 0) key = key.substring(0, colonIdx).trim();
+        return key.equals("instructions")
+                || key.equals("method")
+                || key.equals("directions")
+                || key.equals("steps")
+                || key.equals("preparation")
+                || key.equals("how to make")
+                || key.equals("procedure")
+                || key.equals("विधि");
+    }
+
+    private static boolean isStopSectionHeader(String lowerLine) {
+        return lowerLine.startsWith("follow me")
+                || lowerLine.startsWith("subscribe")
+                || lowerLine.startsWith("music:")
+                || lowerLine.startsWith("camera")
+                || lowerLine.startsWith("gear")
+                || lowerLine.startsWith("business inquiries")
+                || lowerLine.startsWith("disclaimer");
+    }
+
+    private static boolean isSocialPromoLine(String line) {
+        String lower = line.toLowerCase(Locale.ROOT);
+        return lower.startsWith("http://")
+                || lower.startsWith("https://")
+                || lower.startsWith("#")
+                || lower.contains("subscribe to")
+                || lower.contains("follow us on");
+    }
+
+    private static String extractTextAfterFirstColon(String line) {
+        int colon = line.indexOf(':');
+        if (colon < 0 || colon + 1 >= line.length()) return "";
+        return line.substring(colon + 1).trim();
+    }
+
+    private static String stripTrailingColonAndPunctuation(String s) {
+        int end = s.length();
+        while (end > 0) {
+            char c = s.charAt(end - 1);
+            if (c == ':' || c == '-' || c == '—' || Character.isWhitespace(c)) {
+                end--;
+            } else {
+                break;
+            }
+        }
+        return s.substring(0, end).trim();
+    }
+
+    private static String cleanBulletPrefix(String s) {
+        int i = 0;
+        while (i < s.length()) {
+            char c = s.charAt(i);
+            if (c == '-' || c == '*' || c == '•' || Character.isWhitespace(c)) {
+                i++;
+            } else {
+                break;
+            }
+        }
+        return s.substring(i).trim();
+    }
+
+    private static void appendLine(StringBuilder sb, String line) {
+        if (sb.length() > 0) sb.append('\n');
+        sb.append(line);
+    }
+
+    private static void appendInstructionStep(StringBuilder sb, int stepNum, String rawStep) {
+        String cleaned = cleanBulletPrefix(rawStep);
+        if (cleaned.isEmpty()) return;
+        // Strip leading "1." or "1)" if already numbered so numbering stays clean
+        int pos = 0;
+        while (pos < cleaned.length() && Character.isDigit(cleaned.charAt(pos))) pos++;
+        if (pos > 0 && pos < cleaned.length() && (cleaned.charAt(pos) == '.' || cleaned.charAt(pos) == ')')) {
+            cleaned = cleaned.substring(pos + 1).trim();
+        }
+        if (cleaned.isEmpty()) return;
+        if (sb.length() > 0) sb.append('\n');
+        sb.append(stepNum).append(". ").append(cleaned);
+    }
+
+    private static int extractServingsHint(String line) {
+        String lower = line.toLowerCase(Locale.ROOT);
+        if (!lower.contains("serv")) return 0;
+        Matcher m1 = Pattern.compile("serves\\s*:?\\s*(\\d+)", Pattern.CASE_INSENSITIVE).matcher(line);
+        if (m1.find()) {
+            return Math.min(50, Math.max(0, safeParseInt(m1.group(1))));
+        }
+        Matcher m2 = Pattern.compile("(\\d+)\\s+servings?", Pattern.CASE_INSENSITIVE).matcher(line);
+        if (m2.find()) {
+            return Math.min(50, Math.max(0, safeParseInt(m2.group(1))));
+        }
+        return 0;
+    }
+
+    private static String extractInstagramAuthorFromHeader(String header) {
+        String lower = header.toLowerCase(Locale.ROOT);
+        int onIg = lower.indexOf(" on instagram");
+        if (onIg > 0) {
+            return header.substring(0, onIg).trim();
+        }
+        int dash = header.indexOf(" - ");
+        int onDate = lower.lastIndexOf(" on ");
+        if (dash > 0 && onDate > dash) {
+            return header.substring(dash + 3, onDate).trim();
+        }
+        return "";
+    }
+
+    private static String firstMeaningfulLine(String text) {
+        for (String raw : text.split("\n")) {
+            String trimmed = raw.trim();
+            if (!trimmed.isEmpty() && !trimmed.startsWith("#") && !trimmed.startsWith("http")) {
+                return trimmed;
+            }
+        }
+        return "";
+    }
+
+    private static String stripSuffixIgnoreCase(String value, String suffix) {
+        if (value == null) return "";
+        if (value.toLowerCase(Locale.ROOT).endsWith(suffix.toLowerCase(Locale.ROOT))) {
+            return value.substring(0, value.length() - suffix.length()).trim();
+        }
+        return value.trim();
+    }
+
+    private static String extractJsonStringProperty(String html, String quotedKey) {
+        int keyIdx = html.indexOf(quotedKey);
+        while (keyIdx >= 0) {
+            int pos = keyIdx + quotedKey.length();
+            while (pos < html.length() && Character.isWhitespace(html.charAt(pos))) pos++;
+            if (pos < html.length() && html.charAt(pos) == ':') {
+                pos++;
+                while (pos < html.length() && Character.isWhitespace(html.charAt(pos))) pos++;
+                if (pos < html.length() && html.charAt(pos) == '"') {
+                    int endQuote = findJsonStringEnd(html, pos + 1);
+                    if (endQuote > pos) {
+                        return unescapeJsonString(html.substring(pos + 1, endQuote));
+                    }
+                }
+            }
+            keyIdx = html.indexOf(quotedKey, keyIdx + quotedKey.length());
+        }
+        return "";
+    }
+
+    private static String unescapeJsonString(String raw) {
+        StringBuilder sb = new StringBuilder(raw.length());
+        for (int i = 0; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            if (c == '\\' && i + 1 < raw.length()) {
+                char next = raw.charAt(++i);
+                switch (next) {
+                    case '"': sb.append('"'); break;
+                    case '\\': sb.append('\\'); break;
+                    case '/': sb.append('/'); break;
+                    case 'n': sb.append('\n'); break;
+                    case 'r': sb.append('\r'); break;
+                    case 't': sb.append('\t'); break;
+                    case 'u':
+                        if (i + 4 < raw.length()) {
+                            try {
+                                int code = Integer.parseInt(raw.substring(i + 1, i + 5), 16);
+                                sb.append((char) code);
+                                i += 4;
+                            } catch (NumberFormatException ignored) {
+                                sb.append("\\u");
+                            }
+                        } else {
+                            sb.append("\\u");
+                        }
+                        break;
+                    default:
+                        sb.append(next);
+                        break;
+                }
+            } else {
+                sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
+
+    private static String unescapeLiteralNewlines(String text) {
+        if (text == null || text.isEmpty()) return "";
+        return text.replace("\\n", "\n");
+    }
+
+    private static int findJsonStringEnd(String s, int fromIdx) {
+        boolean escaped = false;
+        int limit = Math.min(s.length(), fromIdx + 20_000);
+        for (int i = fromIdx; i < limit; i++) {
+            char c = s.charAt(i);
+            if (escaped) {
+                escaped = false;
+            } else if (c == '\\') {
+                escaped = true;
+            } else if (c == '"') {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static String extractMetaContent(String html, String lowerHtml, String attrKey, String attrValue) {
+        return extractTagAttributeContent(html, lowerHtml, "<meta", attrKey, attrValue);
+    }
+
+    private static String extractTagAttributeContent(String html, String lowerHtml, String tagPrefix, String attrKey, String attrValue) {
         int searchFrom = 0;
         while (searchFrom < lowerHtml.length()) {
-            int metaStart = lowerHtml.indexOf("<meta", searchFrom);
-            if (metaStart < 0) break;
-            int tagEnd = findTagCloseIndex(html, metaStart + 5);
+            int tagStart = lowerHtml.indexOf(tagPrefix, searchFrom);
+            if (tagStart < 0) break;
+            int tagEnd = findTagCloseIndex(html, tagStart + tagPrefix.length());
             if (tagEnd < 0) break;
             searchFrom = tagEnd + 1;
 
-            String tag = html.substring(metaStart, tagEnd + 1);
-            String lowerTag = lowerHtml.substring(metaStart, tagEnd + 1);
-            String prop = extractHtmlAttribute(tag, lowerTag, "property");
-            if (propertyValue.equalsIgnoreCase(prop)) {
+            String tag = html.substring(tagStart, tagEnd + 1);
+            String lowerTag = lowerHtml.substring(tagStart, tagEnd + 1);
+            String val = extractHtmlAttribute(tag, lowerTag, attrKey);
+            if (attrValue.equalsIgnoreCase(val)) {
                 String content = extractHtmlAttribute(tag, lowerTag, "content");
                 if (!content.isEmpty()) {
                     return content;
@@ -388,6 +865,24 @@ public class WebRecipeParserUtil {
         }
     }
 
+    private static String cleanHtmlTextPreservingNewlines(String text) {
+        if (text == null || text.isEmpty()) return "";
+        String normalizedEntities = text.replace("&#10;", "\n")
+                .replace("&#xA;", "\n")
+                .replace("&#xa;", "\n")
+                .replace("&#13;", "");
+        String[] rawLines = normalizedEntities.replace("\r\n", "\n").replace('\r', '\n').split("\n");
+        StringBuilder out = new StringBuilder();
+        for (String line : rawLines) {
+            String cleaned = cleanHtmlText(line);
+            if (!cleaned.isEmpty()) {
+                if (out.length() > 0) out.append('\n');
+                out.append(cleaned);
+            }
+        }
+        return out.toString();
+    }
+
     static String cleanHtmlText(String text) {
         if (text == null || text.isEmpty()) return "";
         StringBuilder stripped = new StringBuilder(text.length());
@@ -409,6 +904,8 @@ public class WebRecipeParserUtil {
                 .replace("&quot;", "\"")
                 .replace("&#39;", "'")
                 .replace("&apos;", "'")
+                .replace("&#x27;", "'")
+                .replace("&#x2F;", "/")
                 .replace("&lt;", "<")
                 .replace("&gt;", ">")
                 .replace("&nbsp;", " ");
@@ -437,11 +934,19 @@ public class WebRecipeParserUtil {
     public static String mapWebCategoryToAppCategory(String webCategory) {
         if (webCategory == null || webCategory.trim().isEmpty()) return "Main Course";
         String lower = webCategory.toLowerCase(Locale.ROOT);
-        if (lower.contains("breakfast") || lower.contains("brunch")) return "Breakfast";
-        if (lower.contains("snack") || lower.contains("appetizer") || lower.contains("starter")) return "Snacks";
-        if (lower.contains("dessert") || lower.contains("sweet") || lower.contains("cake") || lower.contains("mithai")) return "Sweets";
-        if (lower.contains("drink") || lower.contains("beverage") || lower.contains("smoothie") || lower.contains("tea")) return "Beverages";
-        if (lower.contains("side") || lower.contains("salad") || lower.contains("chutney")) return "Side Dish";
+        if (lower.contains("breakfast") || lower.contains("brunch") || lower.contains("poha")
+                || lower.contains("upma") || lower.contains("idli") || lower.contains("dosa")
+                || lower.contains("paratha")) return "Breakfast";
+        if (lower.contains("snack") || lower.contains("appetizer") || lower.contains("starter")
+                || lower.contains("samosa") || lower.contains("pakora") || lower.contains("chaat")) return "Snacks";
+        if (lower.contains("dessert") || lower.contains("sweet") || lower.contains("cake")
+                || lower.contains("mithai") || lower.contains("kheer") || lower.contains("halwa")
+                || lower.contains("ladoo") || lower.contains("gulab jamun") || lower.contains("barfi")) return "Sweets";
+        if (lower.contains("drink") || lower.contains("beverage") || lower.contains("smoothie")
+                || lower.contains("tea") || lower.contains("chai") || lower.contains("coffee")
+                || lower.contains("lassi") || lower.contains("juice") || lower.contains("milkshake")) return "Beverages";
+        if (lower.contains("side") || lower.contains("salad") || lower.contains("chutney")
+                || lower.contains("raita") || lower.contains("achar")) return "Side Dish";
         return "Main Course";
     }
 }

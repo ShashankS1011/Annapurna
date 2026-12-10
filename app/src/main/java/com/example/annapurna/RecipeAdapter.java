@@ -100,6 +100,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
     static class RecipeViewHolder extends RecyclerView.ViewHolder {
         private final View cardItemThumb;
         private final ImageView imgItemThumbnail;
+        private final ImageView imgThumbPlayOverlay;
         private final TextView txtName;
         private final TextView txtChef;
         private final TextView txtCategory;
@@ -110,6 +111,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
             super(itemView);
             cardItemThumb = itemView.findViewById(R.id.cardItemThumb);
             imgItemThumbnail = itemView.findViewById(R.id.imgItemThumbnail);
+            imgThumbPlayOverlay = itemView.findViewById(R.id.imgThumbPlayOverlay);
             txtName = itemView.findViewById(R.id.txtItemName);
             txtChef = itemView.findViewById(R.id.txtItemChef);
             txtCategory = itemView.findViewById(R.id.txtItemCategory);
@@ -169,9 +171,21 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                 });
             }
 
+            String rawVideoPath = recipe.getVideoPath() != null ? recipe.getVideoPath().trim() : "";
+            boolean hasMedia = !rawVideoPath.isEmpty();
+            String source = recipe.getVideoSource();
+            boolean isPlayableVideo = hasMedia && (
+                    LinkParserUtil.SOURCE_YOUTUBE.equalsIgnoreCase(source)
+                    || LinkParserUtil.SOURCE_INSTAGRAM.equalsIgnoreCase(source)
+                    || LinkParserUtil.SOURCE_YOUTUBE.equals(LinkParserUtil.detectSource(rawVideoPath))
+                    || LinkParserUtil.SOURCE_INSTAGRAM.equals(LinkParserUtil.detectSource(rawVideoPath))
+                    || (!rawVideoPath.startsWith("http://") && !rawVideoPath.startsWith("https://"))
+            );
+            if (imgThumbPlayOverlay != null) {
+                imgThumbPlayOverlay.setVisibility(isPlayableVideo ? View.VISIBLE : View.GONE);
+            }
             if (imgVideoBadge != null) {
-                boolean hasVideo = recipe.getVideoPath() != null && !recipe.getVideoPath().trim().isEmpty();
-                imgVideoBadge.setVisibility(hasVideo ? View.VISIBLE : View.GONE);
+                imgVideoBadge.setVisibility(hasMedia ? View.VISIBLE : View.GONE);
             }
 
             itemView.setOnClickListener(v -> {

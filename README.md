@@ -14,9 +14,9 @@ Annapurna is an offline-first native Android application built to preserve gener
 
 ## Download
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v2.5.1-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.5.1)
+[![Download APK](https://img.shields.io/badge/Download_APK-v2.5.2-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.5.2)
 
-[Direct APK Download (v2.5.1)](https://github.com/ShashankS1011/Annapurna/releases/download/v2.5.1/app-debug.apk) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+[Direct APK Download (v2.5.2)](https://github.com/ShashankS1011/Annapurna/releases/download/v2.5.2/app-debug.apk) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
 
 ---
 
@@ -25,18 +25,6 @@ Annapurna is an offline-first native Android application built to preserve gener
 Annapurna ships with 5 adaptive Spice Themes (`Kesar`, `Tulsi`, `Mitti`, `Masala`, and `Haldi`) supporting System Default, Light, and Dark appearance modes across activities and the home screen widget.
 
 ![Annapurna Spice Themes Palette](docs/spice-themes-palette.png)
-
-### Screen Gallery Checklist
-
-When capturing or updating real device screenshots under `docs/screenshots/`, match the slots below to display them side-by-side:
-
-| Screen | Purpose | Target Asset Path |
-| :--- | :--- | :--- |
-| **Recipe Vault** | Search, category chips, sorting, and favorite toggles | `docs/screenshots/01-recipe-vault.png` |
-| **Recipe Detail & Scaler** | Dynamic serving scaling, timers, TTS steps, and video playback | `docs/screenshots/02-recipe-detail.png` |
-| **7-Day Meal Planner** | Weekly Breakfast/Lunch/Snack/Dinner slots and daily macros | `docs/screenshots/03-meal-planner.png` |
-| **Grocery & Pantry** | Progress bar, pantry auto-matching, and checklist sharing | `docs/screenshots/04-grocery-pantry.png` |
-| **Themes & Settings** | 5 Spice Themes, Light/Dark modes, and v3 JSON backup | `docs/screenshots/05-settings-themes.png` |
 
 ---
 
@@ -85,9 +73,9 @@ graph TD
 * **Persistent Sorting:** Sort recipes by Newest First, Name (A-Z), Quickest First, or Favorites First, with an automatic filter-reset empty state.
 * **Unsaved Changes Guard:** Prevents accidental data loss when backing out of recipe edits.
 
-### 2. YouTube, Instagram & Schema.org Web Recipe Import
-* **Smart Video & Web Recipe Importer:** Automatically extracts YouTube oEmbed titles, channel names, thumbnails, and structured ingredients/steps from video descriptions, parses Instagram Reel captions and handles, and fetches Schema.org JSON-LD Recipe metadata using linear-time scanning (`WebRecipeParserUtil`).
-* **Interactive Video Player & Media Bar:** Displays a clickable cover thumbnail and Play overlay for YouTube (Standard, Shorts, Live) and Instagram Reels with an inline `WebView` player (`Play Here`) plus one-tap `Open in YouTube` / `Open in Instagram` actions, alongside Jetpack Media3 ExoPlayer with timestamp resume for local gallery videos and Android System Share Sheet support.
+### 2. YouTube, Instagram, Uploaded Videos & Web Recipe Import
+* **Automatic Video & Web Recipe Importer:** Pasting or sharing a YouTube, Instagram, or recipe page link automatically extracts the recipe title, creator/channel author name, cover thumbnail, prep/cook times, servings, structured ingredients, steps, and notes using linear-time parsing (`WebRecipeParserUtil`).
+* **Interactive Video Player & Vault Video Storage:** Uploaded gallery videos are copied safely into app storage so permissions never expire, display a cover thumbnail and tap-to-play overlay in Recipe Detail, and offer inline Media3 ExoPlayer (`Play Here`) with timestamp resume alongside `Open Player` and recipe card play indicators. YouTube and Instagram Reels feature inline `WebView` playback plus one-tap external app launch.
 
 ### 3. Hands-Free Cooking Assistant
 * **Dynamic Serving Size Scaler & Unit Converter:** Adjust servings on the fly and toggle ingredients between original kitchen units (cups, tbsp, tsp, fl oz, oz, lb) and metric equivalents (`ml`, `g`) in `RecipeDetailActivity`, sending converted quantities straight to your grocery list.
@@ -199,6 +187,14 @@ cd Annapurna
 ## Contributing
 
 Contributions, translations, bug reports, and UI improvements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and check open [`good first issue`](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) tickets if you are looking for a great place to start.
+
+---
+
+## Dedication
+
+Annapurna is a tribute to mothers everywhere—who, no matter what storms, exhaustion, or quiet worries they are carrying in their own lives, still step into the kitchen and cook something special for their loved ones every single time.
+
+This project is deeply inspired by my own mother, whose care, resilience, and unforgettable home-cooked meals turned everyday moments into lifelong memories.
 
 ---
 

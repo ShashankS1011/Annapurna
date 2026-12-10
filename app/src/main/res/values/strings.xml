@@ -14,6 +14,8 @@
     <string name="about_developer_title">Developer &amp; Creator</string>
     <string name="about_developer_name">Shashank Singh — Chief Tadka &amp; Bug-Squashing Officer</string>
     <string name="about_developer_bio">Built this app because &quot;just eyeball the salt, beta&quot; is not an actual unit of measurement.\n\nFueled by chai, late-night coding, and Mom\'s secret recipes—so you never have to text your family in panic asking whether the dal needs one whistle or three.\n\nNo bugs were harmed in the making of this kitchen; only a few burnt rotis.</string>
+    <string name="about_mothers_tribute_title">A Tribute to Mothers</string>
+    <string name="about_mothers_tribute_body">No matter what storms are passing through their own lives—quiet exhaustion, unspoken worries, or endless responsibilities—mothers still step into the kitchen and cook something special for us every single time.\n\nA mother\'s cooking is never just food on a plate; it is silent strength, patience, and unconditional love turned into warmth and comfort.\n\nAnnapurna is deeply inspired by my own mother—her resilience, her everyday care, and the unforgettable meals she creates with heart, no matter what life brings.</string>
 
     <!-- Greetings -->
     <string name="good_morning">Good Morning</string>
@@ -86,11 +88,13 @@
     <string name="action_clear_media">Remove Video</string>
     <string name="media_badge_youtube">YouTube Video</string>
     <string name="media_badge_instagram">Instagram Reel</string>
-    <string name="media_badge_local">Local Gallery Video</string>
+    <string name="media_badge_local">Uploaded Video</string>
     <string name="media_badge_web">Web Recipe Link</string>
     <string name="label_or_divider">— OR —</string>
     <string name="action_attach_gallery_video">Attach Gallery Video File</string>
-    <string name="label_video_selected">Video Attached (Ready)</string>
+    <string name="saving_local_video">Saving video to recipe vault…</string>
+    <string name="label_video_selected">Video Attached (Open saved recipe to watch)</string>
+    <string name="toast_video_saved_ready">Video saved in vault! Tap Save Recipe, then open the recipe to watch it.</string>
     <string name="action_save_recipe_vault">Save Recipe to Vault</string>
     <string name="action_update_recipe">Update Recipe</string>
     <string name="source_local_video">Source: Local Gallery Video File</string>
@@ -163,8 +167,11 @@
     <string name="action_open_in_youtube">Open in YouTube</string>
     <string name="action_open_in_instagram">Open in Instagram</string>
     <string name="action_play_here">Play Here</string>
+    <string name="action_pause_video">Pause</string>
+    <string name="action_open_player">Open Player</string>
     <string name="action_show_cover">Cover</string>
     <string name="hint_tap_to_play_video">Tap to Play Video</string>
+    <string name="hint_tap_to_play_local">Tap to Play Uploaded Video</string>
     <string name="hint_tap_to_play_youtube">Tap to Watch YouTube Video</string>
     <string name="hint_tap_to_play_instagram">Tap to Watch Instagram Reel</string>
     <string name="action_delete">Delete</string>

@@ -14,6 +14,8 @@
     <string name="about_developer_title">डेव्हलपर आणि निर्माता</string>
     <string name="about_developer_name">शशांक सिंह — चीफ तडका आणि बग-स्क्वॅशिंग ऑफिसर</string>
     <string name="about_developer_bio">हे ॲप तयार केले कारण &quot;चवीनुसार मीठ घाल रे&quot; हे काही मोजण्याचे अधिकृत एकक नाही.\n\nचहा, रात्री उशिराचे कोडिंग आणि आईच्या गुपित पाककृतींमधून प्रेरणा घेतलेले—जेणेकरून डाळीला एक शिट्टी करायची की तीन हे घाईघाईत घरी विचारण्याची वेळ येऊ नये.\n\nहे स्वयंपाकघर तयार करताना कोणत्याही बगला इजा झालेली नाही; फक्त काही पोळ्या थोड्या करपल्या.</string>
+    <string name="about_mothers_tribute_title">आईला समर्पित</string>
+    <string name="about_mothers_tribute_body">स्वतःच्या आयुष्यात कितीही संकटे, थकवा किंवा न बोललेल्या चिंता सुरू असल्या तरीही—आई प्रत्येक वेळी स्वयंपाकघरात जाऊन आपल्यासाठी काहीतरी खास नक्की बनवते.\n\nआईच्या हातचे जेवण म्हणजे केवळ ताटातील अन्न नसते; ती तिची शांत ताकद, संयम आणि निस्वार्थ प्रेम असते जे प्रत्येक घासात आपुलकी भरते.\n\nअन्नपूर्णा हे ॲप माझ्या स्वतःच्या आईपासून प्रेरित आहे—तिची जिद्द, तिची रोजची काळजी आणि प्रत्येक परिस्थितीत ती प्रेमाने बनवत असलेल्या अविस्मरणीय पदार्थांसाठी.</string>
 
     <!-- Greetings -->
     <string name="good_morning">सुप्रभात</string>
@@ -86,11 +88,13 @@
     <string name="action_clear_media">व्हिडिओ काढा</string>
     <string name="media_badge_youtube">YouTube व्हिडिओ</string>
     <string name="media_badge_instagram">Instagram Reel</string>
-    <string name="media_badge_local">स्थानिक गॅलरी व्हिडिओ</string>
+    <string name="media_badge_local">अपलोड केलेला व्हिडिओ</string>
     <string name="media_badge_web">वेब रेसिपी लिंक</string>
     <string name="label_or_divider">— किंवा —</string>
     <string name="action_attach_gallery_video">गॅलरीतून व्हिडिओ निवडा</string>
-    <string name="label_video_selected">व्हिडिओ जोडला (तयार)</string>
+    <string name="saving_local_video">व्हिडिओ संग्रहालयात जतन होत आहे…</string>
+    <string name="label_video_selected">व्हिडिओ जोडला (पाहण्यासाठी जतन केलेली पाककृती उघडा)</string>
+    <string name="toast_video_saved_ready">व्हिडिओ जतन झाला! पाककृती जतन करा आणि पाहण्यासाठी ती उघडा.</string>
     <string name="action_save_recipe_vault">संग्रहालयात जतन करा</string>
     <string name="action_update_recipe">पाककृती अद्यतनित करा</string>
     <string name="source_local_video">स्रोत: स्थानिक गॅलरी व्हिडिओ फाइल</string>
@@ -163,8 +167,11 @@
     <string name="action_open_in_youtube">YouTube मध्ये उघडा</string>
     <string name="action_open_in_instagram">Instagram मध्ये उघडा</string>
     <string name="action_play_here">येथे चालवा</string>
+    <string name="action_pause_video">थांबवा</string>
+    <string name="action_open_player">प्लेअरमध्ये उघडा</string>
     <string name="action_show_cover">कव्हर</string>
     <string name="hint_tap_to_play_video">व्हिडिओ चालवण्यासाठी टॅप करा</string>
+    <string name="hint_tap_to_play_local">अपलोड केलेला व्हिडिओ पाहण्यासाठी टॅप करा</string>
     <string name="hint_tap_to_play_youtube">YouTube व्हिडिओ पाहण्यासाठी टॅप करा</string>
     <string name="hint_tap_to_play_instagram">Instagram Reel पाहण्यासाठी टॅप करा</string>
     <string name="action_delete">हटवा</string>

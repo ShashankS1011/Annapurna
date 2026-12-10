@@ -172,6 +172,15 @@ public class LinkParserUtil {
         }
     }
 
+    public static String getInstagramEmbedCaptionedUrl(String url) {
+        String cleanUrl = buildCleanInstagramPostUrl(url);
+        if (!cleanUrl.startsWith("https://") || !cleanUrl.contains("instagram.com")) return "";
+        if (!cleanUrl.endsWith("/")) {
+            cleanUrl = cleanUrl + "/";
+        }
+        return cleanUrl + "embed/captioned/";
+    }
+
     // Format responsive HTML for embedding YouTube in WebView with strict origin/referrer headers
     public static String getYouTubeEmbedHtml(String videoId) {
         String safeId = (videoId != null && SAFE_YOUTUBE_ID.matcher(videoId).matches()) ? videoId : "";

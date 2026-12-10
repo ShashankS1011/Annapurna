@@ -94,5 +94,10 @@ public class LinkParserUtilTest {
 
         String igHtml = LinkParserUtil.getInstagramEmbedHtml("https://instagram.com/p/abc?igsh=123");
         assertTrue(igHtml.contains("https://www.instagram.com/p/abc/embed"));
+
+        assertEquals(
+                "https://www.instagram.com/reel/C9xYz123/embed/captioned/",
+                LinkParserUtil.getInstagramEmbedCaptionedUrl("https://www.instagram.com/reels/C9xYz123/?igsh=xyz")
+        );
     }
 }

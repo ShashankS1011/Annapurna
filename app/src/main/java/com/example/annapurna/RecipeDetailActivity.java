@@ -39,6 +39,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.OptIn;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.FileProvider;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.PlaybackException;
@@ -49,6 +50,7 @@ import androidx.media3.ui.PlayerView;
 
 import com.bumptech.glide.Glide;
 
+import java.io.File;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -156,6 +158,8 @@ public class RecipeDetailActivity extends BaseActivity {
     private long playbackPosition = 0;
     private String loadedMediaKey = "";
     private boolean isInlineWebPlayerActive = false;
+    private boolean isLocalVideoMode = false;
+    private boolean isLocalVideoStarted = false;
     private String activeEmbedSource = "";
     private String activeVideoUrl = "";
     private String activeThumbUrl = "";
@@ -206,14 +210,14 @@ public class RecipeDetailActivity extends BaseActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        if (currentRecipe != null && player == null) {
+        if (currentRecipe != null && player == null && isLocalVideoStarted) {
             String videoPath = currentRecipe.getVideoPath();
             String source = currentRecipe.getVideoSource();
             if (videoPath != null && !videoPath.trim().isEmpty()
                     && !LinkParserUtil.SOURCE_YOUTUBE.equalsIgnoreCase(source)
                     && !LinkParserUtil.SOURCE_INSTAGRAM.equalsIgnoreCase(source)
                     && !videoPath.startsWith("http://") && !videoPath.startsWith("https://")) {
-                initializePlayer(videoPath);
+                initializePlayer(videoPath, false);
             }
         }
     }
@@ -1023,15 +1027,73 @@ public class RecipeDetailActivity extends BaseActivity {
             return;
         }
         try {
-            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(normalized));
-            startActivity(browserIntent);
+            Intent intent;
+            Uri parsed = Uri.parse(normalized);
+            if ("file".equalsIgnoreCase(parsed.getScheme()) && parsed.getPath() != null) {
+                File videoFile = new File(parsed.getPath());
+                if (!videoFile.exists()) {
+                    Toast.makeText(this, R.string.toast_local_video_access_error, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Uri shareUri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", videoFile);
+                intent = new Intent(Intent.ACTION_VIEW);
+                intent.setDataAndType(shareUri, "video/*");
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } else if ("content".equalsIgnoreCase(parsed.getScheme())) {
+                intent = new Intent(Intent.ACTION_VIEW);
+                intent.setDataAndType(parsed, "video/*");
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } else {
+                intent = new Intent(Intent.ACTION_VIEW, parsed);
+            }
+            startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(this, R.string.toast_no_valid_link, Toast.LENGTH_SHORT).show();
         }
     }
 
+    @OptIn(markerClass = UnstableApi.class)
     private void toggleInlineWebPlayer() {
-        if (webViewPlayer == null || activeVideoUrl.isEmpty()) return;
+        if (activeVideoUrl.isEmpty()) return;
+
+        if (isLocalVideoMode) {
+            if (!isLocalVideoStarted) {
+                isLocalVideoStarted = true;
+                if (imgRecipeHero != null) imgRecipeHero.setVisibility(View.GONE);
+                if (layoutVideoPlayOverlay != null) layoutVideoPlayOverlay.setVisibility(View.GONE);
+                if (playerView != null) playerView.setVisibility(View.VISIBLE);
+                if (player == null) {
+                    initializePlayer(activeVideoUrl, true);
+                } else {
+                    player.setPlayWhenReady(true);
+                    player.play();
+                }
+                if (playerView != null) {
+                    playerView.showController();
+                }
+                if (btnMediaPlayToggle != null) {
+                    btnMediaPlayToggle.setText(R.string.action_pause_video);
+                }
+            } else if (player != null) {
+                if (player.isPlaying()) {
+                    player.pause();
+                    if (btnMediaPlayToggle != null) {
+                        btnMediaPlayToggle.setText(R.string.action_play_here);
+                    }
+                } else {
+                    player.play();
+                    if (playerView != null) {
+                        playerView.showController();
+                    }
+                    if (btnMediaPlayToggle != null) {
+                        btnMediaPlayToggle.setText(R.string.action_pause_video);
+                    }
+                }
+            }
+            return;
+        }
+
+        if (webViewPlayer == null) return;
 
         if (isInlineWebPlayerActive) {
             isInlineWebPlayerActive = false;
@@ -1080,9 +1142,14 @@ public class RecipeDetailActivity extends BaseActivity {
     private void showCoverOverlayForSocialVideo() {
         if (videoContainer != null) videoContainer.setVisibility(View.VISIBLE);
         if (imgRecipeHero != null) {
-            if (activeThumbUrl != null && !activeThumbUrl.isEmpty()) {
+            String previewSource = isLocalVideoMode ? activeVideoUrl : activeThumbUrl;
+            if (previewSource != null && !previewSource.isEmpty()) {
                 imgRecipeHero.setVisibility(View.VISIBLE);
-                Glide.with(this).load(activeThumbUrl).into(imgRecipeHero);
+                if (isLocalVideoMode) {
+                    Glide.with(this).load(Uri.parse(previewSource)).into(imgRecipeHero);
+                } else {
+                    Glide.with(this).load(previewSource).into(imgRecipeHero);
+                }
             } else {
                 imgRecipeHero.setVisibility(View.GONE);
             }
@@ -1091,9 +1158,13 @@ public class RecipeDetailActivity extends BaseActivity {
             layoutVideoPlayOverlay.setVisibility(View.VISIBLE);
         }
         if (txtVideoOverlayHint != null) {
-            txtVideoOverlayHint.setText(LinkParserUtil.SOURCE_INSTAGRAM.equalsIgnoreCase(activeEmbedSource)
-                    ? R.string.hint_tap_to_play_instagram
-                    : R.string.hint_tap_to_play_youtube);
+            if (isLocalVideoMode) {
+                txtVideoOverlayHint.setText(R.string.hint_tap_to_play_local);
+            } else if (LinkParserUtil.SOURCE_INSTAGRAM.equalsIgnoreCase(activeEmbedSource)) {
+                txtVideoOverlayHint.setText(R.string.hint_tap_to_play_instagram);
+            } else {
+                txtVideoOverlayHint.setText(R.string.hint_tap_to_play_youtube);
+            }
         }
     }
 
@@ -1119,6 +1190,8 @@ public class RecipeDetailActivity extends BaseActivity {
         }
         loadedMediaKey = mediaKey;
         isInlineWebPlayerActive = false;
+        isLocalVideoMode = false;
+        isLocalVideoStarted = false;
         activeEmbedSource = source;
         activeVideoUrl = videoPath;
         activeThumbUrl = thumbUrl;
@@ -1178,19 +1251,21 @@ public class RecipeDetailActivity extends BaseActivity {
                 btnMediaOpenApp.setVisibility(View.VISIBLE);
             }
         } else {
-            if (videoContainer != null) videoContainer.setVisibility(View.VISIBLE);
-            if (imgRecipeHero != null) imgRecipeHero.setVisibility(View.GONE);
-            if (layoutVideoPlayOverlay != null) layoutVideoPlayOverlay.setVisibility(View.GONE);
+            isLocalVideoMode = true;
+            playbackPosition = recipe.getVideoPlaybackPosition();
+            if (playerView != null) playerView.setVisibility(View.GONE);
             if (webViewPlayer != null) webViewPlayer.setVisibility(View.GONE);
+            showCoverOverlayForSocialVideo();
+
             if (cardMediaBar != null) cardMediaBar.setVisibility(View.VISIBLE);
             if (txtMediaSourceLabel != null) txtMediaSourceLabel.setText(R.string.media_badge_local);
-            if (btnMediaPlayToggle != null) btnMediaPlayToggle.setVisibility(View.GONE);
-            if (btnMediaOpenApp != null) btnMediaOpenApp.setVisibility(View.GONE);
-
-            if (playerView != null) {
-                playerView.setVisibility(View.VISIBLE);
-                playbackPosition = recipe.getVideoPlaybackPosition();
-                initializePlayer(videoPath);
+            if (btnMediaPlayToggle != null) {
+                btnMediaPlayToggle.setText(R.string.action_play_here);
+                btnMediaPlayToggle.setVisibility(View.VISIBLE);
+            }
+            if (btnMediaOpenApp != null) {
+                btnMediaOpenApp.setText(R.string.action_open_player);
+                btnMediaOpenApp.setVisibility(View.VISIBLE);
             }
         }
     }
@@ -1207,7 +1282,7 @@ public class RecipeDetailActivity extends BaseActivity {
     }
 
     @OptIn(markerClass = UnstableApi.class)
-    private void initializePlayer(String videoUriString) {
+    private void initializePlayer(String videoUriString, boolean autoPlay) {
         if (playerView == null) return;
 
         if (player != null) {
@@ -1231,6 +1306,13 @@ public class RecipeDetailActivity extends BaseActivity {
                 }
 
                 @Override
+                public void onIsPlayingChanged(boolean isPlaying) {
+                    if (isLocalVideoMode && btnMediaPlayToggle != null) {
+                        btnMediaPlayToggle.setText(isPlaying ? R.string.action_pause_video : R.string.action_play_here);
+                    }
+                }
+
+                @Override
                 public void onPlayerError(PlaybackException error) {
                     Log.e(TAG, "ExoPlayer Error: " + error.getMessage());
                     Toast.makeText(RecipeDetailActivity.this, R.string.toast_local_video_access_error, Toast.LENGTH_SHORT).show();
@@ -1241,7 +1323,10 @@ public class RecipeDetailActivity extends BaseActivity {
             player.setMediaItem(mediaItem);
             player.seekTo(playbackPosition);
             player.prepare();
-            player.setPlayWhenReady(false);
+            player.setPlayWhenReady(autoPlay);
+            if (isLocalVideoMode && btnMediaPlayToggle != null) {
+                btnMediaPlayToggle.setText(autoPlay ? R.string.action_pause_video : R.string.action_play_here);
+            }
 
         } catch (Exception e) {
             Log.e(TAG, "Error launching local video: " + e.getMessage());
@@ -1348,8 +1433,8 @@ public class RecipeDetailActivity extends BaseActivity {
         super.onStop();
         if (player != null) {
             long newPos = player.getCurrentPosition();
+            playbackPosition = newPos;
             if (currentRecipe != null && Math.abs(newPos - currentRecipe.getVideoPlaybackPosition()) > 1000L) {
-                playbackPosition = newPos;
                 currentRecipe.setVideoPlaybackPosition(newPos);
                 recipeViewModel.updateRecipe(currentRecipe);
             }

@@ -84,4 +84,45 @@ public class WebRecipeParserCleanTest {
         assertEquals(0, WebRecipeParserUtil.extractServingsHint(evilServes.toString()));
         assertEquals(0, WebRecipeParserUtil.extractServingsHint(evilDigits.toString()));
     }
+
+    @Test
+    public void testYouTubeOwnerChannelAndTimeHints() {
+        String html = "<html><head><meta property=\"og:title\" content=\"Aloo Paratha - YouTube\"></head>"
+                + "<body><script>var ytInitialPlayerResponse = {\"ownerChannelName\":\"Mom Kitchen\","
+                + "\"shortDescription\":\"Prep time: 15 mins\\nCook time: 20 min\\nServes 4\"};</script></body></html>";
+        WebRecipeParserUtil.ParsedWebRecipe parsed = WebRecipeParserUtil.parseYouTubeHtml(html, "vid99");
+        assertEquals("Aloo Paratha", parsed.name);
+        assertEquals("Mom Kitchen", parsed.chef);
+        assertEquals(15, parsed.prepTimeMinutes);
+        assertEquals(20, parsed.cookTimeMinutes);
+        assertEquals(4, parsed.servings);
+        assertEquals("Breakfast", parsed.category);
+    }
+
+    @Test
+    public void testInstagramEmbedCaptionedAndLoginWallNoise() {
+        String embedHtml = "<html><body>"
+                + "<img class=\"EmbeddedMediaImage\" src=\"https://cdn.example.com/reel_cover.jpg\"/>"
+                + "<span class=\"UsernameText\">chef_ananya</span>"
+                + "<div class=\"Caption\"><a class=\"CaptionUsername\">chef_ananya</a>"
+                + "Crispy Sabudana Vada<br/>Prep: 20 mins<br/>Ingredients:<br/>- 1 cup sabudana<br/>Method:<br/>1. Fry until golden.</div>"
+                + "</body></html>";
+        WebRecipeParserUtil.ParsedWebRecipe parsed = WebRecipeParserUtil.parseInstagramHtml(embedHtml);
+        assertEquals("chef_ananya", parsed.chef);
+        assertEquals("Crispy Sabudana Vada", parsed.name);
+        assertEquals("https://cdn.example.com/reel_cover.jpg", parsed.thumbnailUrl);
+        assertEquals(20, parsed.prepTimeMinutes);
+        assertEquals("1 cup sabudana", parsed.ingredients);
+        assertEquals("1. Fry until golden.", parsed.instructions);
+
+        String loginHtml = "<html><head><meta property=\"og:title\" content=\"Login • Instagram\"></head></html>";
+        WebRecipeParserUtil.ParsedWebRecipe loginParsed = WebRecipeParserUtil.parseInstagramHtml(loginHtml);
+        assertEquals("", loginParsed.name);
+
+        String authorOnlyHtml = "<html><head><meta property=\"og:title\" content=\"Ranveer Brar on Instagram\"></head></html>";
+        WebRecipeParserUtil.ParsedWebRecipe authorOnlyParsed = WebRecipeParserUtil.parseInstagramHtml(authorOnlyHtml);
+        assertEquals("Ranveer Brar", authorOnlyParsed.chef);
+        assertEquals("", authorOnlyParsed.name);
+        assertEquals("", authorOnlyParsed.notes);
+    }
 }

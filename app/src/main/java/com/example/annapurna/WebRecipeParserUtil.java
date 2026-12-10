@@ -165,6 +165,9 @@ public class WebRecipeParserUtil {
             authorName = extractMetaContent(boundedHtml, lowerHtml, "itemprop", "name");
         }
         if (authorName.isEmpty()) {
+            authorName = extractJsonStringProperty(boundedHtml, "\"ownerChannelName\"");
+        }
+        if (authorName.isEmpty()) {
             authorName = extractJsonStringProperty(boundedHtml, "\"author\"");
         }
         if (!authorName.isEmpty()) {
@@ -182,7 +185,7 @@ public class WebRecipeParserUtil {
             extractRecipeFromVideoDescription(description, result);
         }
 
-        if (result.category.isEmpty() && !result.name.isEmpty()) {
+        if (result.category.isEmpty() && (!result.name.isEmpty() || !result.notes.isEmpty())) {
             result.category = mapWebCategoryToAppCategory(result.name + " " + result.notes);
         }
         return result;
@@ -230,23 +233,63 @@ public class WebRecipeParserUtil {
                 result.chef = chefCandidate;
             }
         } else if (!ogTitle.isEmpty()) {
-            int onIgIdx = ogTitle.toLowerCase(Locale.ROOT).indexOf(" on instagram");
-            if (onIgIdx > 0) {
-                result.chef = ogTitle.substring(0, onIgIdx).trim();
+            String titleChef = extractInstagramAuthorFromHeader(ogTitle);
+            if (!titleChef.isEmpty()) {
+                result.chef = titleChef;
+                if (ogDesc.isEmpty()) {
+                    extractedCaption = "";
+                }
             }
         }
 
-        if (!extractedCaption.isEmpty()) {
+        // Fallback for /embed/captioned/ HTML pages when login wall omits OpenGraph tags
+        if (result.chef.isEmpty()) {
+            String embedAuthor = extractInstagramEmbedUsernameText(boundedHtml, lowerHtml);
+            if (embedAuthor.isEmpty()) {
+                embedAuthor = extractJsonStringProperty(boundedHtml, "\"full_name\"");
+            }
+            if (embedAuthor.isEmpty()) {
+                embedAuthor = extractJsonStringProperty(boundedHtml, "\"username\"");
+            }
+            if (!embedAuthor.isEmpty()) {
+                result.chef = cleanHtmlText(embedAuthor);
+            }
+        }
+
+        String embedCaption = "";
+        int captionClassIdx = lowerHtml.indexOf("class=\"caption\"");
+        if (captionClassIdx < 0) {
+            captionClassIdx = lowerHtml.indexOf("class='caption'");
+        }
+        if (captionClassIdx >= 0) {
+            embedCaption = extractInstagramEmbedCaption(boundedHtml, lowerHtml, captionClassIdx, result.chef);
+        }
+        if ((extractedCaption.isEmpty() || isInstagramLoginNoise(extractedCaption)) && !embedCaption.isEmpty()) {
+            extractedCaption = embedCaption;
+        }
+
+        if (result.thumbnailUrl.isEmpty()) {
+            String embedImg = extractInstagramEmbedImage(boundedHtml, lowerHtml);
+            if (!embedImg.isEmpty()) {
+                result.thumbnailUrl = embedImg;
+            }
+        }
+
+        if (!extractedCaption.isEmpty() && !isInstagramLoginNoise(extractedCaption)) {
             extractRecipeFromVideoDescription(extractedCaption, result);
             String firstLine = firstMeaningfulLine(extractedCaption);
-            if (!firstLine.isEmpty() && !"Instagram".equalsIgnoreCase(firstLine)) {
+            if (!firstLine.isEmpty() && !isInstagramLoginNoise(firstLine)) {
                 result.name = firstLine.length() > 70 ? firstLine.substring(0, 70).trim() : firstLine;
             }
         }
 
-        if (result.name.isEmpty() && !ogTitle.isEmpty() && !"Instagram".equalsIgnoreCase(ogTitle.trim())) {
+        if (result.name.isEmpty() && !ogTitle.isEmpty() && !isInstagramLoginNoise(ogTitle)
+                && extractInstagramAuthorFromHeader(ogTitle).isEmpty()) {
             String fallbackTitle = stripSuffixIgnoreCase(cleanHtmlText(ogTitle), " on Instagram");
-            result.name = fallbackTitle.length() > 70 ? fallbackTitle.substring(0, 70).trim() : fallbackTitle;
+            if (!fallbackTitle.isEmpty() && !isInstagramLoginNoise(fallbackTitle)
+                    && !fallbackTitle.equalsIgnoreCase(result.chef)) {
+                result.name = fallbackTitle.length() > 70 ? fallbackTitle.substring(0, 70).trim() : fallbackTitle;
+            }
         }
 
         if (result.category.isEmpty() && (!result.name.isEmpty() || !result.notes.isEmpty())) {
@@ -289,6 +332,7 @@ public class WebRecipeParserUtil {
                     result.servings = parsedServings;
                 }
             }
+            extractTimeHints(line, result);
 
             String lowerNoColon = stripTrailingColonAndPunctuation(line).toLowerCase(Locale.ROOT);
             if (isIngredientsHeader(lowerNoColon)) {
@@ -493,10 +537,19 @@ public class WebRecipeParserUtil {
     }
 
     private static String extractInstagramAuthorFromHeader(String header) {
+        if (header == null || header.isEmpty()) return "";
         String lower = header.toLowerCase(Locale.ROOT);
         int onIg = lower.indexOf(" on instagram");
         if (onIg > 0) {
             return header.substring(0, onIg).trim();
+        }
+        int bulletIg = lower.indexOf("instagram");
+        if (bulletIg > 0 && header.contains("(") && header.contains(")")) {
+            int parenStart = header.indexOf('(');
+            String beforeParen = header.substring(0, parenStart).trim();
+            if (!beforeParen.isEmpty()) {
+                return beforeParen;
+            }
         }
         int dash = header.indexOf(" - ");
         int onDate = lower.lastIndexOf(" on ");
@@ -504,6 +557,128 @@ public class WebRecipeParserUtil {
             return header.substring(dash + 3, onDate).trim();
         }
         return "";
+    }
+
+    private static boolean isInstagramLoginNoise(String text) {
+        if (text == null) return true;
+        String lower = text.trim().toLowerCase(Locale.ROOT);
+        return lower.isEmpty()
+                || lower.equals("instagram")
+                || lower.startsWith("login")
+                || lower.startsWith("log in")
+                || lower.startsWith("create an account");
+    }
+
+    static void extractTimeHints(String line, ParsedWebRecipe result) {
+        if (line == null || line.isEmpty() || result == null) return;
+        String lower = line.toLowerCase(Locale.ROOT);
+        if (result.prepTimeMinutes == 0 && lower.contains("prep")) {
+            int mins = extractMinutesAfterKeyword(lower, "prep");
+            if (mins > 0) result.prepTimeMinutes = mins;
+        }
+        if (result.cookTimeMinutes == 0 && lower.contains("cook")) {
+            int mins = extractMinutesAfterKeyword(lower, "cook");
+            if (mins > 0) result.cookTimeMinutes = mins;
+        }
+    }
+
+    private static int extractMinutesAfterKeyword(String lower, String keyword) {
+        int idx = lower.indexOf(keyword);
+        while (idx >= 0) {
+            boolean leftOk = idx == 0 || !Character.isLetterOrDigit(lower.charAt(idx - 1));
+            int pos = idx + keyword.length();
+            if (leftOk) {
+                int scanLimit = Math.min(lower.length(), pos + 18);
+                while (pos < scanLimit && !Character.isDigit(lower.charAt(pos))) {
+                    if (lower.charAt(pos) == '\n') break;
+                    pos++;
+                }
+                int digitStart = pos;
+                while (pos < lower.length() && Character.isDigit(lower.charAt(pos))) pos++;
+                if (pos > digitStart) {
+                    int val = safeParseInt(lower.substring(digitStart, pos));
+                    while (pos < lower.length() && Character.isWhitespace(lower.charAt(pos))) pos++;
+                    String tail = lower.substring(pos, Math.min(lower.length(), pos + 8));
+                    if (tail.startsWith("h")) {
+                        return Math.min(600, val * 60);
+                    }
+                    if (tail.startsWith("m")) {
+                        return Math.min(600, val);
+                    }
+                }
+            }
+            idx = lower.indexOf(keyword, idx + keyword.length());
+        }
+        return 0;
+    }
+
+    private static String extractInstagramEmbedUsernameText(String html, String lowerHtml) {
+        String classToken = "usernametext";
+        int idx = lowerHtml.indexOf(classToken);
+        while (idx >= 0) {
+            int openEnd = html.indexOf('>', idx);
+            if (openEnd >= 0) {
+                int closeStart = html.indexOf('<', openEnd + 1);
+                if (closeStart > openEnd + 1) {
+                    String candidate = cleanHtmlText(html.substring(openEnd + 1, closeStart));
+                    if (!candidate.isEmpty()) return candidate;
+                }
+            }
+            idx = lowerHtml.indexOf(classToken, idx + classToken.length());
+        }
+        return "";
+    }
+
+    private static String extractInstagramEmbedCaption(String html, String lowerHtml, int captionClassIdx, String chef) {
+        int openEnd = html.indexOf('>', captionClassIdx);
+        if (openEnd < 0) return "";
+        int limit = Math.min(html.length(), openEnd + 8000);
+        int depth = 1;
+        int pos = openEnd + 1;
+        int endIdx = -1;
+        while (pos < limit && depth > 0) {
+            int nextDivOpen = lowerHtml.indexOf("<div", pos);
+            int nextDivClose = lowerHtml.indexOf("</div>", pos);
+            if (nextDivClose < 0 || nextDivClose >= limit) break;
+            if (nextDivOpen >= 0 && nextDivOpen < nextDivClose) {
+                depth++;
+                pos = nextDivOpen + 4;
+            } else {
+                depth--;
+                if (depth == 0) {
+                    endIdx = nextDivClose;
+                    break;
+                }
+                pos = nextDivClose + 6;
+            }
+        }
+        if (endIdx <= openEnd) return "";
+        String rawBlock = html.substring(openEnd + 1, endIdx)
+                .replace("<br>", "\n")
+                .replace("<br/>", "\n")
+                .replace("<br />", "\n")
+                .replace("<BR>", "\n")
+                .replace("<BR/>", "\n")
+                .replace("<BR />", "\n")
+                .replace("</p>", "\n")
+                .replace("</P>", "\n");
+        String cleaned = unescapeLiteralNewlines(cleanHtmlTextPreservingNewlines(rawBlock));
+        if (chef != null && !chef.isEmpty() && cleaned.startsWith(chef)) {
+            cleaned = cleaned.substring(chef.length()).trim();
+        }
+        return cleaned;
+    }
+
+    private static String extractInstagramEmbedImage(String html, String lowerHtml) {
+        int idx = lowerHtml.indexOf("embeddedmediaimage");
+        if (idx < 0) return "";
+        int tagStart = lowerHtml.lastIndexOf("<img", idx);
+        if (tagStart < 0) return "";
+        int tagEnd = findTagCloseIndex(html, tagStart + 4);
+        if (tagEnd < 0) return "";
+        String tag = html.substring(tagStart, tagEnd + 1);
+        String lowerTag = lowerHtml.substring(tagStart, tagEnd + 1);
+        return cleanHtmlText(extractHtmlAttribute(tag, lowerTag, "src"));
     }
 
     private static String firstMeaningfulLine(String text) {

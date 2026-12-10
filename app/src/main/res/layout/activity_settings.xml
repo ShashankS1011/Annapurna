@@ -40,7 +40,66 @@
                 android:textSize="22sp" />
         </LinearLayout>
 
-        <!-- SECTION 1: Kitchen Themes -->
+        <!-- SECTION 1: App Appearance -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-bold"
+            android:text="@string/settings_appearance_header"
+            android:textColor="?attr/kitchenTextMain"
+            android:textSize="16sp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/card_bg"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp"
+            app:strokeColor="?attr/kitchenPrimary"
+            app:strokeWidth="1dp">
+
+            <RadioGroup
+                android:id="@+id/rgAppearance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp">
+
+                <RadioButton
+                    android:id="@+id/rbAppearanceSystem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingVertical="6dp"
+                    android:text="@string/theme_mode_system"
+                    android:textColor="?attr/kitchenTextMain"
+                    android:textSize="15sp" />
+
+                <RadioButton
+                    android:id="@+id/rbAppearanceLight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingVertical="6dp"
+                    android:text="@string/theme_mode_light"
+                    android:textColor="?attr/kitchenTextMain"
+                    android:textSize="15sp" />
+
+                <RadioButton
+                    android:id="@+id/rbAppearanceDark"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingVertical="6dp"
+                    android:text="@string/theme_mode_dark"
+                    android:textColor="?attr/kitchenTextMain"
+                    android:textSize="15sp" />
+
+            </RadioGroup>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- SECTION 2: Kitchen Themes -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

@@ -87,6 +87,7 @@ public class MealPlannerActivity extends BaseActivity {
 
         MaterialButton btnGenerateGroceryList = findViewById(R.id.btnGenerateGroceryList);
         MaterialButton btnShareMealPlan = findViewById(R.id.btnShareMealPlan);
+        MaterialButton btnClearWeek = findViewById(R.id.btnClearWeek);
         tvDailyNutritionSummary = findViewById(R.id.tvDailyNutritionSummary);
 
         currentDay = getTodayCanonicalDay();
@@ -101,6 +102,10 @@ public class MealPlannerActivity extends BaseActivity {
 
         if (btnShareMealPlan != null) {
             btnShareMealPlan.setOnClickListener(v -> shareWeeklyMealPlan());
+        }
+
+        if (btnClearWeek != null) {
+            btnClearWeek.setOnClickListener(v -> confirmClearWeek());
         }
     }
 
@@ -165,10 +170,64 @@ public class MealPlannerActivity extends BaseActivity {
         btnPlanSnacks.setOnClickListener(v -> openRecipePickerDialog("Snacks"));
         btnPlanDinner.setOnClickListener(v -> openRecipePickerDialog("Dinner"));
 
-        if (cardBreakfast != null) cardBreakfast.setOnClickListener(v -> openPlannedRecipe("Breakfast"));
-        if (cardLunch != null) cardLunch.setOnClickListener(v -> openPlannedRecipe("Lunch"));
-        if (cardSnacks != null) cardSnacks.setOnClickListener(v -> openPlannedRecipe("Snacks"));
-        if (cardDinner != null) cardDinner.setOnClickListener(v -> openPlannedRecipe("Dinner"));
+        if (cardBreakfast != null) {
+            cardBreakfast.setOnClickListener(v -> openPlannedRecipe("Breakfast"));
+            cardBreakfast.setOnLongClickListener(v -> confirmClearSingleSlot("Breakfast"));
+        }
+        if (cardLunch != null) {
+            cardLunch.setOnClickListener(v -> openPlannedRecipe("Lunch"));
+            cardLunch.setOnLongClickListener(v -> confirmClearSingleSlot("Lunch"));
+        }
+        if (cardSnacks != null) {
+            cardSnacks.setOnClickListener(v -> openPlannedRecipe("Snacks"));
+            cardSnacks.setOnLongClickListener(v -> confirmClearSingleSlot("Snacks"));
+        }
+        if (cardDinner != null) {
+            cardDinner.setOnClickListener(v -> openPlannedRecipe("Dinner"));
+            cardDinner.setOnLongClickListener(v -> confirmClearSingleSlot("Dinner"));
+        }
+    }
+
+    private boolean confirmClearSingleSlot(String mealType) {
+        MealPlanEntity plan = currentDayPlans.get(mealType);
+        if (plan == null || plan.getRecipeId() <= 0) {
+            return false;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.action_clear_meal_plan)
+                .setMessage(getString(R.string.dialog_clear_slot_message, localizeDay(currentDay), localizeMealType(mealType)))
+                .setPositiveButton(R.string.action_remove, (d, w) -> clearMealSlot(currentDay, mealType))
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+        return true;
+    }
+
+    private void confirmClearWeek() {
+        diskExecutor.execute(() -> {
+            List<MealPlanEntity> all = db.mealPlanDao().getAllMealPlansList();
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (all.isEmpty()) {
+                    Toast.makeText(this, R.string.toast_no_meals_planned_week, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.dialog_clear_week_title)
+                        .setMessage(R.string.dialog_clear_week_message)
+                        .setPositiveButton(R.string.action_clear_week, (d, w) -> diskExecutor.execute(() -> {
+                            db.mealPlanDao().clearAllMealPlans();
+                            TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
+                            runOnUiThread(() -> {
+                                if (!isFinishing() && !isDestroyed()) {
+                                    Toast.makeText(this, R.string.toast_week_cleared, Toast.LENGTH_SHORT).show();
+                                    loadMealPlansForDay(currentDay);
+                                }
+                            });
+                        }))
+                        .setNegativeButton(R.string.action_cancel, null)
+                        .show();
+            });
+        });
     }
 
     private void openPlannedRecipe(String mealType) {

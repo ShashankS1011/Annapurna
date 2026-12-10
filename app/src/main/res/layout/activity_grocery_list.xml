@@ -37,6 +37,17 @@
             android:textStyle="bold" />
 
         <ImageButton
+            android:id="@+id/btnShareGrocery"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_share_grocery"
+            android:padding="6dp"
+            android:src="@android:drawable/ic_menu_share"
+            app:tint="@color/white" />
+
+        <ImageButton
             android:id="@+id/btnClearPurchased"
             android:layout_width="36dp"
             android:layout_height="36dp"

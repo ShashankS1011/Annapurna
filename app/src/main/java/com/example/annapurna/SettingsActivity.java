@@ -25,6 +25,7 @@ import java.util.concurrent.ExecutorService;
 
 public class SettingsActivity extends BaseActivity {
 
+    private RadioGroup rgAppearance;
     private RadioGroup rgThemes;
     private ExecutorService diskExecutor;
 
@@ -46,6 +47,7 @@ public class SettingsActivity extends BaseActivity {
         diskExecutor = ((AnnapurnaApp) getApplication()).getDiskIOExecutor();
 
         ImageView btnBack = findViewById(R.id.btnBack);
+        rgAppearance = findViewById(R.id.rgAppearance);
         rgThemes = findViewById(R.id.rgThemes);
         SwitchMaterial switchCookingMode = findViewById(R.id.switchCookingMode);
         MaterialButton btnExportJson = findViewById(R.id.btnExportJson);
@@ -54,6 +56,20 @@ public class SettingsActivity extends BaseActivity {
         MaterialButton btnAboutUs = findViewById(R.id.btnAboutUs);
 
         btnBack.setOnClickListener(v -> finish());
+
+        setSelectedAppearanceRadio();
+        if (rgAppearance != null) {
+            rgAppearance.setOnCheckedChangeListener((group, checkedId) -> {
+                int selectedMode = ThemeHelper.APPEARANCE_SYSTEM;
+                if (checkedId == R.id.rbAppearanceLight) selectedMode = ThemeHelper.APPEARANCE_LIGHT;
+                else if (checkedId == R.id.rbAppearanceDark) selectedMode = ThemeHelper.APPEARANCE_DARK;
+
+                if (ThemeHelper.getSavedAppearance(this) != selectedMode) {
+                    ThemeHelper.saveAppearance(this, selectedMode);
+                    TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
+                }
+            });
+        }
 
         setSelectedThemeRadio();
 
@@ -82,6 +98,15 @@ public class SettingsActivity extends BaseActivity {
         btnImportJson.setOnClickListener(v -> openJsonLauncher.launch(new String[]{"application/json"}));
         btnClearData.setOnClickListener(v -> showSelectiveDeleteDialog());
         btnAboutUs.setOnClickListener(v -> startActivity(new Intent(SettingsActivity.this, AboutActivity.class)));
+    }
+
+    private void setSelectedAppearanceRadio() {
+        if (rgAppearance == null) return;
+        int mode = ThemeHelper.getSavedAppearance(this);
+        int activeId = R.id.rbAppearanceSystem;
+        if (mode == ThemeHelper.APPEARANCE_LIGHT) activeId = R.id.rbAppearanceLight;
+        else if (mode == ThemeHelper.APPEARANCE_DARK) activeId = R.id.rbAppearanceDark;
+        rgAppearance.check(activeId);
     }
 
     private void setSelectedThemeRadio() {

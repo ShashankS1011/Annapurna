@@ -78,7 +78,7 @@ public class RecipeDetailActivity extends BaseActivity {
     private ImageView btnBack;
     private ImageButton btnFavorite, btnShare;
     private TextView txtTitle, txtChef, txtCategory, txtDetailMeta;
-    private TextView txtSecretTip, txtNotes, txtInstructions, txtNutrition, txtTtsStepIndicator;
+    private TextView txtSecretTip, txtNotes, txtInstructions, txtNutrition, txtTtsStepIndicator, txtTtsActiveStep;
     private View cardSecretTip, cardNotes, cardNutrition, videoContainer, layoutTtsStepControls;
 
     // Checklist, Servings & Timer References
@@ -88,7 +88,7 @@ public class RecipeDetailActivity extends BaseActivity {
     private Button btnEditRecipe, btnOpenExternal, btnDeleteRecipe;
     private Button btnAddToGroceryList, btnAddToMealPlan, btnSpeakInstructions, btnPrevStep, btnNextStep;
     private int servingCount = RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
-    private boolean servingsInitialized = false;
+    private int lastBaseServings = -1;
     private TextView txtServingCount;
     private Button btnDecreaseServings, btnIncreaseServings;
 
@@ -274,6 +274,7 @@ public class RecipeDetailActivity extends BaseActivity {
         btnPrevStep = findViewById(R.id.btnPrevStep);
         btnNextStep = findViewById(R.id.btnNextStep);
         txtTtsStepIndicator = findViewById(R.id.txtTtsStepIndicator);
+        txtTtsActiveStep = findViewById(R.id.txtTtsActiveStep);
 
         imgRecipeHero = findViewById(R.id.imgRecipeHero);
         playerView = findViewById(R.id.playerView);
@@ -524,18 +525,8 @@ public class RecipeDetailActivity extends BaseActivity {
 
     private void refreshInstructionSteps(RecipeEntity recipe) {
         instructionSteps.clear();
-        String raw = recipe.getInstructions();
-        if (raw == null || raw.trim().isEmpty()) {
-            raw = recipe.getCookingNotes();
-        }
-        if (raw != null && !raw.trim().isEmpty()) {
-            for (String line : raw.split("\\r?\\n")) {
-                String trimmed = line.trim();
-                if (!trimmed.isEmpty()) {
-                    instructionSteps.add(trimmed);
-                }
-            }
-        }
+        instructionSteps.addAll(RecipeScalerUtil.parseInstructionSteps(
+                recipe.getInstructions(), recipe.getCookingNotes()));
         if (currentStepIndex >= instructionSteps.size()) {
             currentStepIndex = 0;
         }
@@ -546,8 +537,13 @@ public class RecipeDetailActivity extends BaseActivity {
     }
 
     private void updateStepIndicator() {
-        if (txtTtsStepIndicator != null && !instructionSteps.isEmpty()) {
-            txtTtsStepIndicator.setText(getString(R.string.tts_step_indicator, currentStepIndex + 1, instructionSteps.size()));
+        if (!instructionSteps.isEmpty()) {
+            if (txtTtsStepIndicator != null) {
+                txtTtsStepIndicator.setText(getString(R.string.tts_step_indicator, currentStepIndex + 1, instructionSteps.size()));
+            }
+            if (txtTtsActiveStep != null) {
+                txtTtsActiveStep.setText(instructionSteps.get(currentStepIndex));
+            }
         }
     }
 
@@ -724,9 +720,9 @@ public class RecipeDetailActivity extends BaseActivity {
         recipeViewModel.getRecipeById(recipeId).observe(this, recipe -> {
             if (recipe != null) {
                 currentRecipe = recipe;
-                if (!servingsInitialized) {
+                if (recipe.getServings() != lastBaseServings) {
+                    lastBaseServings = recipe.getServings();
                     servingCount = recipe.getServings();
-                    servingsInitialized = true;
                 }
                 populateRecipeDetails(recipe);
             }
@@ -792,6 +788,12 @@ public class RecipeDetailActivity extends BaseActivity {
             }
         }
         refreshInstructionSteps(recipe);
+
+        if (btnOpenExternal != null) {
+            String vp = recipe.getVideoPath() != null ? recipe.getVideoPath().trim() : "";
+            boolean isWebUrl = vp.startsWith("http://") || vp.startsWith("https://");
+            btnOpenExternal.setVisibility(isWebUrl ? View.VISIBLE : View.GONE);
+        }
 
         handleVideoPlayback(recipe);
     }

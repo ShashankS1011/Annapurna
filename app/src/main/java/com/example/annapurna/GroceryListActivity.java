@@ -1,16 +1,19 @@
 package com.example.annapurna;
 
+import android.content.Intent;
 import android.graphics.Paint;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -66,6 +69,7 @@ public class GroceryListActivity extends BaseActivity {
         etAddGroceryItem = findViewById(R.id.etAddGroceryItem);
         btnAddGroceryItem = findViewById(R.id.btnAddGroceryItem);
         btnClearPurchased = findViewById(R.id.btnClearPurchased);
+        ImageButton btnShareGrocery = findViewById(R.id.btnShareGrocery);
         btnClearAll = findViewById(R.id.btnClearAll);
         btnCheckPantry = findViewById(R.id.btnCheckPantry);
         btnManagePantry = findViewById(R.id.btnManagePantry);
@@ -85,7 +89,17 @@ public class GroceryListActivity extends BaseActivity {
         rvGroceryList.setAdapter(groceryAdapter);
 
         btnAddGroceryItem.setOnClickListener(v -> addManualGroceryItem());
+        etAddGroceryItem.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                addManualGroceryItem();
+                return true;
+            }
+            return false;
+        });
         btnClearPurchased.setOnClickListener(v -> clearPurchasedItems());
+        if (btnShareGrocery != null) {
+            btnShareGrocery.setOnClickListener(v -> shareGroceryList());
+        }
         btnClearAll.setOnClickListener(v -> clearAllItems());
         if (btnCheckPantry != null) {
             btnCheckPantry.setOnClickListener(v -> checkPantryItems());
@@ -223,16 +237,41 @@ public class GroceryListActivity extends BaseActivity {
         });
     }
 
+    private void shareGroceryList() {
+        List<String> unpurchasedNames = new ArrayList<>();
+        for (GroceryItemEntity item : currentGroceryItems) {
+            if (!item.isPurchased() && item.getName() != null && !item.getName().trim().isEmpty()) {
+                unpurchasedNames.add(item.getName());
+            }
+        }
+        String body = RecipeScalerUtil.formatGroceryShareBody(
+                unpurchasedNames,
+                getString(R.string.title_grocery_list),
+                getString(R.string.share_footer)
+        );
+        if (body.isEmpty()) {
+            Toast.makeText(this, R.string.toast_no_unpurchased_grocery, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_TEXT, body);
+        startActivity(Intent.createChooser(shareIntent, getString(R.string.share_grocery_chooser)));
+    }
+
     private void showManagePantryDialog() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        float density = getResources().getDisplayMetrics().density;
+        int pad = (int) (16 * density);
         root.setPadding(pad, pad, pad, pad);
 
         LinearLayout inputRow = new LinearLayout(this);
         inputRow.setOrientation(LinearLayout.HORIZONTAL);
         EditText etPantryName = new EditText(this);
         etPantryName.setHint(R.string.hint_pantry_item);
+        etPantryName.setSingleLine(true);
+        etPantryName.setImeOptions(EditorInfo.IME_ACTION_DONE);
         LinearLayout.LayoutParams etParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         etPantryName.setLayoutParams(etParams);
 
@@ -249,11 +288,20 @@ public class GroceryListActivity extends BaseActivity {
         txtHelp.setPadding(0, pad / 2, 0, pad / 2);
         root.addView(txtHelp);
 
+        ScrollView scrollView = new ScrollView(this);
+        LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                (int) (260 * density)
+        );
+        scrollView.setLayoutParams(scrollParams);
+
         LinearLayout listContainer = new LinearLayout(this);
         listContainer.setOrientation(LinearLayout.VERTICAL);
-        root.addView(listContainer);
+        scrollView.addView(listContainer);
+        root.addView(scrollView);
 
-        Runnable refreshPantryList = () -> diskExecutor.execute(() -> {
+        Runnable[] refreshRef = new Runnable[1];
+        refreshRef[0] = () -> diskExecutor.execute(() -> {
             List<PantryItemEntity> items = db.pantryDao().getAvailablePantryItemsList();
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
@@ -274,11 +322,7 @@ public class GroceryListActivity extends BaseActivity {
                         btnRemove.setText(R.string.action_remove);
                         btnRemove.setOnClickListener(v -> diskExecutor.execute(() -> {
                             db.pantryDao().deletePantryItem(item);
-                            runOnUiThread(() -> {
-                                if (!isFinishing() && !isDestroyed()) {
-                                    listContainer.removeView(row);
-                                }
-                            });
+                            if (refreshRef[0] != null) refreshRef[0].run();
                         }));
                         row.addView(name);
                         row.addView(btnRemove);
@@ -288,19 +332,41 @@ public class GroceryListActivity extends BaseActivity {
             });
         });
 
-        btnAdd.setOnClickListener(v -> {
+        Runnable addAction = () -> {
             String itemName = etPantryName.getText() != null ? etPantryName.getText().toString().trim() : "";
             if (itemName.isEmpty()) return;
             diskExecutor.execute(() -> {
+                List<PantryItemEntity> existingPantry = db.pantryDao().getAllPantryItemsList();
+                for (PantryItemEntity p : existingPantry) {
+                    if (p.getName() != null && p.getName().trim().equalsIgnoreCase(itemName)) {
+                        runOnUiThread(() -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                Toast.makeText(this, R.string.toast_pantry_already_exists, Toast.LENGTH_SHORT).show();
+                            }
+                        });
+                        return;
+                    }
+                }
                 db.pantryDao().insertPantryItem(new PantryItemEntity(itemName, "In Stock"));
                 runOnUiThread(() -> {
-                    etPantryName.setText("");
-                    refreshPantryList.run();
+                    if (!isFinishing() && !isDestroyed()) {
+                        etPantryName.setText("");
+                        refreshRef[0].run();
+                    }
                 });
             });
+        };
+
+        btnAdd.setOnClickListener(v -> addAction.run());
+        etPantryName.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                addAction.run();
+                return true;
+            }
+            return false;
         });
 
-        refreshPantryList.run();
+        refreshRef[0].run();
 
         new AlertDialog.Builder(this)
                 .setTitle(R.string.dialog_manage_pantry_title)

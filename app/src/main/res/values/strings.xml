@@ -214,6 +214,9 @@
     <string name="pantry_dialog_hint">Items in your pantry are automatically checked off when you tap Check Pantry.</string>
     <string name="pantry_empty_hint">No pantry items saved yet.</string>
     <string name="bullet_item_format">• %1$s</string>
+    <string name="toast_pantry_already_exists">Item is already in your pantry</string>
+    <string name="toast_no_unpurchased_grocery">No unpurchased items to share</string>
+    <string name="share_grocery_chooser">Share Grocery List via</string>
 
     <!-- Meal Planner & Widget -->
     <string name="meal_planner_header">Weekly Meal Planner</string>
@@ -259,6 +262,11 @@
     <string name="label_flexible_rest">Flexible / Rest</string>
     <string name="share_meal_plan_footer">Planned with Annapurna App ❤️</string>
     <string name="share_meal_plan_chooser">Share Weekly Meal Plan via</string>
+    <string name="action_clear_week">Clear Entire Week</string>
+    <string name="dialog_clear_week_title">Clear Weekly Meal Plan</string>
+    <string name="dialog_clear_week_message">Are you sure you want to remove all planned meals for the entire week?</string>
+    <string name="toast_week_cleared">Weekly meal plan cleared</string>
+    <string name="dialog_clear_slot_message">Remove %2$s for %1$s?</string>
     <string name="widget_none">None</string>
     <string name="widget_title_default">Today\'s Meals</string>
     <string name="widget_title_format">Today\'s Meals (%1$s)</string>
@@ -269,6 +277,7 @@
 
     <!-- Settings Screen -->
     <string name="title_settings">Settings</string>
+    <string name="settings_appearance_header">App Appearance</string>
     <string name="settings_theme_header">Kitchen Theme</string>
     <string name="theme_kesar">Kesar (Saffron Orange)</string>
     <string name="theme_tulsi">Tulsi (Botanical Green)</string>
@@ -307,6 +316,7 @@
     <string name="desc_toggle_theme">Toggle Theme</string>
     <string name="desc_meal_planner">Meal Planner</string>
     <string name="desc_grocery_list">Grocery List</string>
+    <string name="desc_share_grocery">Share Grocery List</string>
     <string name="desc_clear_purchased">Clear Purchased</string>
     <string name="desc_delete_item">Delete item</string>
     <string name="desc_video_camera">Select gallery video</string>

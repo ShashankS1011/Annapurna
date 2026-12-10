@@ -1,5 +1,7 @@
 package com.example.annapurna;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -104,5 +106,50 @@ public class RecipeScalerUtil {
         if (g.isEmpty() || p.isEmpty()) return false;
         Pattern wordPattern = Pattern.compile("(?<![\\p{L}\\p{N}])" + Pattern.quote(p) + "(?![\\p{L}\\p{N}])");
         return wordPattern.matcher(g).find();
+    }
+
+    /**
+     * Formats unpurchased grocery item names into a clean shareable checklist.
+     */
+    public static String formatGroceryShareBody(List<String> unpurchasedNames, String header, String footer) {
+        if (unpurchasedNames == null || unpurchasedNames.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        if (header != null && !header.trim().isEmpty()) {
+            sb.append("🛒 *").append(header.trim()).append("*\n\n");
+        }
+        int added = 0;
+        for (String name : unpurchasedNames) {
+            if (name != null && !name.trim().isEmpty()) {
+                sb.append("☐ ").append(name.trim()).append("\n");
+                added++;
+            }
+        }
+        if (added == 0) {
+            return "";
+        }
+        if (footer != null && !footer.trim().isEmpty()) {
+            sb.append("\n").append(footer.trim());
+        }
+        return sb.toString().trim();
+    }
+
+    /**
+     * Splits recipe instructions (or fallback notes) into non-empty trim-cleaned lines for step-by-step TTS.
+     */
+    public static List<String> parseInstructionSteps(String instructions, String fallbackNotes) {
+        List<String> steps = new ArrayList<>();
+        String raw = (instructions != null && !instructions.trim().isEmpty()) ? instructions : fallbackNotes;
+        if (raw == null || raw.trim().isEmpty()) {
+            return steps;
+        }
+        for (String line : raw.split("\\r?\\n")) {
+            String trimmed = line.trim();
+            if (!trimmed.isEmpty()) {
+                steps.add(trimmed);
+            }
+        }
+        return steps;
     }
 }

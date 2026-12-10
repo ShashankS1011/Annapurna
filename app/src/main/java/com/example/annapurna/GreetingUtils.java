@@ -6,24 +6,24 @@ import java.util.Random;
 public class GreetingUtils {
 
     private static final String[] WELCOME_LINES = {
-            "What's cooking today? 🍲",
-            "Let's make something special. ✨",
-            "Ready for another family recipe? 📖",
-            "A recipe is a memory you can taste. ❤️",
-            "Every dish has a story. 🥘"
+            "What's cooking today?",
+            "Let's make something special.",
+            "Ready for another family recipe?",
+            "A recipe is a memory you can taste.",
+            "Every dish has a story."
     };
 
     public static String getTimeBasedGreeting() {
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
 
         if (hour >= 5 && hour < 12) {
-            return "Good Morning! 🌅";
+            return "Good Morning!";
         } else if (hour >= 12 && hour < 17) {
-            return "Good Afternoon! ☀️";
+            return "Good Afternoon!";
         } else if (hour >= 17 && hour < 21) {
-            return "Good Evening! 🌆";
+            return "Good Evening!";
         } else {
-            return "Late Night Cooking? 🌙";
+            return "Late Night Cooking?";
         }
     }
 

@@ -436,7 +436,7 @@ public class MealPlannerActivity extends BaseActivity {
             }
 
             StringBuilder sb = new StringBuilder();
-            sb.append("📅 *").append(getString(R.string.title_meal_planner)).append("*\n\n");
+            sb.append("*").append(getString(R.string.title_meal_planner)).append("*\n\n");
 
             for (String d : CANONICAL_DAYS) {
                 sb.append("*").append(localizeDay(d)).append("*\n");

@@ -1,11 +1,11 @@
-# Annapurna - Culinary Heritage & Recipe Vault
+# Annapurna - Family Cookbook, Meal Planner & Kitchen Assistant
 
 [![Android CI](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml)
 [![CodeQL](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
 
-Annapurna is an enterprise-grade native Android application engineered to function as a permanent digital recipe vault, 7-day weekly meal planner, smart grocery manager, and active cooking assistant. Built with Java, Room Persistence Library, MVVM architecture, and Jetpack Media3, the application provides a privacy-first, offline-ready space to safeguard generational family recipes.
+Annapurna is an offline-first native Android application built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. Built with Java 11, Room Persistence Library (Schema v6), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
 
 ---
 
@@ -19,29 +19,30 @@ Annapurna is an enterprise-grade native Android application engineered to functi
 
 ```mermaid
 graph TD
-    subgraph UI ["1. User Experience Layer (Android App Screens)"]
-        A["Recipe Vault & Search Screen"]
-        B["Weekly Meal Planner (7-Day Schedule)"]
-        C["Smart Grocery Shopping List"]
-        D["Today's Meals Home Screen App Widget"]
+    subgraph UI ["1. Presentation Layer (Activities, Widget & Material Vectors)"]
+        A["MainActivity - Vault, Search & Sorting"]
+        B["RecipeDetailActivity - Scaling, Timers, TTS & Media"]
+        C["MealPlannerActivity - 7-Day Schedule & Macros"]
+        D["GroceryListActivity - Checklist & Pantry Staples"]
+        E["TodayMealWidgetProvider - Home Screen Widget"]
     end
 
-    subgraph Logic ["2. App Logic Layer (MVVM & Data Engine)"]
-        E["Recipe Management ViewModel"]
-        F["Weekly Meal Planner & Macro Controller"]
-        G["Grocery List & Pantry Cross-Checker"]
-        H["Text-to-Speech Cooking Assistant"]
+    subgraph Logic ["2. Domain & Utility Layer (MVVM)"]
+        F["RecipeViewModel & RecipeRepository"]
+        G["RecipeScalerUtil - Fractions, Nutrition & Share Formatter"]
+        H["WebRecipeParserUtil - Linear-Time JSON-LD & OpenGraph"]
+        I["BackupHelper - v3 Full JSON Export/Import"]
     end
 
-    subgraph Storage ["3. Local Storage Layer (Offline-First)"]
-        I[("Room SQLite Database v5")]
-        J["Recipes, Meal Schedules, Groceries & Pantry"]
+    subgraph Storage ["3. Offline Persistence Layer"]
+        J[("Room SQLite Database v6")]
+        K["Recipes, Meal Plans, Grocery Items & Pantry"]
     end
 
-    subgraph Media ["4. Cooking Assistant & External Layer"]
-        K["Jetpack Media3 ExoPlayer Engine"]
-        L["YouTube & Instagram Video Integration"]
-        M["Web Recipe Importer & URL Scraper"]
+    subgraph Media ["4. Media & Platform Layer"]
+        L["Jetpack Media3 ExoPlayer (Local Video Resume)"]
+        M["YouTube & Instagram Embed WebView + Share Target"]
+        N["Android TextToSpeech & Dynamic Shortcuts"]
     end
 
     UI --> Logic
@@ -51,98 +52,120 @@ graph TD
 
 ---
 
-## Key Product Features
+## Key Features
 
-### 1. Weekly Meal Planner & Macro Analytics
-* **7-Day Planning Schedule:** Organize breakfast, lunch, snacks, and dinner across all 7 days of the week (Monday through Sunday) with interactive recipe selection dialogs.
-* **Daily Macro Summaries:** Calculate live daily totals for Calories (kcal), Protein (g), Carbs (g), and Fats (g) for all scheduled meals.
-* **One-Tap Schedule Sharing:** Format and share your entire 7-day meal plan via messaging apps or email.
+### 1. Recipe Vault, Search & Sorting
+* **Structured Family Vault:** Store ingredients, step-by-step instructions, prep/cook times, base servings, difficulty, chef credits, special occasions, secret family tips, and nutritional macros.
+* **Smart Search & Filters:** Filter by category (`All`, `Favorites`, `Quick (<30m)`, `Breakfast`, `Main Course`, `Sweets`, `Snacks`, `Beverages`, `Side Dish`, `General`) and search across recipe names, chefs, ingredients, and occasions.
+* **Persistent Sorting:** Sort recipes by Newest First, Name (A-Z), Quickest First, or Favorites First, with an automatic filter-reset empty state.
+* **Unsaved Changes Guard:** Prevents accidental data loss when backing out of recipe edits.
 
-### 2. Automated Grocery Shopping List & Pantry Integration
-* **Automatic Ingredient Extraction:** Pull ingredient checklists directly from individual recipes or entire 7-day meal schedules.
-* **Pantry Cross-Checking:** Match shopping items against your local kitchen pantry inventory to auto-check ingredients you already own.
-* **Purchase Tracking & Management:** Interactive tick-off checkboxes with visual strikethroughs, completion progress bars, quick manual item addition, and clear actions.
+### 2. Schema.org Web Recipe Import & Media Playback
+* **Rich Web Recipe Importer:** Fetches Schema.org JSON-LD Recipe metadata, OpenGraph tags, and HTML titles over `HttpURLConnection` using linear-time parsing (`WebRecipeParserUtil`) with zero polynomial regex backtracking.
+* **Multi-Source Video Support:** Plays local gallery videos with Jetpack Media3 ExoPlayer (saving and resuming playback timestamps), embeds YouTube/Instagram links safely, and accepts links directly via Android's System Share Sheet.
 
-### 3. Active Kitchen Assistant & Hands-Free Tools
-* **Text-to-Speech Step Reader:** Built-in Android TextToSpeech engine reads step-by-step cooking instructions aloud with voice playback controls.
-* **Active Cooking Screen Mode:** Automatically prevents screen sleep timeouts during cooking to maintain visibility without touching the device.
-* **Built-in Cooking Timer:** Embedded digital stopwatch for precision timing of boiling, roasting, and simmering steps.
+### 3. Hands-Free Cooking Assistant
+* **Dynamic Serving Size Scaler:** Adjust servings on the fly; scales integer, decimal, fraction (`1/2`), mixed fraction (`1 1/2`), and nutrition figures automatically and sends scaled quantities straight to the grocery list.
+* **Countdown & Stopwatch Timers:** Built-in timer supporting `elapsedRealtime` accuracy, quick countdown presets (`5m`, `10m`, `15m`, or custom duration), and completion alert chime.
+* **Step-by-Step Voice Assistant:** Android TextToSpeech reads instructions line by line with Previous/Next step controls and an inline active-step preview.
+* **Active Cooking Screen Mode:** Keeps the device screen awake while viewing or playing recipes.
 
-### 4. Smart Video Integration & Web Recipe Importer
-* **Multi-Source Video Engine:** Supports local gallery videos, YouTube tutorials, and Instagram reels directly inside recipe detail views.
-* **Playback Position Memory:** Automatically saves and resumes your exact video timestamp when reopening recipes.
-* **Web URL Importer:** Fetch and pre-fill recipe titles and metadata directly from web recipe links.
+### 4. Weekly Meal Planner & Home Screen Widget
+* **7-Day Schedule:** Plan Breakfast, Lunch, Snacks, and Dinner for every day of the week with live daily calorie, protein, carb, and fat totals.
+* **Quick Controls:** Open planned recipes directly from slot cards, long-press any planned slot to remove it, clear the entire week with confirmation, or share the weekly plan as clean text.
+* **Spice-Themed Launcher Widget:** AppWidget (`TodayMealWidgetProvider`) showing today's planned meals on the Android home screen, automatically styled to match your active Spice Theme.
 
-### 5. Custom Spice Theme Palettes
-* **5 Authentic Spice Themes:** Customize your interface with Material Design 3 themes inspired by Indian spices: Kesar (Saffron), Tulsi (Green), Mitti (Terracotta), Masala (Crimson), and Haldi (Turmeric).
-* **Dark & Light Mode Support:** Dynamic appearance mode toggling across Light, Dark, and System Default options.
+### 5. Smart Grocery List & Pantry Matching
+* **One-Tap Ingredient Import:** Generate grocery items from any single recipe or the entire weekly meal plan without duplicating unpurchased entries.
+* **Word-Boundary Pantry Matching:** Maintain your kitchen pantry staples and check off matching grocery items automatically using whole-word regex boundaries.
+* **Progress Tracking & Sharing:** Live shopping progress bar, strikethrough completion state, clear-purchased/clear-all actions, and one-tap sharing of unpurchased items.
 
-### 6. Today's Meals Home Screen App Widget
-* **Launcher Widget:** Launcher AppWidget showing today's scheduled breakfast, lunch, snacks, and dinner directly on the Android home screen.
+### 6. Themes, Backup & Platform Polish
+* **5 Spice Themes + Appearance Modes:** Choose between Kesar (Saffron Orange), Tulsi (Botanical Green), Mitti (Terracotta Brown), Masala (Spiced Crimson), and Haldi (Turmeric Yellow), paired with Light, Dark, or System Default modes in Settings.
+* **Full v3 JSON Backup & Restore:** Export and import recipes, meal plans, grocery items, and pantry staples with duplicate detection and recipe ID remapping.
+* **Bilingual Localization & Vector UI:** Full English and Hindi (`values-hi`) support with proper `<plurals>`, Android 12+ SplashScreen API, dynamic launcher shortcuts, monochrome themed app icon, and 24dp Material vector icons throughout.
 
 ---
 
-## Architectural & Technical Specifications
+## Technical Specifications
 
 | Component | Specification / Library |
 | :--- | :--- |
-| **Language & SDK** | 100% Java, Android SDK (Min SDK 24, Target SDK 37) |
-| **Architecture** | Model-View-ViewModel (MVVM) with LiveData reactive state |
-| **Database Engine** | Room Persistence Library (Schema v5) with compile-time SQL validation |
-| **Media Player** | Jetpack Media3 ExoPlayer with hardware-accelerated video rendering |
-| **Networking** | Retrofit 2, OkHttp 4, Gson for API parsing and web extraction |
-| **Image Loading** | Glide 5 for image and video thumbnail rendering |
-| **UI Components** | Material Components 3 (MD3) with custom attribute-driven styling |
+| **Language & Tooling** | Java 11, Gradle Kotlin DSL (`build.gradle.kts`) |
+| **Android SDK** | Min SDK 24 (Android 7.0), Compile & Target SDK 37 |
+| **Architecture** | MVVM (`ViewModel`, `Repository`, `LiveData`) + `BaseActivity` |
+| **Database** | Room Persistence Library (`Schema v6` with `Migration(1,2)` through `Migration(5,6)`) |
+| **Media & Images** | Jetpack Media3 ExoPlayer, Glide 5, Restricted WebView Embeds |
+| **UI & Resources** | Material Components, Core SplashScreen, ViewBinding, 24dp Material Vectors |
+| **Networking & Parsing** | `java.net.HttpURLConnection`, `org.json`, linear-time HTML extraction |
+| **Quality & Security** | JUnit 4 unit tests, AndroidX Espresso/Room instrumentation tests, Android Lint (0 issues), CodeQL |
 
 ---
 
-## Project Structure Overview
+## Project Structure
 
 ```
 Annapurna/
 ├── app/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/example/annapurna/
-│   │   │   │   ├── AppDatabase.java            # Room Database Configuration (v5)
-│   │   │   │   ├── RecipeEntity.java           # Recipe Data Model
-│   │   │   │   ├── MealPlanEntity.java         # 7-Day Meal Plan Data Model
-│   │   │   │   ├── GroceryItemEntity.java      # Shopping List Data Model
-│   │   │   │   ├── PantryItemEntity.java       # Pantry Inventory Model
-│   │   │   │   ├── MainActivity.java           # Main Dashboard & Recipe Vault
-│   │   │   │   ├── RecipeDetailActivity.java   # Recipe Details & TTS Reader
-│   │   │   │   ├── MealPlannerActivity.java    # 7-Day Weekly Meal Planner
-│   │   │   │   ├── GroceryListActivity.java    # Grocery Shopping List
-│   │   │   │   └── TodayMealWidgetProvider.java# Android Home Screen Launcher Widget
-│   │   │   └── res/                            # Layouts, Themes & Vector Assets
-│   └── build.gradle.kts                        # Module Gradle Configuration
-├── .github/workflows/                          # GitHub CI/CD & CodeQL Pipelines
-└── README.md                                   # Documentation
+│   ├── schemas/com.example.annapurna.AppDatabase/   # Exported Room schemas (v1-v6)
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/example/annapurna/
+│       │   │   ├── AnnapurnaApp.java               # App init, shortcuts & shared executor
+│       │   │   ├── AppDatabase.java                # Room database v6 & migrations
+│       │   │   ├── BackupHelper.java               # v3 full JSON backup/restore
+│       │   │   ├── BaseActivity.java               # Dynamic Spice & appearance theming
+│       │   │   ├── GroceryListActivity.java        # Shopping list, pantry & sharing
+│       │   │   ├── MainActivity.java               # Recipe vault, filters, search & sort
+│       │   │   ├── MealPlannerActivity.java        # 7-day planner, macros & quick clear
+│       │   │   ├── RecipeAdapter.java              # DiffUtil RecyclerView adapter
+│       │   │   ├── RecipeDetailActivity.java       # Scaling, timers, TTS & media player
+│       │   │   ├── RecipeScalerUtil.java           # Ingredient scaling, pantry & share helpers
+│       │   │   ├── SettingsActivity.java           # Appearance, themes, backup & bulk delete
+│       │   │   ├── ThemeHelper.java                # Preference keys & theme resolution
+│       │   │   ├── TodayMealWidgetProvider.java    # Spice-themed home screen widget
+│       │   │   └── WebRecipeParserUtil.java        # Schema.org JSON-LD & OpenGraph parser
+│       │   └── res/
+│       │       ├── drawable/                       # Material 24dp vectors & adaptive assets
+│       │       ├── layout/                         # Screen & widget XML layouts
+│       │       ├── values/                         # English strings, colors & themes
+│       │       └── values-hi/                      # Hindi translations & plurals
+│       ├── test/                                   # Local JVM unit tests
+│       └── androidTest/                            # Instrumented Room, Backup & WebParser tests
+├── .github/workflows/                              # Android CI & CodeQL workflows
+└── README.md
 ```
 
 ---
 
-## Getting Started & Build Instructions
+## Getting Started
 
 ### Prerequisites
-* Android Studio (Jellyfish / Koala or newer)
-* JDK 17
-* Android SDK (API 37)
+* Android Studio (Koala / Ladybug / Meerkat or newer)
+* JDK 17+ (compiling Java 11 bytecode via Gradle toolchain)
+* Android SDK Platform 37
 
-### Clone & Build
+### Build & Verify
 ```bash
 # Clone the repository
 git clone https://github.com/ShashankS1011/Annapurna.git
-
-# Navigate to project root
 cd Annapurna
 
-# Build debug APK
-./gradlew assembleDebug
-
-# Run unit tests
+# Run local unit tests
 ./gradlew testDebugUnitTest
+
+# Run Android Lint checks
+./gradlew lintDebug
+
+# Build debug & release APKs
+./gradlew assembleDebug assembleRelease
 ```
+
+---
+
+## Developer & Creator
+
+Created and maintained by **Shashank Singh** ([GitHub](https://github.com/ShashankS1011)).
 
 ---
 

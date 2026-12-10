@@ -117,12 +117,12 @@ public class RecipeScalerUtil {
         }
         StringBuilder sb = new StringBuilder();
         if (header != null && !header.trim().isEmpty()) {
-            sb.append("🛒 *").append(header.trim()).append("*\n\n");
+            sb.append("*").append(header.trim()).append("*\n\n");
         }
         int added = 0;
         for (String name : unpurchasedNames) {
             if (name != null && !name.trim().isEmpty()) {
-                sb.append("☐ ").append(name.trim()).append("\n");
+                sb.append("[ ] ").append(name.trim()).append("\n");
                 added++;
             }
         }

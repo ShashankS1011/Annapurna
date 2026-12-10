@@ -62,7 +62,7 @@ public class RecipeScalerUtilTest {
                 "Grocery Shopping List",
                 "Shared via Annapurna"
         );
-        assertEquals("🛒 *Grocery Shopping List*\n\n☐ 2 cups Rice\n☐ Paneer 200g\n\nShared via Annapurna", body);
+        assertEquals("*Grocery Shopping List*\n\n[ ] 2 cups Rice\n[ ] Paneer 200g\n\nShared via Annapurna", body);
     }
 
     @Test

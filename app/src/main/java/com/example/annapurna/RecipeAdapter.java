@@ -104,7 +104,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
         private final TextView txtChef;
         private final TextView txtCategory;
         private final ImageButton btnFavorite;
-        private final TextView txtBadge;
+        private final ImageView imgVideoBadge;
 
         public RecipeViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -114,7 +114,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
             txtChef = itemView.findViewById(R.id.txtItemChef);
             txtCategory = itemView.findViewById(R.id.txtItemCategory);
             btnFavorite = itemView.findViewById(R.id.btnItemFavorite);
-            txtBadge = itemView.findViewById(R.id.txtItemBadge);
+            imgVideoBadge = itemView.findViewById(R.id.imgItemVideoBadge);
         }
 
         public void bind(RecipeEntity recipe, OnRecipeClickListener listener) {
@@ -169,10 +169,9 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                 });
             }
 
-            if (txtBadge != null) {
+            if (imgVideoBadge != null) {
                 boolean hasVideo = recipe.getVideoPath() != null && !recipe.getVideoPath().trim().isEmpty();
-                txtBadge.setVisibility(hasVideo ? View.VISIBLE : View.GONE);
-                txtBadge.setText(hasVideo ? "🎥" : "");
+                imgVideoBadge.setVisibility(hasVideo ? View.VISIBLE : View.GONE);
             }
 
             itemView.setOnClickListener(v -> {

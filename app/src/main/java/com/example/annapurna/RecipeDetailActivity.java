@@ -1073,18 +1073,18 @@ public class RecipeDetailActivity extends BaseActivity {
 
     private void shareRecipe(RecipeEntity recipe) {
         StringBuilder shareText = new StringBuilder();
-        shareText.append("🍲 *").append(recipe.getName()).append("*\n");
-        shareText.append("👨‍🍳 ").append(getString(R.string.label_chef_prefix, recipe.getChef())).append("\n\n");
+        shareText.append("*").append(recipe.getName()).append("*\n");
+        shareText.append(getString(R.string.label_chef_prefix, recipe.getChef())).append("\n\n");
 
         if (recipe.getVideoPath() != null && !recipe.getVideoPath().isEmpty()) {
-            shareText.append("🎥 ").append(recipe.getVideoPath()).append("\n\n");
+            shareText.append("Video / Link: ").append(recipe.getVideoPath()).append("\n\n");
         }
         if (recipe.getIngredients() != null && !recipe.getIngredients().trim().isEmpty()) {
-            shareText.append("🥗 *").append(getString(R.string.label_ingredients_checklist)).append(":*\n")
+            shareText.append("*").append(getString(R.string.label_ingredients_checklist)).append(":*\n")
                     .append(recipe.getIngredients()).append("\n\n");
         }
         if (recipe.getInstructions() != null && !recipe.getInstructions().trim().isEmpty()) {
-            shareText.append("📖 *").append(getString(R.string.label_instructions)).append(":*\n")
+            shareText.append("*").append(getString(R.string.label_instructions)).append(":*\n")
                     .append(recipe.getInstructions()).append("\n\n");
         }
         if (recipe.getOccasion() != null && !recipe.getOccasion().trim().isEmpty()) {

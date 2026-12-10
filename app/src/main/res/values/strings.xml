@@ -7,11 +7,11 @@
     <string name="version_label">Version %1$s</string>
 
     <!-- Splash & About Screen -->
-    <string name="creator_credit">Crafted with \u2764\uFE0F &amp; extra masala by Shashank Singh • GitHub ↗</string>
+    <string name="creator_credit">Crafted with love &amp; extra masala by Shashank Singh - GitHub</string>
     <string name="title_about">About Annapurna</string>
     <string name="about_capabilities_title">Key Capabilities</string>
     <string name="about_capabilities_body">• Offline Generational Room Database\n• Smart Video Integration &amp; Timestamp Resume\n• Schema.org Web Recipe Importer\n• Active Kitchen Assistance (Keep Screen On)\n• Dynamic Spice Themes (Kesar, Tulsi, Mitti, Masala, Haldi)\n• Smart Grocery List &amp; Pantry Matching\n• Countdown &amp; Stopwatch Cooking Timers\n• Step-by-Step Voice Cooking Assistant\n• System Share Sheet Target for YouTube &amp; Instagram</string>
-    <string name="about_developer_title">👨‍💻 Developer &amp; Creator</string>
+    <string name="about_developer_title">Developer &amp; Creator</string>
     <string name="about_developer_name">Shashank Singh — Chief Tadka &amp; Bug-Squashing Officer</string>
     <string name="about_developer_bio">Built this app because &quot;just eyeball the salt, beta&quot; is not an actual unit of measurement.\n\nFueled by chai, late-night coding, and Mom\'s secret recipes—so you never have to text your family in panic asking whether the dal needs one whistle or three.\n\nNo bugs were harmed in the making of this kitchen; only a few burnt rotis.</string>
 
@@ -25,7 +25,7 @@
     <!-- Home Screen -->
     <string name="search_recipes">Search recipes&#8230;</string>
     <string name="cat_all">All</string>
-    <string name="cat_favorites">⭐ Favorites</string>
+    <string name="cat_favorites">Favorites</string>
     <string name="cat_quick">Quick (&lt;30m)</string>
     <string name="cat_breakfast">Breakfast</string>
     <string name="cat_main_course">Main Course</string>
@@ -84,7 +84,7 @@
     <string name="action_import_web_recipe">Import Web Recipe</string>
     <string name="label_or_divider">— OR —</string>
     <string name="action_attach_gallery_video">Attach Gallery Video File</string>
-    <string name="label_video_selected">Video Selected ✓</string>
+    <string name="label_video_selected">Video Attached (Ready)</string>
     <string name="action_save_recipe_vault">Save Recipe to Vault</string>
     <string name="action_update_recipe">Update Recipe</string>
     <string name="source_local_video">Source: Local Gallery Video File</string>
@@ -109,16 +109,16 @@
     <string name="meta_prep_mins">Prep: %1$dm</string>
     <string name="meta_cook_mins">Cook: %1$dm</string>
     <string name="meta_servings">Serves %1$d</string>
-    <string name="meta_occasion">🎉 %1$s</string>
-    <string name="label_moms_secret_tip">💡 Mom\'s Secret Tip</string>
-    <string name="label_nutrition_info">🥗 Nutritional Info</string>
+    <string name="meta_occasion">Occasion: %1$s</string>
+    <string name="label_moms_secret_tip">Mom\'s Secret Tip</string>
+    <string name="label_nutrition_info">Nutritional Info</string>
     <string name="nut_calories_format">Calories: %1$s kcal</string>
     <string name="nut_protein_format">Protein: %1$sg</string>
     <string name="nut_carbs_format">Carbs: %1$sg</string>
     <string name="nut_fats_format">Fats: %1$sg</string>
-    <string name="timer_initial">⏱️ Timer: 00:00</string>
-    <string name="timer_running_format">⏱️ Elapsed: %1$02d:%2$02d</string>
-    <string name="timer_countdown_format">⏳ Countdown: %1$02d:%2$02d</string>
+    <string name="timer_initial">Timer: 00:00</string>
+    <string name="timer_running_format">Elapsed: %1$02d:%2$02d</string>
+    <string name="timer_countdown_format">Countdown: %1$02d:%2$02d</string>
     <string name="timer_preset_5m">5m</string>
     <string name="timer_preset_10m">10m</string>
     <string name="timer_preset_15m">15m</string>
@@ -127,7 +127,7 @@
     <string name="hint_minutes">Minutes (e.g. 20)</string>
     <string name="action_set">Set</string>
     <string name="timer_finished_title">Timer Complete!</string>
-    <string name="timer_finished_toast">⏰ Cooking timer finished for %1$s!</string>
+    <string name="timer_finished_toast">Cooking timer finished for %1$s!</string>
     <string name="action_start">Start</string>
     <string name="action_pause">Pause</string>
     <string name="action_reset">Reset</string>
@@ -147,7 +147,7 @@
     <string name="action_prev_step">Prev</string>
     <string name="action_next_step">Next</string>
     <string name="tts_step_indicator">Step %1$d of %2$d</string>
-    <string name="label_additional_notes">📝 Additional Notes</string>
+    <string name="label_additional_notes">Additional Notes</string>
     <string name="action_add_to_grocery_list">Add to Grocery List</string>
     <string name="action_add_to_meal_plan">Add to Meal Plan</string>
     <string name="action_edit">Edit</string>
@@ -180,7 +180,7 @@
     <string name="toast_recipe_deleted">Recipe deleted</string>
     <string name="toast_local_video_access_error">Cannot access local video file.</string>
     <string name="toast_local_video_load_error">Failed to load local video file</string>
-    <string name="share_footer">Shared via Annapurna App ❤️</string>
+    <string name="share_footer">Shared via Annapurna</string>
     <string name="share_recipe_chooser">Share Recipe via</string>
 
     <!-- Grocery & Pantry Screen -->
@@ -263,7 +263,7 @@
     <string name="action_view_grocery_list">View Grocery List</string>
     <string name="toast_no_meals_to_share">No meals planned to share</string>
     <string name="label_flexible_rest">Flexible / Rest</string>
-    <string name="share_meal_plan_footer">Planned with Annapurna App ❤️</string>
+    <string name="share_meal_plan_footer">Planned with Annapurna</string>
     <string name="share_meal_plan_chooser">Share Weekly Meal Plan via</string>
     <string name="action_clear_week">Clear Entire Week</string>
     <string name="dialog_clear_week_title">Clear Weekly Meal Plan</string>

@@ -2,21 +2,33 @@
 
 [![Android CI](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml)
 [![CodeQL](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/codeql.yml)
+[![Latest Release](https://img.shields.io/github/v/release/ShashankS1011/Annapurna?label=Release&color=2EA44F)](https://github.com/ShashankS1011/Annapurna/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
 [![Good First Issues](https://img.shields.io/github/issues/ShashankS1011/Annapurna/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[![GitHub Stars](https://img.shields.io/github/stars/ShashankS1011/Annapurna?style=social)](https://github.com/ShashankS1011/Annapurna/stargazers)
 
-Annapurna is an offline-first native Android application built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. Built with Java 11, Room Persistence Library (Schema v6), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
+**Annapurna** is a 100% offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. Built with Java 11, Room Persistence Library (Schema v6), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
 
 ![Annapurna Showcase Banner](docs/social-preview.png)
 
 ---
 
-## Download
+## Why Annapurna?
+
+| Privacy-First & Offline | Hands-Free Kitchen Assistant | Smart Recipe & Meal Hub |
+| :--- | :--- | :--- |
+| Zero ads, zero analytics, zero accounts—everything stays in local Room SQLite with full v3 JSON backup/restore. | Built-in stopwatch/countdown timers, TextToSpeech step-by-step voice guide, screen-awake cooking mode, and live serving/metric scaling. | Auto-import recipes from YouTube, Instagram Reels, or food blogs, play videos inline, plan 7-day macros, and auto-check grocery items from your pantry. |
+
+---
+
+## Download & Install
 
 [![Download APK](https://img.shields.io/badge/Download_APK-v2.5.2-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.5.2)
+[![Obtainium Ready](https://img.shields.io/badge/Track_Updates-Obtainium-6750A4?style=for-the-badge&logo=android&logoColor=white)](https://obtainium.imranr.dev/)
 
-[Direct APK Download (v2.5.2)](https://github.com/ShashankS1011/Annapurna/releases/download/v2.5.2/app-debug.apk) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+* **Direct APK:** [Download v2.5.2 APK](https://github.com/ShashankS1011/Annapurna/releases/download/v2.5.2/app-debug.apk) | [Latest Release](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+* **Auto-Update with [Obtainium](https://obtainium.imranr.dev/):** Tap **Add App** in Obtainium and paste `https://github.com/ShashankS1011/Annapurna` to receive automatic GitHub release updates directly on your phone.
 
 ---
 

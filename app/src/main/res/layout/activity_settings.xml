@@ -259,6 +259,19 @@
                     app:strokeWidth="1.5dp" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLoadSamples"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/btn_load_sample_recipes"
+                    android:textColor="?attr/kitchenPrimary"
+                    app:cornerRadius="8dp"
+                    app:strokeColor="?attr/kitchenPrimary"
+                    app:strokeWidth="1.5dp" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnClearData"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="match_parent"

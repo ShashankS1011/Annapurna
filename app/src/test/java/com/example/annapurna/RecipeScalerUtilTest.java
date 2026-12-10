@@ -34,6 +34,28 @@ public class RecipeScalerUtilTest {
     }
 
     @Test
+    public void testConvertIngredientLineToMetric() {
+        assertEquals("240 ml Water", RecipeScalerUtil.convertIngredientLineToMetric("1 cup Water"));
+        assertEquals("120 ml Milk", RecipeScalerUtil.convertIngredientLineToMetric("1/2 cup Milk"));
+        assertEquals("360 ml Broth", RecipeScalerUtil.convertIngredientLineToMetric("1 1/2 cups Broth"));
+        assertEquals("30 ml Ghee", RecipeScalerUtil.convertIngredientLineToMetric("2 tbsp Ghee"));
+        assertEquals("2.5 ml Turmeric", RecipeScalerUtil.convertIngredientLineToMetric("1/2 tsp Turmeric"));
+        assertEquals("60 ml Vanilla", RecipeScalerUtil.convertIngredientLineToMetric("2 fl oz Vanilla"));
+        assertEquals("112 g Butter", RecipeScalerUtil.convertIngredientLineToMetric("4 oz Butter"));
+        assertEquals("454 g Flour", RecipeScalerUtil.convertIngredientLineToMetric("1 lb Flour"));
+        assertEquals("200g Paneer", RecipeScalerUtil.convertIngredientLineToMetric("200g Paneer"));
+        assertEquals("Salt to taste", RecipeScalerUtil.convertIngredientLineToMetric("Salt to taste"));
+    }
+
+    @Test
+    public void testScaleAndConvertIngredientLine() {
+        assertEquals("480 ml Rice",
+                RecipeScalerUtil.scaleAndConvertIngredientLine("1 cup Rice", 2, 4, true));
+        assertEquals("2 cup Rice",
+                RecipeScalerUtil.scaleAndConvertIngredientLine("1 cup Rice", 2, 4, false));
+    }
+
+    @Test
     public void testScaleNutritionValues() {
         assertEquals("500", RecipeScalerUtil.scaleNutritionValue("250", 2, 4));
         assertEquals("125", RecipeScalerUtil.scaleNutritionValue("250", 2, 1));
@@ -74,5 +96,60 @@ public class RecipeScalerUtilTest {
         assertEquals(Arrays.asList("Simmer for 10 mins", "Serve hot"), fallback);
 
         assertTrue(RecipeScalerUtil.parseInstructionSteps(null, null).isEmpty());
+    }
+
+    @Test
+    public void testFormatRecipeMarkdownAndHtml() {
+        RecipeEntity recipe = new RecipeEntity("Dal <Tadka>", "Dadi & Mom", "Main Course", "https://example.com/dal");
+        recipe.setDifficulty("Easy");
+        recipe.setPrepTimeMinutes(10);
+        recipe.setCookTimeMinutes(20);
+        recipe.setServings(2);
+        recipe.setOccasion("Dinner");
+        recipe.setCalories("200");
+        recipe.setProtein("10");
+        recipe.setIngredients("1 cup Toor Dal\n1 tbsp Ghee");
+        recipe.setInstructions("1. Boil dal.\n2. Temper with ghee.");
+        recipe.setSecretTip("Use hing <fresh>.");
+
+        String md = RecipeScalerUtil.formatRecipeMarkdown(recipe, 4, true);
+        assertTrue(md.contains("# Dal <Tadka>"));
+        assertTrue(md.contains("Servings: 4"));
+        assertTrue(md.contains("Calories: 400 kcal"));
+        assertTrue(md.contains("- 480 ml Toor Dal"));
+        assertTrue(md.contains("- 30 ml Ghee"));
+        assertTrue(md.contains("## Mom's Secret Tip"));
+        assertTrue(md.contains("*Exported from Annapurna*"));
+
+        String html = RecipeScalerUtil.formatRecipeHtml(recipe, 4, false);
+        assertTrue(html.contains("<!DOCTYPE html>"));
+        assertTrue(html.contains("Dal &lt;Tadka&gt;"));
+        assertTrue(html.contains("Dadi &amp; Mom"));
+        assertTrue(html.contains("<li>2 cup Toor Dal</li>"));
+        assertTrue(html.contains("Use hing &lt;fresh&gt;."));
+        assertTrue(html.contains("Exported from Annapurna"));
+    }
+
+    @Test
+    public void testSuggestSafeExportFilename() {
+        assertEquals("Grandmas_Dal_Tadka.md",
+                RecipeScalerUtil.suggestSafeExportFilename("Grandma's Dal Tadka", "md"));
+        assertEquals("Masala_Chai.html",
+                RecipeScalerUtil.suggestSafeExportFilename("Masala - Chai!!", ".html"));
+        assertEquals("Annapurna_Recipe.md",
+                RecipeScalerUtil.suggestSafeExportFilename("   ", "md"));
+    }
+
+    @Test
+    public void testSampleRecipeSeederProducesCompleteUniqueRecipes() {
+        List<RecipeEntity> starters = SampleRecipeSeeder.createStarterRecipes();
+        assertEquals(4, starters.size());
+        for (RecipeEntity recipe : starters) {
+            assertFalse(recipe.getName().trim().isEmpty());
+            assertFalse(recipe.getChef().trim().isEmpty());
+            assertFalse(recipe.getIngredients().trim().isEmpty());
+            assertFalse(recipe.getInstructions().trim().isEmpty());
+            assertTrue(recipe.getServings() >= 1);
+        }
     }
 }

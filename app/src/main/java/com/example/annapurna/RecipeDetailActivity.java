@@ -35,6 +35,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.OptIn;
 import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
@@ -47,6 +49,8 @@ import androidx.media3.ui.PlayerView;
 
 import com.bumptech.glide.Glide;
 
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -90,10 +94,28 @@ public class RecipeDetailActivity extends BaseActivity {
     private Button btnEditRecipe, btnOpenExternal, btnDeleteRecipe;
     private Button btnMediaPlayToggle, btnMediaOpenApp;
     private Button btnAddToGroceryList, btnAddToMealPlan, btnSpeakInstructions, btnPrevStep, btnNextStep;
+    private Button btnToggleUnits;
     private int servingCount = RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
     private int lastBaseServings = -1;
+    private boolean useMetricUnits = false;
     private TextView txtServingCount;
     private Button btnDecreaseServings, btnIncreaseServings;
+
+    private final ActivityResultLauncher<String> createMarkdownLauncher =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("text/markdown"), uri -> {
+                if (uri != null && currentRecipe != null) {
+                    writeRecipeExportToUri(uri,
+                            RecipeScalerUtil.formatRecipeMarkdown(currentRecipe, servingCount, useMetricUnits));
+                }
+            });
+
+    private final ActivityResultLauncher<String> createHtmlLauncher =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("text/html"), uri -> {
+                if (uri != null && currentRecipe != null) {
+                    writeRecipeExportToUri(uri,
+                            RecipeScalerUtil.formatRecipeHtml(currentRecipe, servingCount, useMetricUnits));
+                }
+            });
 
     // Timer Variables (Stopwatch + Countdown using elapsedRealtime for accuracy across pauses/background)
     private final Handler timerHandler = new Handler(Looper.getMainLooper());
@@ -270,6 +292,7 @@ public class RecipeDetailActivity extends BaseActivity {
         txtServingCount = findViewById(R.id.txtServingCount);
         btnDecreaseServings = findViewById(R.id.btnDecreaseServings);
         btnIncreaseServings = findViewById(R.id.btnIncreaseServings);
+        btnToggleUnits = findViewById(R.id.btnToggleUnits);
 
         btnEditRecipe = findViewById(R.id.btnEditRecipe);
         btnOpenExternal = findViewById(R.id.btnOpenExternal);
@@ -331,6 +354,18 @@ public class RecipeDetailActivity extends BaseActivity {
                 if (servingCount < 50) {
                     servingCount++;
                     updateServingDisplay();
+                }
+            });
+        }
+
+        if (btnToggleUnits != null) {
+            btnToggleUnits.setOnClickListener(v -> {
+                useMetricUnits = !useMetricUnits;
+                btnToggleUnits.setText(useMetricUnits
+                        ? R.string.unit_toggle_metric
+                        : R.string.unit_toggle_original);
+                if (currentRecipe != null) {
+                    populateIngredientsChecklist(currentRecipe.getIngredients());
                 }
             });
         }
@@ -606,15 +641,13 @@ public class RecipeDetailActivity extends BaseActivity {
         }
 
         String raw = currentRecipe.getIngredients();
-        String[] lines = raw.split("\n|,");
+        List<String> parsedLines = RecipeScalerUtil.parseIngredientLines(raw);
         List<String> candidateNames = new ArrayList<>();
         int baseServings = getBaseServings();
 
-        for (String line : lines) {
-            String clean = line.trim().replaceAll("^[•\\-*]\\s*", "");
-            if (!clean.isEmpty()) {
-                candidateNames.add(RecipeScalerUtil.scaleIngredientLine(clean, baseServings, servingCount));
-            }
+        for (String clean : parsedLines) {
+            candidateNames.add(RecipeScalerUtil.scaleAndConvertIngredientLine(
+                    clean, baseServings, servingCount, useMetricUnits));
         }
 
         if (candidateNames.isEmpty()) {
@@ -875,12 +908,10 @@ public class RecipeDetailActivity extends BaseActivity {
         }
 
         int baseServings = getBaseServings();
-        String[] items = rawIngredients.split("\n|,");
-        for (String item : items) {
-            String trimmed = item.trim().replaceAll("^[•\\-*]\\s*", "");
-            if (trimmed.isEmpty()) continue;
-
-            String scaledText = RecipeScalerUtil.scaleIngredientLine(trimmed, baseServings, servingCount);
+        List<String> items = RecipeScalerUtil.parseIngredientLines(rawIngredients);
+        for (String trimmed : items) {
+            String scaledText = RecipeScalerUtil.scaleAndConvertIngredientLine(
+                    trimmed, baseServings, servingCount, useMetricUnits);
 
             CheckBox checkBox = new CheckBox(this);
             checkBox.setText(scaledText);
@@ -1219,6 +1250,38 @@ public class RecipeDetailActivity extends BaseActivity {
     }
 
     private void shareRecipe(RecipeEntity recipe) {
+        String[] options = new String[]{
+                getString(R.string.option_share_plain_text),
+                getString(R.string.option_share_markdown),
+                getString(R.string.option_export_markdown),
+                getString(R.string.option_export_html)
+        };
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_share_export_title)
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        sharePlainTextRecipe(recipe);
+                    } else if (which == 1) {
+                        String md = RecipeScalerUtil.formatRecipeMarkdown(recipe, servingCount, useMetricUnits);
+                        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                        shareIntent.setType("text/plain");
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, recipe.getName());
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, md);
+                        startActivity(Intent.createChooser(shareIntent, getString(R.string.share_recipe_chooser)));
+                    } else if (which == 2) {
+                        createMarkdownLauncher.launch(
+                                RecipeScalerUtil.suggestSafeExportFilename(recipe.getName(), "md"));
+                    } else if (which == 3) {
+                        createHtmlLauncher.launch(
+                                RecipeScalerUtil.suggestSafeExportFilename(recipe.getName(), "html"));
+                    }
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private void sharePlainTextRecipe(RecipeEntity recipe) {
+        int baseServings = getBaseServings();
         StringBuilder shareText = new StringBuilder();
         shareText.append("*").append(recipe.getName()).append("*\n");
         shareText.append(getString(R.string.label_chef_prefix, recipe.getChef())).append("\n\n");
@@ -1226,9 +1289,15 @@ public class RecipeDetailActivity extends BaseActivity {
         if (recipe.getVideoPath() != null && !recipe.getVideoPath().isEmpty()) {
             shareText.append("Video / Link: ").append(recipe.getVideoPath()).append("\n\n");
         }
-        if (recipe.getIngredients() != null && !recipe.getIngredients().trim().isEmpty()) {
-            shareText.append("*").append(getString(R.string.label_ingredients_checklist)).append(":*\n")
-                    .append(recipe.getIngredients()).append("\n\n");
+        List<String> scaledIngredients = RecipeScalerUtil.parseIngredientLines(recipe.getIngredients());
+        if (!scaledIngredients.isEmpty()) {
+            shareText.append("*").append(getString(R.string.label_ingredients_checklist)).append(":*\n");
+            for (String item : scaledIngredients) {
+                shareText.append("- ")
+                        .append(RecipeScalerUtil.scaleAndConvertIngredientLine(item, baseServings, servingCount, useMetricUnits))
+                        .append("\n");
+            }
+            shareText.append("\n");
         }
         if (recipe.getInstructions() != null && !recipe.getInstructions().trim().isEmpty()) {
             shareText.append("*").append(getString(R.string.label_instructions)).append(":*\n")
@@ -1250,6 +1319,28 @@ public class RecipeDetailActivity extends BaseActivity {
         shareIntent.setType("text/plain");
         shareIntent.putExtra(Intent.EXTRA_TEXT, shareText.toString());
         startActivity(Intent.createChooser(shareIntent, getString(R.string.share_recipe_chooser)));
+    }
+
+    private void writeRecipeExportToUri(Uri uri, String content) {
+        ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
+            boolean success = false;
+            try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                if (out != null) {
+                    out.write(content.getBytes(StandardCharsets.UTF_8));
+                    success = true;
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Error exporting recipe: " + e.getMessage());
+            }
+            final boolean ok = success;
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    Toast.makeText(this,
+                            ok ? R.string.toast_recipe_exported : R.string.toast_recipe_export_failed,
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
     }
 
     @Override

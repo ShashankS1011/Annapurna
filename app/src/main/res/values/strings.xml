@@ -197,6 +197,15 @@
     <string name="toast_local_video_load_error">Failed to load local video file</string>
     <string name="share_footer">Shared via Annapurna</string>
     <string name="share_recipe_chooser">Share Recipe via</string>
+    <string name="unit_toggle_original">Units: Original</string>
+    <string name="unit_toggle_metric">Units: Metric (g/ml)</string>
+    <string name="dialog_share_export_title">Share or Export Recipe</string>
+    <string name="option_share_plain_text">Share as Plain Text</string>
+    <string name="option_share_markdown">Share as Markdown</string>
+    <string name="option_export_markdown">Save as Markdown (.md)</string>
+    <string name="option_export_html">Save as Printable HTML (.html)</string>
+    <string name="toast_recipe_exported">Recipe exported successfully!</string>
+    <string name="toast_recipe_export_failed">Failed to export recipe</string>
 
     <!-- Grocery & Pantry Screen -->
     <string name="title_grocery_list">Grocery Shopping List</string>
@@ -307,8 +316,17 @@
     <string name="settings_backup_header">Backup &amp; Restore</string>
     <string name="btn_export_json">Export Full Backup (JSON)</string>
     <string name="btn_import_json">Import Backup (JSON)</string>
+    <string name="btn_load_sample_recipes">Load Sample Starter Recipes</string>
     <string name="action_delete_selected_recipes">Delete Selected Recipes</string>
     <string name="section_about">About</string>
+    <string name="dialog_load_samples_title">Load Starter Recipes</string>
+    <string name="dialog_load_samples_message">Add 4 curated family starter recipes (Dal Tadka, Masala Chai, Kanda Poha, and Besan Ladoo) to your vault? Existing recipes will not be duplicated.</string>
+    <string name="action_load_recipes">Load Recipes</string>
+    <string name="toast_sample_recipes_already_exist">Starter recipes are already in your vault</string>
+    <plurals name="toast_sample_recipes_loaded_plurals">
+        <item quantity="one">Added %1$d starter recipe to your vault!</item>
+        <item quantity="other">Added %1$d starter recipes to your vault!</item>
+    </plurals>
     <string name="toast_no_recipes_to_delete">No recipes found to delete.</string>
     <string name="dialog_delete_selected_title">Select Recipes to Delete</string>
     <string name="action_delete_selected">Delete Selected</string>

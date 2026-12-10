@@ -197,6 +197,15 @@
     <string name="toast_local_video_load_error">लोकल वीडियो फ़ाइल लोड नहीं हो सकी</string>
     <string name="share_footer">अन्नपूर्णा ऐप के माध्यम से साझा किया गया</string>
     <string name="share_recipe_chooser">व्यंजन साझा करें</string>
+    <string name="unit_toggle_original">इकाई: मूल</string>
+    <string name="unit_toggle_metric">इकाई: मीट्रिक (g/ml)</string>
+    <string name="dialog_share_export_title">व्यंजन साझा या निर्यात करें</string>
+    <string name="option_share_plain_text">साधारण टेक्स्ट साझा करें</string>
+    <string name="option_share_markdown">Markdown साझा करें</string>
+    <string name="option_export_markdown">Markdown फ़ाइल (.md) सहेजें</string>
+    <string name="option_export_html">प्रिंट योग्य HTML (.html) सहेजें</string>
+    <string name="toast_recipe_exported">व्यंजन सफलतापूर्वक निर्यात किया गया!</string>
+    <string name="toast_recipe_export_failed">व्यंजन निर्यात करने में विफल</string>
 
     <!-- Grocery & Pantry Screen -->
     <string name="title_grocery_list">किराना शॉपिंग लिस्ट</string>
@@ -307,8 +316,17 @@
     <string name="settings_backup_header">बैकअप और रिस्टोर</string>
     <string name="btn_export_json">पूर्ण बैकअप निर्यात करें (JSON)</string>
     <string name="btn_import_json">बैकअप आयात करें (JSON)</string>
+    <string name="btn_load_sample_recipes">स्टार्टर सैंपल व्यंजन जोड़ें</string>
     <string name="action_delete_selected_recipes">चयनित व्यंजन हटाएं</string>
     <string name="section_about">जानकारी</string>
+    <string name="dialog_load_samples_title">स्टार्टर व्यंजन जोड़ें</string>
+    <string name="dialog_load_samples_message">क्या आप अपने वॉल्ट में 4 पारिवारिक स्टार्टर व्यंजन (दाल तड़का, मसाला चाय, कांदा पोहा और बेसन लड्डू) जोड़ना चाहते हैं? मौजूदा व्यंजन दोहराए नहीं जाएंगे।</string>
+    <string name="action_load_recipes">व्यंजन जोड़ें</string>
+    <string name="toast_sample_recipes_already_exist">स्टार्टर व्यंजन पहले से ही आपके वॉल्ट में मौजूद हैं</string>
+    <plurals name="toast_sample_recipes_loaded_plurals">
+        <item quantity="one">आपके वॉल्ट में %1$d स्टार्टर व्यंजन जोड़ा गया!</item>
+        <item quantity="other">आपके वॉल्ट में %1$d स्टार्टर व्यंजन जोड़े गए!</item>
+    </plurals>
     <string name="toast_no_recipes_to_delete">हटाने के लिए कोई व्यंजन नहीं मिला।</string>
     <string name="dialog_delete_selected_title">हटाने के लिए व्यंजन चुनें</string>
     <string name="action_delete_selected">चयनित हटाएं</string>

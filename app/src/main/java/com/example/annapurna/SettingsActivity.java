@@ -52,6 +52,7 @@ public class SettingsActivity extends BaseActivity {
         SwitchMaterial switchCookingMode = findViewById(R.id.switchCookingMode);
         MaterialButton btnExportJson = findViewById(R.id.btnExportJson);
         MaterialButton btnImportJson = findViewById(R.id.btnImportJson);
+        MaterialButton btnLoadSamples = findViewById(R.id.btnLoadSamples);
         MaterialButton btnClearData = findViewById(R.id.btnClearData);
         MaterialButton btnAboutUs = findViewById(R.id.btnAboutUs);
 
@@ -96,6 +97,7 @@ public class SettingsActivity extends BaseActivity {
 
         btnExportJson.setOnClickListener(v -> createJsonLauncher.launch("Annapurna_Backup.json"));
         btnImportJson.setOnClickListener(v -> openJsonLauncher.launch(new String[]{"application/json"}));
+        btnLoadSamples.setOnClickListener(v -> confirmLoadSampleRecipes());
         btnClearData.setOnClickListener(v -> showSelectiveDeleteDialog());
         btnAboutUs.setOnClickListener(v -> startActivity(new Intent(SettingsActivity.this, AboutActivity.class)));
     }
@@ -119,6 +121,44 @@ public class SettingsActivity extends BaseActivity {
         else if (ThemeHelper.THEME_HALDI.equals(theme)) activeRadioId = R.id.rbHaldi;
 
         rgThemes.check(activeRadioId);
+    }
+
+    private void confirmLoadSampleRecipes() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_load_samples_title)
+                .setMessage(R.string.dialog_load_samples_message)
+                .setPositiveButton(R.string.action_load_recipes, (dialog, which) -> loadSampleRecipes())
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private void loadSampleRecipes() {
+        diskExecutor.execute(() -> {
+            AppDatabase db = AppDatabase.getInstance(getApplicationContext());
+            List<RecipeEntity> existing = db.recipeDao().getAllRecipesList();
+            List<RecipeEntity> starters = SampleRecipeSeeder.createStarterRecipes();
+            List<RecipeEntity> unique = BackupHelper.deduplicateNewRecipes(existing, starters);
+
+            for (RecipeEntity recipe : unique) {
+                db.recipeDao().insertRecipe(recipe);
+            }
+            if (!unique.isEmpty()) {
+                TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
+            }
+
+            final int added = unique.size();
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    if (added == 0) {
+                        Toast.makeText(this, R.string.toast_sample_recipes_already_exist, Toast.LENGTH_SHORT).show();
+                    } else {
+                        String msg = getResources().getQuantityString(
+                                R.plurals.toast_sample_recipes_loaded_plurals, added, added);
+                        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+        });
     }
 
     private void showSelectiveDeleteDialog() {

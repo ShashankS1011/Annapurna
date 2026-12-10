@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App Information -->
+    <string name="app_name">अन्नपूर्णा</string>
+    <string name="app_tagline">घरच्या चवीची स्वतःची पाककला पुस्तिका.</string>
+    <string name="version_label">आवृत्ती %1$s</string>
+
+    <!-- Splash & About Screen -->
+    <string name="creator_credit">शशांक सिंह यांनी प्रेम आणि खास मसाल्यासह तयार केले - GitHub</string>
+    <string name="title_about">अन्नपूर्णा विषयी</string>
+    <string name="about_capabilities_title">मुख्य वैशिष्ट्ये</string>
+    <string name="about_capabilities_body">• ऑफलाइन कौटुंबिक Room डेटाबेस\n• स्मार्ट व्हिडिओ एकत्रीकरण आणि टाइमस्टॅम्प रेझ्युमे\n• Schema.org वेब रेसिपी आयोर्टर\n• सक्रिय स्वयंपाक मदत (स्क्रीन चालू ठेवा)\n• डायनॅमिक मसाला थीम्स (केसर, तुळशी, माती, मसाला, हळद)\n• स्मार्ट किराणा यादी आणि पँट्री जुळवणी\n• काउंटडाउन आणि स्टॉपवॉच कुकिंग टायमर\n• पायरी-दर-पायरी व्हॉइस कुकिंग सहाय्यक\n• YouTube आणि Instagram साठी सिस्टम शेअर टार्गेट</string>
+    <string name="about_developer_title">डेव्हलपर आणि निर्माता</string>
+    <string name="about_developer_name">शशांक सिंह — चीफ तडका आणि बग-स्क्वॅशिंग ऑफिसर</string>
+    <string name="about_developer_bio">हे ॲप तयार केले कारण &quot;चवीनुसार मीठ घाल रे&quot; हे काही मोजण्याचे अधिकृत एकक नाही.\n\nचहा, रात्री उशिराचे कोडिंग आणि आईच्या गुपित पाककृतींमधून प्रेरणा घेतलेले—जेणेकरून डाळीला एक शिट्टी करायची की तीन हे घाईघाईत घरी विचारण्याची वेळ येऊ नये.\n\nहे स्वयंपाकघर तयार करताना कोणत्याही बगला इजा झालेली नाही; फक्त काही पोळ्या थोड्या करपल्या.</string>
+
+    <!-- Greetings -->
+    <string name="good_morning">सुप्रभात</string>
+    <string name="good_afternoon">शुभ दुपार</string>
+    <string name="good_evening">शुभ संध्या</string>
+    <string name="good_night">शुभ रात्री</string>
+    <string name="greeting_chef">%1$s, शेफ!</string>
+
+    <!-- Home Screen -->
+    <string name="search_recipes">पाककृती शोधा&#8230;</string>
+    <string name="cat_all">सर्व</string>
+    <string name="cat_favorites">आवडत्या</string>
+    <string name="cat_quick">झटपट (&lt;30मि)</string>
+    <string name="cat_breakfast">नाश्ता</string>
+    <string name="cat_main_course">मुख्य जेवण</string>
+    <string name="cat_sweets">गोड पदार्थ</string>
+    <string name="cat_snacks">फराळ / स्नॅक्स</string>
+    <string name="cat_beverages">पेये</string>
+    <string name="cat_side_dish">तोंडी लावणे</string>
+    <string name="cat_general">सामान्य</string>
+    <string name="diff_easy">सोपे</string>
+    <string name="diff_medium">मध्यम</string>
+    <string name="diff_hard">कठीण</string>
+    <string name="empty_recipes_title">कोणत्याही पाककृती आढळल्या नाहीत</string>
+    <string name="empty_recipes_subtitle">तुमचे पाककृती संग्रहालय रिकामे आहे. तुमची पहिली कौटुंबिक पाककृती जतन करण्यासाठी खाली टॅप करा!</string>
+    <string name="empty_filtered_title">जुळणाऱ्या पाककृती नाहीत</string>
+    <string name="empty_filtered_subtitle">कृपया तुमचा शोध किंवा श्रेणी फिल्टर साफ करून पहा.</string>
+    <string name="action_add_first_recipe">+ पहिली पाककृती जोडा</string>
+    <string name="action_clear_filters">फिल्टर साफ करा</string>
+    <string name="label_by_chef">%1$s कडून</string>
+    <string name="desc_sort_recipes">पाककृती क्रमवारी लावा</string>
+    <string name="sort_newest">नवीनतम प्रथम</string>
+    <string name="sort_az">नाव (A–Z)</string>
+    <string name="sort_quickest">सर्वात वेगवान प्रथम</string>
+    <string name="sort_favorites">आवडत्या प्रथम</string>
+
+    <!-- Theme Mode Toasts -->
+    <string name="theme_mode_light">लाइट मोड</string>
+    <string name="theme_mode_dark">डार्क मोड</string>
+    <string name="theme_mode_system">सिस्टम थीम</string>
+    <string name="toast_switched_theme">%1$s वर बदलले</string>
+
+    <!-- New / Edit Recipe Screen -->
+    <string name="title_new_recipe">नवीन पाककृती</string>
+    <string name="title_edit_recipe">पाककृती संपादित करा</string>
+    <string name="section_recipe_essentials">पाककृतीचा मुख्य तपशील</string>
+    <string name="section_ingredients_steps">साहित्य आणि कृती</string>
+    <string name="section_special_touches">खास टिप्स आणि आठवणी</string>
+    <string name="section_nutrition_optional">पोषण मूल्य माहिती (ऐच्छिक)</string>
+    <string name="section_video_guide">स्वयंपाक व्हिडिओ मार्गदर्शक</string>
+    <string name="hint_recipe_title_required">पाककृतीचे नाव *</string>
+    <string name="hint_chef_name">शेफचे नाव (उदा. आई, आजी, तुम्ही)</string>
+    <string name="label_meal_category">जेवणाचा प्रकार</string>
+    <string name="label_difficulty">काठिण्य पातळी</string>
+    <string name="hint_prep_time">पूर्वतयारी वेळ (मिनिटे)</string>
+    <string name="hint_cook_time">शिजवण्याचा वेळ (मिनिटे)</string>
+    <string name="hint_servings">मूळ सर्व्हिंग्ज (डीफॉल्ट 2)</string>
+    <string name="hint_ingredients">साहित्य (प्रत्येक ओळीवर एक, उदा. 2 cups तांदूळ)</string>
+    <string name="hint_instructions">पायरी-दर-पायरी कृती</string>
+    <string name="hint_secret_tip">आईची खास टीप (ऐच्छिक)</string>
+    <string name="hint_occasion">प्रसंग (उदा. दिवाळी, रविवारची मेजवानी)</string>
+    <string name="hint_additional_notes">अतिरिक्त स्वयंपाक टिपण</string>
+    <string name="hint_calories">कॅलरीज (kcal)</string>
+    <string name="hint_protein">प्रथिने / प्रोटीन (g)</string>
+    <string name="hint_carbs">कर्बोदके / कार्ब्स (g)</string>
+    <string name="hint_fats">स्निग्ध पदार्थ / फॅट्स (g)</string>
+    <string name="hint_video_url">YouTube, Instagram किंवा रेसिपी वेब लिंक पेस्ट करा</string>
+    <string name="action_import_web_recipe">व्हिडिओ / वेब माहिती आयात करा</string>
+    <string name="action_importing_recipe">आयात होत आहे…</string>
+    <string name="action_clear_media">व्हिडिओ काढा</string>
+    <string name="media_badge_youtube">YouTube व्हिडिओ</string>
+    <string name="media_badge_instagram">Instagram Reel</string>
+    <string name="media_badge_local">स्थानिक गॅलरी व्हिडिओ</string>
+    <string name="media_badge_web">वेब रेसिपी लिंक</string>
+    <string name="label_or_divider">— किंवा —</string>
+    <string name="action_attach_gallery_video">गॅलरीतून व्हिडिओ निवडा</string>
+    <string name="label_video_selected">व्हिडिओ जोडला (तयार)</string>
+    <string name="action_save_recipe_vault">संग्रहालयात जतन करा</string>
+    <string name="action_update_recipe">पाककृती अद्यतनित करा</string>
+    <string name="source_local_video">स्रोत: स्थानिक गॅलरी व्हिडिओ फाइल</string>
+    <string name="source_youtube_detected">स्रोत: YouTube व्हिडिओ आढळला</string>
+    <string name="source_instagram_detected">स्रोत: Instagram Reel आढळली</string>
+    <string name="source_external_web">स्रोत: बाह्य वेब लिंक</string>
+    <string name="error_recipe_title_required">पाककृतीचे नाव आवश्यक आहे</string>
+    <string name="error_chef_required">शेफ / लेखकाचे नाव आवश्यक आहे</string>
+    <string name="toast_recipe_updated">पाककृती अद्यतनित झाली!</string>
+    <string name="toast_recipe_saved">पाककृती संग्रहालयात जतन झाली!</string>
+    <string name="toast_invalid_web_url">कृपया प्रथम वैध वेब लिंक प्रविष्ट करा</string>
+    <string name="toast_web_title_imported">वेबवरून पाककृतीचे नाव आयात केले!</string>
+    <string name="toast_web_recipe_imported">वेबवरून संपूर्ण पाककृती आयात केली!</string>
+    <string name="toast_youtube_imported">YouTube व्हिडिओ तपशील आयात केला!</string>
+    <string name="toast_instagram_imported">Instagram Reel तपशील आयात केला!</string>
+    <string name="toast_web_import_failed">वेब पृष्ठाचा तपशील मिळू शकला नाही</string>
+    <string name="dialog_discard_title">बदल रद्द करायचे?</string>
+    <string name="dialog_discard_message">तुमच्याकडे जतन न केलेले बदल आहेत. जतन न करता बाहेर पडायचे का?</string>
+    <string name="action_discard">रद्द करा</string>
+    <string name="action_keep_editing">संपादन सुरू ठेवा</string>
+
+    <!-- Recipe Detail Screen -->
+    <string name="label_chef_prefix">शेफ: %1$s</string>
+    <string name="meta_prep_mins">तयारी: %1$dमि</string>
+    <string name="meta_cook_mins">शिजवणे: %1$dमि</string>
+    <string name="meta_servings">%1$d सर्व्हिंग्ज</string>
+    <string name="meta_occasion">प्रसंग: %1$s</string>
+    <string name="label_moms_secret_tip">आईची खास टीप</string>
+    <string name="label_nutrition_info">पोषण मूल्य माहिती</string>
+    <string name="nut_calories_format">कॅलरीज: %1$s kcal</string>
+    <string name="nut_protein_format">प्रोटीन: %1$sg</string>
+    <string name="nut_carbs_format">कार्ब्स: %1$sg</string>
+    <string name="nut_fats_format">फॅट्स: %1$sg</string>
+    <string name="timer_initial">टायमर: 00:00</string>
+    <string name="timer_running_format">झालेला वेळ: %1$02d:%2$02d</string>
+    <string name="timer_countdown_format">उरलेला वेळ: %1$02d:%2$02d</string>
+    <string name="timer_preset_5m">5मि</string>
+    <string name="timer_preset_10m">10मि</string>
+    <string name="timer_preset_15m">15मि</string>
+    <string name="timer_preset_custom">सानुकूल</string>
+    <string name="dialog_custom_timer_title">काउंटडाउन टायमर सेट करा</string>
+    <string name="hint_minutes">मिनिटे (उदा. 20)</string>
+    <string name="action_set">सेट करा</string>
+    <string name="timer_finished_title">टायमर पूर्ण झाले!</string>
+    <string name="timer_finished_toast">%1$s चा स्वयंपाक टायमर पूर्ण झाला आहे!</string>
+    <string name="action_start">सुरू करा</string>
+    <string name="action_pause">थांबवा</string>
+    <string name="action_reset">रीसेट</string>
+    <string name="label_serving_size">सर्व्हिंग प्रमाण:</string>
+    <string name="symbol_minus">-</string>
+    <string name="symbol_plus">+</string>
+    <plurals name="servings_count_plurals">
+        <item quantity="one">%1$d सर्व्हिंग</item>
+        <item quantity="other">%1$d सर्व्हिंग्ज</item>
+    </plurals>
+    <string name="label_ingredients_checklist">साहित्य यादी</string>
+    <string name="empty_ingredients_placeholder">कोणतेही साहित्य जोडलेले नाही.</string>
+    <string name="label_instructions">पायरी-दर-पायरी कृती</string>
+    <string name="empty_instructions_placeholder">या पाककृतीसाठी स्वतंत्र कृती जोडलेली नाही.</string>
+    <string name="action_read_aloud">मोठ्याने वाचा</string>
+    <string name="action_stop_reading">वाचणे थांबवा</string>
+    <string name="action_prev_step">मागील</string>
+    <string name="action_next_step">पुढील</string>
+    <string name="tts_step_indicator">पायरी %1$d / %2$d</string>
+    <string name="label_additional_notes">अतिरिक्त टिपण</string>
+    <string name="action_add_to_grocery_list">किराणा यादीत जोडा</string>
+    <string name="action_add_to_meal_plan">मील प्लॅनमध्ये जोडा</string>
+    <string name="action_edit">संपादित करा</string>
+    <string name="action_open_link">लिंक उघडा</string>
+    <string name="action_open_in_youtube">YouTube मध्ये उघडा</string>
+    <string name="action_open_in_instagram">Instagram मध्ये उघडा</string>
+    <string name="action_play_here">येथे चालवा</string>
+    <string name="action_show_cover">कव्हर</string>
+    <string name="hint_tap_to_play_video">व्हिडिओ चालवण्यासाठी टॅप करा</string>
+    <string name="hint_tap_to_play_youtube">YouTube व्हिडिओ पाहण्यासाठी टॅप करा</string>
+    <string name="hint_tap_to_play_instagram">Instagram Reel पाहण्यासाठी टॅप करा</string>
+    <string name="action_delete">हटवा</string>
+    <string name="toast_recipe_not_found">पाककृती आढळली नाही</string>
+    <string name="toast_no_valid_link">उघडण्यासाठी वैध लिंक उपलब्ध नाही</string>
+    <string name="toast_no_instructions_tts">वाचण्यासाठी कोणतीही कृती उपलब्ध नाही</string>
+    <string name="toast_tts_not_ready">व्हॉइस सहाय्यक सुरू होत आहे किंवा या डिव्हाइसवर समर्थित नाही</string>
+    <string name="toast_no_ingredients_to_add">जोडण्यासाठी कोणतेही साहित्य नाही</string>
+    <string name="toast_no_valid_ingredients">वैध साहित्य आढळले नाही</string>
+    <plurals name="toast_added_ingredients_grocery_plurals">
+        <item quantity="one">%2$s मधील %1$d साहित्य किराणा यादीत जोडले!</item>
+        <item quantity="other">%2$s मधील %1$d साहित्य किराणा यादीत जोडले!</item>
+    </plurals>
+    <plurals name="toast_grocery_skipped_duplicates_plurals">
+        <item quantity="one">%1$d घटक जोडला, %2$d आधीच यादीत आहे</item>
+        <item quantity="other">%1$d घटक जोडले, %2$d आधीच यादीत आहेत</item>
+    </plurals>
+    <string name="dialog_select_day_title">आठवड्याचा वार निवडा</string>
+    <string name="dialog_select_meal_type_title">%1$s साठी जेवणाची वेळ निवडा</string>
+    <string name="action_next">पुढे</string>
+    <string name="action_save">जतन करा</string>
+    <string name="action_cancel">रद्द करा</string>
+    <string name="action_ok">ठीक आहे</string>
+    <string name="action_close">बंद करा</string>
+    <string name="toast_meal_planned">%2$s (%3$s) साठी %1$s नियोजित केले</string>
+    <string name="dialog_delete_recipe_title">पाककृती हटवा</string>
+    <string name="dialog_delete_recipe_message">तुम्हाला खात्री आहे की तुम्ही ही पाककृती हटवू इच्छिता?</string>
+    <string name="toast_recipe_deleted">पाककृती हटवली</string>
+    <string name="toast_local_video_access_error">स्थानिक व्हिडिओ फाइल उघडता आली नाही.</string>
+    <string name="toast_local_video_load_error">स्थानिक व्हिडिओ फाइल लोड करण्यात अयशस्वी</string>
+    <string name="share_footer">अन्नपूर्णा ॲपद्वारे शेअर केले</string>
+    <string name="share_recipe_chooser">पाककृती शेअर करा</string>
+    <string name="unit_toggle_original">एकक: मूळ</string>
+    <string name="unit_toggle_metric">एकक: मेट्रिक (g/ml)</string>
+    <string name="dialog_share_export_title">पाककृती शेअर किंवा निर्यात करा</string>
+    <string name="option_share_plain_text">साधा मजकूर म्हणून शेअर करा</string>
+    <string name="option_share_markdown">Markdown म्हणून शेअर करा</string>
+    <string name="option_export_markdown">Markdown फाइल (.md) जतन करा</string>
+    <string name="option_export_html">प्रिंट करण्यायोग्य HTML (.html) जतन करा</string>
+    <string name="toast_recipe_exported">पाककृती यशस्वीरित्या निर्यात केली!</string>
+    <string name="toast_recipe_export_failed">पाककृती निर्यात करण्यात अयशस्वी</string>
+
+    <!-- Grocery & Pantry Screen -->
+    <string name="title_grocery_list">किराणा खरेदी यादी</string>
+    <string name="label_shopping_progress">खरेदी प्रगती</string>
+    <plurals name="grocery_progress_count_plurals">
+        <item quantity="one">%2$d पैकी %1$d वस्तू</item>
+        <item quantity="other">%2$d पैकी %1$d वस्तू</item>
+    </plurals>
+    <string name="hint_add_grocery_item">वस्तू जोडा (उदा. दूध, अंडी)</string>
+    <string name="action_add">जोडा</string>
+    <string name="action_manage_pantry">पँट्री व्यवस्थापित करा</string>
+    <string name="action_check_pantry">पँट्री तपासा</string>
+    <string name="action_clear_all">सर्व साफ करा</string>
+    <string name="action_remove">काढा</string>
+    <string name="empty_grocery_title">तुमची खरेदी यादी रिकामी आहे.</string>
+    <string name="empty_grocery_subtitle">वर स्वतः वस्तू जोडा, किंवा पाककृतींमधून साहित्य आपोआप जोडा.</string>
+    <string name="toast_enter_item_name">कृपया वस्तूचे नाव प्रविष्ट करा</string>
+    <string name="toast_item_already_in_list">ही वस्तू आधीच तुमच्या किराणा यादीत आहे</string>
+    <string name="source_manual_add">स्वतः जोडलेले</string>
+    <string name="label_source_prefix">स्रोत: %1$s</string>
+    <string name="toast_item_added">वस्तू जोडली</string>
+    <string name="toast_cleared_purchased">खरेदी केलेल्या वस्तू काढल्या</string>
+    <string name="dialog_clear_grocery_title">खरेदी यादी साफ करा</string>
+    <string name="dialog_clear_grocery_message">तुम्हाला खात्री आहे की तुम्ही किराणा यादीतील सर्व वस्तू हटवू इच्छिता?</string>
+    <string name="toast_shopping_list_cleared">खरेदी यादी साफ झाली</string>
+    <string name="toast_no_pantry_items">जुळवण्यासाठी पँट्रीमध्ये वस्तू नाहीत. जोडण्यासाठी पँट्री व्यवस्थापित करा वर टॅप करा.</string>
+    <plurals name="toast_matched_pantry_plurals">
+        <item quantity="one">पँट्रीमधून %1$d वस्तू जुळली!</item>
+        <item quantity="other">पँट्रीमधून %1$d वस्तू जुळल्या!</item>
+    </plurals>
+    <string name="dialog_manage_pantry_title">पँट्री साहित्य व्यवस्थापन</string>
+    <string name="hint_pantry_item">पँट्री वस्तू (उदा. हळद, मीठ, तांदूळ)</string>
+    <string name="pantry_dialog_hint">\'पँट्री तपासा\' वर टॅप केल्यावर पँट्रीतील वस्तू आपोआप खूण केल्या जातात.</string>
+    <string name="pantry_empty_hint">अद्याप कोणतीही पँट्री वस्तू जतन केलेली नाही.</string>
+    <string name="bullet_item_format">• %1$s</string>
+    <string name="toast_pantry_already_exists">ही वस्तू आधीच तुमच्या पँट्रीमध्ये आहे</string>
+    <string name="toast_no_unpurchased_grocery">शेअर करण्यासाठी कोणत्याही शिल्लक वस्तू नाहीत</string>
+    <string name="share_grocery_chooser">किराणा यादी शेअर करा</string>
+
+    <!-- Meal Planner & Widget -->
+    <string name="meal_planner_header">साप्ताहिक भोजन नियोजक</string>
+    <string name="title_meal_planner">साप्ताहिक भोजन वेळापत्रक</string>
+    <string name="action_grocery">किराणा</string>
+    <string name="action_share_plan">वेळापत्रक शेअर करा</string>
+    <string name="day_mon">सोम</string>
+    <string name="day_tue">मंगळ</string>
+    <string name="day_wed">बुध</string>
+    <string name="day_thu">गुरु</string>
+    <string name="day_fri">शुक्र</string>
+    <string name="day_sat">शनि</string>
+    <string name="day_sun">रवि</string>
+    <string name="day_monday">सोमवार</string>
+    <string name="day_tuesday">मंगळवार</string>
+    <string name="day_wednesday">बुधवार</string>
+    <string name="day_thursday">गुरुवार</string>
+    <string name="day_friday">शुक्रवार</string>
+    <string name="day_saturday">शनिवार</string>
+    <string name="day_sunday">रविवार</string>
+    <string name="meal_breakfast">नाश्ता</string>
+    <string name="meal_lunch">दुपारचे जेवण</string>
+    <string name="meal_snacks">संध्याकाळचा खाऊ</string>
+    <string name="meal_dinner">रात्रीचे जेवण</string>
+    <string name="label_daily_nutrition_summary">दैनिक पोषण सारांश</string>
+    <string name="day_meal_schedule">%1$s चे भोजन वेळापत्रक</string>
+    <string name="daily_nutrition_format">कॅलरीज: %1$s kcal | प्रोटीन: %2$sg | कार्ब्स: %3$sg | फॅट्स: %4$sg</string>
+    <string name="action_change">बदला</string>
+    <string name="action_plan_plus">+ जोडा</string>
+    <string name="label_no_meal_planned">जेवण नियोजित नाही</string>
+    <string name="toast_no_recipes_add_first">पाककृती आढळल्या नाहीत. कृपया आधी पाककृती जोडा!</string>
+    <string name="action_clear_meal_plan">नियोजन काढा</string>
+    <string name="dialog_select_recipe_slot">%1$s %2$s साठी पाककृती निवडा</string>
+    <string name="toast_meal_cleared">%1$s %2$s काढले</string>
+    <string name="toast_no_meals_planned_week">या आठवड्यासाठी अद्याप कोणतेही जेवण नियोजित नाही!</string>
+    <string name="dialog_grocery_generated_title">किराणा यादी तयार झाली</string>
+    <plurals name="dialog_grocery_generated_plurals">
+        <item quantity="one">तुमच्या साप्ताहिक नियोजनातून %1$d साहित्य वस्तू किराणा यादीत जोडली.</item>
+        <item quantity="other">तुमच्या साप्ताहिक नियोजनातून %1$d साहित्य वस्तू किराणा यादीत जोडल्या.</item>
+    </plurals>
+    <string name="action_view_grocery_list">किराणा यादी पहा</string>
+    <string name="toast_no_meals_to_share">शेअर करण्यासाठी कोणतेही जेवण नियोजित नाही</string>
+    <string name="label_flexible_rest">लवचिक / विश्रांती</string>
+    <string name="share_meal_plan_footer">अन्नपूर्णा ॲपद्वारे नियोजित</string>
+    <string name="share_meal_plan_chooser">साप्ताहिक भोजन वेळापत्रक शेअर करा</string>
+    <string name="action_clear_week">संपूर्ण आठवडा साफ करा</string>
+    <string name="dialog_clear_week_title">साप्ताहिक भोजन नियोजन साफ करा</string>
+    <string name="dialog_clear_week_message">तुम्हाला खात्री आहे की तुम्ही संपूर्ण आठवड्यातील सर्व नियोजित जेवण काढू इच्छिता?</string>
+    <string name="toast_week_cleared">साप्ताहिक भोजन नियोजन साफ झाले</string>
+    <string name="dialog_clear_slot_message">%1$s साठी %2$s काढायचे का?</string>
+    <string name="widget_none">काहीही नाही</string>
+    <string name="widget_title_default">आजचे जेवण</string>
+    <string name="widget_title_format">आजचे जेवण (%1$s)</string>
+    <string name="widget_breakfast_format">नाश्ता: %1$s</string>
+    <string name="widget_lunch_format">दुपार: %1$s</string>
+    <string name="widget_snacks_format">खाऊ: %1$s</string>
+    <string name="widget_dinner_format">रात्र: %1$s</string>
+
+    <!-- Settings Screen -->
+    <string name="title_settings">सेटिंग्ज</string>
+    <string name="settings_appearance_header">ॲपचे स्वरूप</string>
+    <string name="settings_theme_header">स्वयंपाकघर थीम</string>
+    <string name="theme_kesar">केसर (भगवा नारिंगी)</string>
+    <string name="theme_tulsi">तुळशी (वनस्पती हिरवा)</string>
+    <string name="theme_mitti">माती (टेराकोटा तपकिरी)</string>
+    <string name="theme_masala">मसाला (गडद लाल)</string>
+    <string name="theme_haldi">हळद (सोनेरी पिवळा)</string>
+    <string name="settings_cooking_assistance">स्वयंपाक सहाय्य</string>
+    <string name="settings_cooking_mode_label">कुकिंग मोड (स्क्रीन चालू ठेवा)</string>
+    <string name="settings_backup_header">बॅकअप आणि पुनर्संचयित करा</string>
+    <string name="btn_export_json">संपूर्ण बॅकअप निर्यात करा (JSON)</string>
+    <string name="btn_import_json">बॅकअप आयात करा (JSON)</string>
+    <string name="btn_load_sample_recipes">नमुना प्रारंभिक पाककृती जोडा</string>
+    <string name="action_delete_selected_recipes">निवडलेल्या पाककृती हटवा</string>
+    <string name="section_about">माहिती</string>
+    <string name="dialog_load_samples_title">प्रारंभिक पाककृती जोडा</string>
+    <string name="dialog_load_samples_message">तुमच्या संग्रहालयात 4 निवडक कौटुंबिक पाककृती (डाळ तडका, मसाला चहा, कांदा पोहे आणि बेसन लाडू) जोडायच्या का? आधीच असलेल्या पाककृती पुन्हा जोडल्या जाणार नाहीत.</string>
+    <string name="action_load_recipes">पाककृती जोडा</string>
+    <string name="toast_sample_recipes_already_exist">प्रारंभिक पाककृती आधीच तुमच्या संग्रहालयात आहेत</string>
+    <plurals name="toast_sample_recipes_loaded_plurals">
+        <item quantity="one">तुमच्या संग्रहालयात %1$d प्रारंभिक पाककृती जोडली!</item>
+        <item quantity="other">तुमच्या संग्रहालयात %1$d प्रारंभिक पाककृती जोडल्या!</item>
+    </plurals>
+    <string name="toast_no_recipes_to_delete">हटवण्यासाठी पाककृती आढळल्या नाहीत.</string>
+    <string name="dialog_delete_selected_title">हटवण्यासाठी पाककृती निवडा</string>
+    <string name="action_delete_selected">निवडलेल्या हटवा</string>
+    <string name="toast_no_recipes_selected">कोणतीही पाककृती निवडलेली नाही.</string>
+    <plurals name="toast_recipes_deleted_plurals">
+        <item quantity="one">%1$d पाककृती यशस्वीरित्या हटवली!</item>
+        <item quantity="other">%1$d पाककृती यशस्वीरित्या हटवल्या!</item>
+    </plurals>
+    <string name="toast_delete_recipes_failed">पाककृती हटवण्यात अयशस्वी</string>
+    <string name="toast_export_success">बॅकअप यशस्वीरित्या निर्यात झाला!</string>
+    <string name="toast_export_failed">निर्यात अयशस्वी</string>
+    <string name="toast_import_empty_or_failed">बॅकअप फाइलमध्ये वैध डेटा आढळला नाही</string>
+    <plurals name="toast_import_summary_plurals">
+        <item quantity="one">%1$d पाककृती आयात केली (%2$d डुप्लिकेट वगळली)</item>
+        <item quantity="other">%1$d पाककृती आयात केल्या (%2$d डुप्लिकेट वगळल्या)</item>
+    </plurals>
+
+    <!-- Content Descriptions -->
+    <string name="desc_new_recipe">नवीन पाककृती तयार करा</string>
+    <string name="desc_back">मागे</string>
+    <string name="desc_favorite">आवडत्यामध्ये बदला</string>
+    <string name="desc_share">पाककृती शेअर करा</string>
+    <string name="desc_toggle_theme">थीम बदला</string>
+    <string name="desc_meal_planner">भोजन नियोजक</string>
+    <string name="desc_grocery_list">किराणा यादी</string>
+    <string name="desc_share_grocery">किराणा यादी शेअर करा</string>
+    <string name="desc_clear_purchased">खरेदी केलेल्या काढा</string>
+    <string name="desc_delete_item">वस्तू हटवा</string>
+    <string name="desc_video_camera">गॅलरी व्हिडिओ निवडा</string>
+    <string name="desc_video_preview">पाककृती व्हिडिओ पूर्वावलोकन</string>
+    <string name="desc_play_video">पाककृती व्हिडिओ चालवा</string>
+    <string name="desc_recipe_hero">पाककृतीचे छायाचित्र</string>
+
+    <string name="about_annapurna_title">माता अन्नपूर्णा</string>
+    <string name="about_annapurna_desc">अन्न, पोषण आणि समृद्धीची हिंदू देवता अन्नपूर्णा यांच्या नावावरून हे नाव ठेवले आहे. संस्कृतमध्ये \'अन्न\' म्हणजे भोजन आणि \'पूर्णा\' म्हणजे परिपूर्ण. कोणतेही घर किंवा स्वयंपाकघर कधीही उपाशी राहू नये हा दिव्य आशीर्वाद त्या दर्शवतात.</string>
+
+    <!-- Launcher App Shortcuts -->
+    <string name="shortcut_add_recipe_short">पाककृती जोडा</string>
+    <string name="shortcut_add_recipe_long">नवीन कौटुंबिक पाककृती जोडा</string>
+    <string name="shortcut_grocery_short">किराणा यादी</string>
+    <string name="shortcut_grocery_long">स्मार्ट किराणा खरेदी यादी</string>
+</resources>

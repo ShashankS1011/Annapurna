@@ -14,9 +14,9 @@ Annapurna is an offline-first native Android application built to preserve gener
 
 ## Download
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v2.4.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.4.0)
+[![Download APK](https://img.shields.io/badge/Download_APK-v2.5.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.5.0)
 
-[Direct APK Download (v2.4.0)](https://github.com/ShashankS1011/Annapurna/releases/download/v2.4.0/app-debug.apk) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+[Direct APK Download (v2.5.0)](https://github.com/ShashankS1011/Annapurna/releases/download/v2.5.0/app-debug.apk) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
 
 ---
 
@@ -90,7 +90,8 @@ graph TD
 * **Interactive Video Player & Media Bar:** Displays a clickable cover thumbnail and Play overlay for YouTube (Standard, Shorts, Live) and Instagram Reels with an inline `WebView` player (`Play Here`) plus one-tap `Open in YouTube` / `Open in Instagram` actions, alongside Jetpack Media3 ExoPlayer with timestamp resume for local gallery videos and Android System Share Sheet support.
 
 ### 3. Hands-Free Cooking Assistant
-* **Dynamic Serving Size Scaler:** Adjust servings on the fly; scales integer, decimal, fraction (`1/2`), mixed fraction (`1 1/2`), and nutrition figures automatically and sends scaled quantities straight to the grocery list.
+* **Dynamic Serving Size Scaler & Unit Converter:** Adjust servings on the fly and toggle ingredients between original kitchen units (cups, tbsp, tsp, fl oz, oz, lb) and metric equivalents (`ml`, `g`) in `RecipeDetailActivity`, sending converted quantities straight to your grocery list.
+* **Markdown & Printable HTML Export:** Share any scaled recipe as clean Markdown or export standalone `.md` and styled printable `.html` files via Android Storage Access Framework.
 * **Countdown & Stopwatch Timers:** Built-in timer supporting `elapsedRealtime` accuracy, quick countdown presets (`5m`, `10m`, `15m`, or custom duration), and completion alert chime.
 * **Step-by-Step Voice Assistant:** Android TextToSpeech reads instructions line by line with Previous/Next step controls and an inline active-step preview.
 * **Active Cooking Screen Mode:** Keeps the device screen awake while viewing or playing recipes.
@@ -105,10 +106,10 @@ graph TD
 * **Word-Boundary Pantry Matching:** Maintain your kitchen pantry staples and check off matching grocery items automatically using whole-word regex boundaries.
 * **Progress Tracking & Sharing:** Live shopping progress bar, strikethrough completion state, clear-purchased/clear-all actions, and one-tap sharing of unpurchased items.
 
-### 6. Themes, Backup & Platform Polish
+### 6. Themes, Backup, Starter Vault & Localization
 * **5 Spice Themes + Appearance Modes:** Choose between Kesar (Saffron Orange), Tulsi (Botanical Green), Mitti (Terracotta Brown), Masala (Spiced Crimson), and Haldi (Turmeric Yellow), paired with Light, Dark, or System Default modes in Settings.
-* **Full v3 JSON Backup & Restore:** Export and import recipes, meal plans, grocery items, and pantry staples with duplicate detection and recipe ID remapping.
-* **Bilingual Localization & Vector UI:** Full English and Hindi (`values-hi`) support with proper `<plurals>`, Android 12+ SplashScreen API, dynamic launcher shortcuts, monochrome themed app icon, and 24dp Material vector icons throughout.
+* **Sample Starter Recipes & Full v3 JSON Backup:** Load 4 curated family starter recipes with duplicate protection directly from Settings, or export and import full recipes, meal plans, grocery items, and pantry staples with recipe ID remapping.
+* **Multilingual Localization & Vector UI:** Full English, Hindi (`values-hi`), and Marathi (`values-mr`) support with proper `<plurals>`, Android 12+ SplashScreen API, dynamic launcher shortcuts, monochrome themed app icon, and 24dp Material vector icons throughout.
 
 ---
 
@@ -144,9 +145,10 @@ Annapurna/
 │       │   │   ├── MainActivity.java               # Recipe vault, filters, search & sort
 │       │   │   ├── MealPlannerActivity.java        # 7-day planner, macros & quick clear
 │       │   │   ├── RecipeAdapter.java              # DiffUtil RecyclerView adapter
-│       │   │   ├── RecipeDetailActivity.java       # Scaling, timers, TTS & media player
-│       │   │   ├── RecipeScalerUtil.java           # Ingredient scaling, pantry & share helpers
-│       │   │   ├── SettingsActivity.java           # Appearance, themes, backup & bulk delete
+│       │   │   ├── RecipeDetailActivity.java       # Scaling, unit toggle, timers, TTS & exports
+│       │   │   ├── RecipeScalerUtil.java           # Scaling, metric conversion, Markdown/HTML & pantry helpers
+│       │   │   ├── SampleRecipeSeeder.java         # Curated family starter recipes seeder
+│       │   │   ├── SettingsActivity.java           # Appearance, themes, backup, samples & bulk delete
 │       │   │   ├── ThemeHelper.java                # Preference keys & theme resolution
 │       │   │   ├── TodayMealWidgetProvider.java    # Spice-themed home screen widget
 │       │   │   └── WebRecipeParserUtil.java        # Schema.org JSON-LD & OpenGraph parser
@@ -154,7 +156,8 @@ Annapurna/
 │       │       ├── drawable/                       # Material 24dp vectors & adaptive assets
 │       │       ├── layout/                         # Screen & widget XML layouts
 │       │       ├── values/                         # English strings, colors & themes
-│       │       └── values-hi/                      # Hindi translations & plurals
+│       │       ├── values-hi/                      # Hindi translations & plurals
+│       │       └── values-mr/                      # Marathi translations & plurals
 │       ├── test/                                   # Local JVM unit tests
 │       └── androidTest/                            # Instrumented Room, Backup & WebParser tests
 ├── docs/                                           # Social preview banner & theme palette visuals

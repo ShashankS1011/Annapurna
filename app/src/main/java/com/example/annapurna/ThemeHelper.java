@@ -21,6 +21,7 @@ public class ThemeHelper {
     public static final String KEY_APPEARANCE = "key_appearance";
     public static final String KEY_THEME = "selected_theme";
     public static final String KEY_COOKING_MODE = "cooking_mode";
+    public static final String KEY_SORT_MODE = "key_sort_mode";
 
     public static final int APPEARANCE_LIGHT = 0;
     public static final int APPEARANCE_DARK = 1;
@@ -112,6 +113,14 @@ public class ThemeHelper {
 
     public static void setCookingModeEnabled(Context context, boolean enabled) {
         getPrefs(context).edit().putBoolean(KEY_COOKING_MODE, enabled).apply();
+    }
+
+    public static int getSavedSortMode(Context context) {
+        return getPrefs(context).getInt(KEY_SORT_MODE, 0);
+    }
+
+    public static void saveSortMode(Context context, int sortMode) {
+        getPrefs(context).edit().putInt(KEY_SORT_MODE, sortMode).apply();
     }
 
     @ColorInt

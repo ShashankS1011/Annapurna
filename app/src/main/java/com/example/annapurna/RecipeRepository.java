@@ -36,6 +36,10 @@ public class RecipeRepository {
         return recipeDao.getRecipeById(id);
     }
 
+    public LiveData<List<String>> getUniqueChefs() {
+        return recipeDao.getUniqueChefs();
+    }
+
     public void insert(RecipeEntity recipe) {
         executorService.execute(() -> recipeDao.insertRecipe(recipe));
     }

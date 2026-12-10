@@ -8,23 +8,29 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.List;
+import java.util.Objects;
 
 public class AddRecipeActivity extends BaseActivity {
 
@@ -40,7 +46,8 @@ public class AddRecipeActivity extends BaseActivity {
     // View References
     private ImageView btnBack, imgVideoPreview;
     private TextView txtAddRecipeTitle;
-    private TextInputEditText editRecipeName, editChefName, editPrepTime, editCookTime, editServings;
+    private MaterialAutoCompleteTextView editChefName;
+    private TextInputEditText editRecipeName, editPrepTime, editCookTime, editServings;
     private TextInputEditText editIngredients, editInstructions;
     private TextInputEditText editSecretTip, editOccasion, editNotes, editVideoUrl;
     private TextInputEditText editCalories, editProtein, editCarbs, editFats;
@@ -56,6 +63,7 @@ public class AddRecipeActivity extends BaseActivity {
     private String selectedVideoPath = "";
     private String currentVideoSource = LinkParserUtil.SOURCE_LOCAL;
     private String generatedThumbnailUrl = "";
+    private String initialSnapshot = "";
 
     private final ActivityResultLauncher<Intent> videoPickerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -94,6 +102,7 @@ public class AddRecipeActivity extends BaseActivity {
         setupDifficultySpinner();
 
         recipeViewModel = new ViewModelProvider(this).get(RecipeViewModel.class);
+        setupChefSuggestions();
 
         if (getIntent() != null) {
             recipeId = getIntent().getIntExtra(EXTRA_RECIPE_ID, -1);
@@ -113,9 +122,16 @@ public class AddRecipeActivity extends BaseActivity {
                 editServings.setText(String.valueOf(RecipeScalerUtil.DEFAULT_BASE_SERVINGS));
             }
             handleIncomingSharedText(getIntent());
+            initialSnapshot = captureFormSnapshot();
         }
 
-        btnBack.setOnClickListener(v -> finish());
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                attemptExitWithUnsavedCheck();
+            }
+        });
+        btnBack.setOnClickListener(v -> attemptExitWithUnsavedCheck());
 
         View.OnClickListener pickVideoListener = v -> {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
@@ -253,8 +269,44 @@ public class AddRecipeActivity extends BaseActivity {
                         editVideoUrl.setText(recipe.getVideoPath());
                     }
                 }
+                initialSnapshot = captureFormSnapshot();
             }
         });
+    }
+
+    private void setupChefSuggestions() {
+        if (editChefName == null || recipeViewModel == null) return;
+        recipeViewModel.getUniqueChefs().observe(this, (List<String> chefs) -> {
+            if (chefs == null || chefs.isEmpty()) return;
+            ArrayAdapter<String> chefAdapter = new ArrayAdapter<>(
+                    this,
+                    android.R.layout.simple_dropdown_item_1line,
+                    chefs
+            );
+            editChefName.setAdapter(chefAdapter);
+        });
+    }
+
+    private String captureFormSnapshot() {
+        return safeText(editRecipeName) + "|" + safeText(editChefName) + "|"
+                + safeText(editIngredients) + "|" + safeText(editInstructions) + "|"
+                + safeText(editSecretTip) + "|" + safeText(editOccasion) + "|"
+                + safeText(editNotes) + "|" + safeText(editVideoUrl) + "|"
+                + selectedVideoPath;
+    }
+
+    private void attemptExitWithUnsavedCheck() {
+        String current = captureFormSnapshot();
+        if (Objects.equals(current, initialSnapshot)) {
+            finish();
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_discard_title)
+                .setMessage(R.string.dialog_discard_message)
+                .setPositiveButton(R.string.action_discard, (d, w) -> finish())
+                .setNegativeButton(R.string.action_keep_editing, null)
+                .show();
     }
 
     private void selectCategorySpinnerByKey(String categoryKey) {
@@ -348,7 +400,7 @@ public class AddRecipeActivity extends BaseActivity {
         }
     }
 
-    private String safeText(TextInputEditText field) {
+    private String safeText(EditText field) {
         return field != null && field.getText() != null ? field.getText().toString().trim() : "";
     }
 

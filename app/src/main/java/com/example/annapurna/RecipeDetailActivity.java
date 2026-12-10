@@ -45,6 +45,8 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.ui.PlayerView;
 
+import com.bumptech.glide.Glide;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -122,10 +124,12 @@ public class RecipeDetailActivity extends BaseActivity {
     };
 
     // Media Players
+    private ImageView imgRecipeHero;
     private PlayerView playerView;
     private WebView webViewPlayer;
     private ExoPlayer player;
     private long playbackPosition = 0;
+    private String loadedMediaKey = "";
 
     // Fullscreen WebView Management
     private View customView;
@@ -168,6 +172,21 @@ public class RecipeDetailActivity extends BaseActivity {
                 }
             }
         });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (currentRecipe != null && player == null) {
+            String videoPath = currentRecipe.getVideoPath();
+            String source = currentRecipe.getVideoSource();
+            if (videoPath != null && !videoPath.trim().isEmpty()
+                    && !LinkParserUtil.SOURCE_YOUTUBE.equalsIgnoreCase(source)
+                    && !LinkParserUtil.SOURCE_INSTAGRAM.equalsIgnoreCase(source)
+                    && !videoPath.startsWith("http://") && !videoPath.startsWith("https://")) {
+                initializePlayer(videoPath);
+            }
+        }
     }
 
     @Override
@@ -256,6 +275,7 @@ public class RecipeDetailActivity extends BaseActivity {
         btnNextStep = findViewById(R.id.btnNextStep);
         txtTtsStepIndicator = findViewById(R.id.txtTtsStepIndicator);
 
+        imgRecipeHero = findViewById(R.id.imgRecipeHero);
         playerView = findViewById(R.id.playerView);
         webViewPlayer = findViewById(R.id.webViewPlayer);
 
@@ -731,6 +751,10 @@ public class RecipeDetailActivity extends BaseActivity {
                 if (meta.length() > 0) meta.append("  •  ");
                 meta.append(RecipeAdapter.localizeDifficulty(this, recipe.getDifficulty()));
             }
+            if (recipe.getOccasion() != null && !recipe.getOccasion().trim().isEmpty()) {
+                if (meta.length() > 0) meta.append("  •  ");
+                meta.append(getString(R.string.meta_occasion, recipe.getOccasion().trim()));
+            }
             if (meta.length() > 0) meta.append("  •  ");
             meta.append(getString(R.string.meta_servings, recipe.getServings()));
 
@@ -923,18 +947,26 @@ public class RecipeDetailActivity extends BaseActivity {
     }
 
     private void handleVideoPlayback(RecipeEntity recipe) {
-        String videoPath = recipe.getVideoPath();
-        String source = recipe.getVideoSource();
+        String videoPath = recipe.getVideoPath() != null ? recipe.getVideoPath().trim() : "";
+        String source = recipe.getVideoSource() != null ? recipe.getVideoSource().trim() : "";
+        String thumbUrl = recipe.getThumbnailUrl() != null ? recipe.getThumbnailUrl().trim() : "";
+        String mediaKey = videoPath + "|" + source + "|" + thumbUrl;
 
-        if (videoPath == null || videoPath.trim().isEmpty()) {
-            if (videoContainer != null) videoContainer.setVisibility(View.GONE);
+        if (mediaKey.equals(loadedMediaKey)) {
+            return;
+        }
+        loadedMediaKey = mediaKey;
+
+        if (videoPath.isEmpty()) {
             if (playerView != null) playerView.setVisibility(View.GONE);
             if (webViewPlayer != null) webViewPlayer.setVisibility(View.GONE);
+            showHeroThumbnailOrHide(thumbUrl);
             return;
         }
 
         if (LinkParserUtil.SOURCE_YOUTUBE.equalsIgnoreCase(source)) {
             if (playerView != null) playerView.setVisibility(View.GONE);
+            if (imgRecipeHero != null) imgRecipeHero.setVisibility(View.GONE);
             if (webViewPlayer != null) {
                 String videoId = LinkParserUtil.extractYouTubeId(videoPath);
                 if (videoId != null && videoId.matches("^[A-Za-z0-9_-]{1,20}$")) {
@@ -943,12 +975,13 @@ public class RecipeDetailActivity extends BaseActivity {
                     String htmlData = LinkParserUtil.getYouTubeEmbedHtml(videoId);
                     webViewPlayer.loadDataWithBaseURL("https://www.youtube-nocookie.com", htmlData, "text/html", "utf-8", null);
                 } else {
-                    if (videoContainer != null) videoContainer.setVisibility(View.GONE);
                     webViewPlayer.setVisibility(View.GONE);
+                    showHeroThumbnailOrHide(thumbUrl);
                 }
             }
         } else if (LinkParserUtil.SOURCE_INSTAGRAM.equalsIgnoreCase(source)) {
             if (playerView != null) playerView.setVisibility(View.GONE);
+            if (imgRecipeHero != null) imgRecipeHero.setVisibility(View.GONE);
             if (webViewPlayer != null) {
                 String cleanUrl = LinkParserUtil.extractUrl(videoPath);
                 if (cleanUrl.startsWith("https://")) {
@@ -957,23 +990,35 @@ public class RecipeDetailActivity extends BaseActivity {
                     String html = LinkParserUtil.getInstagramEmbedHtml(cleanUrl);
                     webViewPlayer.loadDataWithBaseURL("https://www.instagram.com", html, "text/html", "utf-8", null);
                 } else {
-                    if (videoContainer != null) videoContainer.setVisibility(View.GONE);
                     webViewPlayer.setVisibility(View.GONE);
+                    showHeroThumbnailOrHide(thumbUrl);
                 }
             }
         } else if (videoPath.startsWith("http://") || videoPath.startsWith("https://")) {
-            // External web recipe page link (not a playable local video stream)
-            if (videoContainer != null) videoContainer.setVisibility(View.GONE);
+            // External web recipe page link — show recipe hero image if available
             if (playerView != null) playerView.setVisibility(View.GONE);
             if (webViewPlayer != null) webViewPlayer.setVisibility(View.GONE);
+            showHeroThumbnailOrHide(thumbUrl);
         } else {
             if (videoContainer != null) videoContainer.setVisibility(View.VISIBLE);
+            if (imgRecipeHero != null) imgRecipeHero.setVisibility(View.GONE);
             if (webViewPlayer != null) webViewPlayer.setVisibility(View.GONE);
             if (playerView != null) {
                 playerView.setVisibility(View.VISIBLE);
                 playbackPosition = recipe.getVideoPlaybackPosition();
                 initializePlayer(videoPath);
             }
+        }
+    }
+
+    private void showHeroThumbnailOrHide(String thumbUrl) {
+        if (imgRecipeHero != null && thumbUrl != null && !thumbUrl.isEmpty()) {
+            if (videoContainer != null) videoContainer.setVisibility(View.VISIBLE);
+            imgRecipeHero.setVisibility(View.VISIBLE);
+            Glide.with(this).load(thumbUrl).into(imgRecipeHero);
+        } else {
+            if (imgRecipeHero != null) imgRecipeHero.setVisibility(View.GONE);
+            if (videoContainer != null) videoContainer.setVisibility(View.GONE);
         }
     }
 
@@ -1036,6 +1081,9 @@ public class RecipeDetailActivity extends BaseActivity {
             shareText.append("📖 *").append(getString(R.string.label_instructions)).append(":*\n")
                     .append(recipe.getInstructions()).append("\n\n");
         }
+        if (recipe.getOccasion() != null && !recipe.getOccasion().trim().isEmpty()) {
+            shareText.append(getString(R.string.meta_occasion, recipe.getOccasion().trim())).append("\n\n");
+        }
         if (recipe.getSecretTip() != null && !recipe.getSecretTip().trim().isEmpty()) {
             shareText.append(getString(R.string.label_moms_secret_tip)).append(": ").append(recipe.getSecretTip()).append("\n\n");
         }
@@ -1054,9 +1102,13 @@ public class RecipeDetailActivity extends BaseActivity {
     @Override
     protected void onStop() {
         super.onStop();
-        if (player != null && currentRecipe != null) {
-            currentRecipe.setVideoPlaybackPosition(player.getCurrentPosition());
-            recipeViewModel.updateRecipe(currentRecipe);
+        if (player != null) {
+            long newPos = player.getCurrentPosition();
+            if (currentRecipe != null && Math.abs(newPos - currentRecipe.getVideoPlaybackPosition()) > 1000L) {
+                playbackPosition = newPos;
+                currentRecipe.setVideoPlaybackPosition(newPos);
+                recipeViewModel.updateRecipe(currentRecipe);
+            }
             player.release();
             player = null;
         }
@@ -1065,6 +1117,7 @@ public class RecipeDetailActivity extends BaseActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        loadedMediaKey = "";
         timerHandler.removeCallbacks(timerRunnable);
         if (textToSpeech != null) {
             textToSpeech.stop();

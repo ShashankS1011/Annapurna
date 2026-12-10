@@ -56,8 +56,16 @@ public class TodayMealWidgetProvider extends AppWidgetProvider {
                 PendingIntent pendingIntent = PendingIntent.getActivity(
                         appContext, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
+                String selectedTheme = ThemeHelper.getSavedKitchenTheme(appContext);
+                int widgetBgRes = R.drawable.bg_category;
+                if (ThemeHelper.THEME_TULSI.equals(selectedTheme)) widgetBgRes = R.drawable.bg_widget_tulsi;
+                else if (ThemeHelper.THEME_MITTI.equals(selectedTheme)) widgetBgRes = R.drawable.bg_widget_mitti;
+                else if (ThemeHelper.THEME_MASALA.equals(selectedTheme)) widgetBgRes = R.drawable.bg_widget_masala;
+                else if (ThemeHelper.THEME_HALDI.equals(selectedTheme)) widgetBgRes = R.drawable.bg_widget_haldi;
+
                 for (int appWidgetId : appWidgetIds) {
                     RemoteViews views = new RemoteViews(appContext.getPackageName(), R.layout.widget_today_meals);
+                    views.setInt(R.id.widgetContainer, "setBackgroundResource", widgetBgRes);
                     views.setTextViewText(R.id.tvWidgetTitle, appContext.getString(R.string.widget_title_format, displayDay));
                     views.setOnClickPendingIntent(R.id.widgetContainer, pendingIntent);
                     views.setTextViewText(R.id.tvWidgetBreakfast, appContext.getString(R.string.widget_breakfast_format, breakfast));

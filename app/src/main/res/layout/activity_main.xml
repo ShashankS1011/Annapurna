@@ -250,6 +250,7 @@
             app:tint="?attr/kitchenPrimary" />
 
         <TextView
+            android:id="@+id/txtEmptyTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -259,6 +260,7 @@
             android:textSize="18sp" />
 
         <TextView
+            android:id="@+id/txtEmptySubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
@@ -279,6 +281,19 @@
             android:textColor="@color/white"
             app:backgroundTint="?attr/kitchenPrimary"
             app:cornerRadius="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClearFilters"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/action_clear_filters"
+            android:textColor="?attr/kitchenPrimary"
+            android:visibility="gone"
+            app:cornerRadius="8dp"
+            app:strokeColor="?attr/kitchenPrimary" />
 
     </LinearLayout>
 

@@ -60,12 +60,20 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Video Player Area -->
+            <!-- Video / Hero Media Area -->
             <FrameLayout
                 android:id="@+id/videoContainer"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
                 android:background="@color/black">
+
+                <ImageView
+                    android:id="@+id/imgRecipeHero"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/desc_recipe_hero"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
 
                 <androidx.media3.ui.PlayerView
                     android:id="@+id/playerView"

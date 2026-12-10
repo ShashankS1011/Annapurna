@@ -36,7 +36,10 @@
     <string name="diff_hard">Hard</string>
     <string name="empty_recipes_title">No Recipes Found</string>
     <string name="empty_recipes_subtitle">Your kitchen vault is empty. Tap below to save your first secret family recipe!</string>
+    <string name="empty_filtered_title">No Matching Recipes</string>
+    <string name="empty_filtered_subtitle">Try clearing your search query or switching category filters.</string>
     <string name="action_add_first_recipe">+ Add First Recipe</string>
+    <string name="action_clear_filters">Clear Filters</string>
     <string name="label_by_chef">by %1$s</string>
     <string name="desc_sort_recipes">Sort recipes</string>
     <string name="sort_newest">Newest First</string>
@@ -93,12 +96,17 @@
     <string name="toast_web_title_imported">Recipe title imported from web!</string>
     <string name="toast_web_recipe_imported">Full recipe details imported from web!</string>
     <string name="toast_web_import_failed">Could not fetch web page details</string>
+    <string name="dialog_discard_title">Discard Changes?</string>
+    <string name="dialog_discard_message">You have unsaved changes. Are you sure you want to leave without saving?</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_keep_editing">Keep Editing</string>
 
     <!-- Recipe Detail Screen -->
     <string name="label_chef_prefix">Chef: %1$s</string>
     <string name="meta_prep_mins">Prep: %1$dm</string>
     <string name="meta_cook_mins">Cook: %1$dm</string>
     <string name="meta_servings">Serves %1$d</string>
+    <string name="meta_occasion">🎉 %1$s</string>
     <string name="label_moms_secret_tip">💡 Mom\'s Secret Tip</string>
     <string name="label_nutrition_info">🥗 Nutritional Info</string>
     <string name="nut_calories_format">Calories: %1$s kcal</string>
@@ -303,6 +311,7 @@
     <string name="desc_delete_item">Delete item</string>
     <string name="desc_video_camera">Select gallery video</string>
     <string name="desc_video_preview">Recipe video preview</string>
+    <string name="desc_recipe_hero">Recipe photo</string>
 
     <string name="about_annapurna_title">Mata Annapurna</string>
     <string name="about_annapurna_desc">Named after Goddess Annapurna—the Hindu deity of food, nourishment, and abundance. In Sanskrit, \'Anna\' means food and \'Purna\' means complete. She represents the divine blessing that no home or kitchen should ever go hungry.</string>

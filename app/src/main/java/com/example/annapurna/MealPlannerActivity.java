@@ -14,6 +14,7 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.ChipGroup;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -88,7 +89,9 @@ public class MealPlannerActivity extends BaseActivity {
         MaterialButton btnShareMealPlan = findViewById(R.id.btnShareMealPlan);
         tvDailyNutritionSummary = findViewById(R.id.tvDailyNutritionSummary);
 
+        currentDay = getTodayCanonicalDay();
         tvSelectedDayHeader.setText(getString(R.string.day_meal_schedule, localizeDay(currentDay)));
+        selectChipForDay(cgDaysOfWeek, currentDay);
         setupDaySelector(cgDaysOfWeek);
         setupSlotListeners();
 
@@ -99,6 +102,37 @@ public class MealPlannerActivity extends BaseActivity {
         if (btnShareMealPlan != null) {
             btnShareMealPlan.setOnClickListener(v -> shareWeeklyMealPlan());
         }
+    }
+
+    private String getTodayCanonicalDay() {
+        switch (Calendar.getInstance(Locale.US).get(Calendar.DAY_OF_WEEK)) {
+            case Calendar.TUESDAY:
+                return "Tuesday";
+            case Calendar.WEDNESDAY:
+                return "Wednesday";
+            case Calendar.THURSDAY:
+                return "Thursday";
+            case Calendar.FRIDAY:
+                return "Friday";
+            case Calendar.SATURDAY:
+                return "Saturday";
+            case Calendar.SUNDAY:
+                return "Sunday";
+            case Calendar.MONDAY:
+            default:
+                return "Monday";
+        }
+    }
+
+    private void selectChipForDay(ChipGroup cgDaysOfWeek, String day) {
+        if (cgDaysOfWeek == null) return;
+        if ("Tuesday".equals(day)) cgDaysOfWeek.check(R.id.chipTuesday);
+        else if ("Wednesday".equals(day)) cgDaysOfWeek.check(R.id.chipWednesday);
+        else if ("Thursday".equals(day)) cgDaysOfWeek.check(R.id.chipThursday);
+        else if ("Friday".equals(day)) cgDaysOfWeek.check(R.id.chipFriday);
+        else if ("Saturday".equals(day)) cgDaysOfWeek.check(R.id.chipSaturday);
+        else if ("Sunday".equals(day)) cgDaysOfWeek.check(R.id.chipSunday);
+        else cgDaysOfWeek.check(R.id.chipMonday);
     }
 
     @Override

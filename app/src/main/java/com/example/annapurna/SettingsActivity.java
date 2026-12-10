@@ -68,6 +68,7 @@ public class SettingsActivity extends BaseActivity {
             String currentTheme = ThemeHelper.getSavedKitchenTheme(this);
             if (!currentTheme.equals(selectedTheme)) {
                 ThemeHelper.saveKitchenTheme(this, selectedTheme);
+                TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
                 recreate();
             }
         });

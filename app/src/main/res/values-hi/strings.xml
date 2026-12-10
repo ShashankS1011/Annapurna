@@ -36,7 +36,10 @@
     <string name="diff_hard">कठिन</string>
     <string name="empty_recipes_title">कोई व्यंजन नहीं मिला</string>
     <string name="empty_recipes_subtitle">आपकी रसोई की किताब खाली है। अपना पहला पारिवारिक व्यंजन सहेजने के लिए नीचे टैप करें!</string>
+    <string name="empty_filtered_title">कोई मेल खाने वाला व्यंजन नहीं</string>
+    <string name="empty_filtered_subtitle">कृपया अपनी खोज या श्रेणी फ़िल्टर साफ़ करें।</string>
     <string name="action_add_first_recipe">+ पहला व्यंजन जोड़ें</string>
+    <string name="action_clear_filters">फ़िल्टर साफ़ करें</string>
     <string name="label_by_chef">द्वारा: %1$s</string>
     <string name="desc_sort_recipes">व्यंजन क्रमबद्ध करें</string>
     <string name="sort_newest">नवीनतम पहले</string>
@@ -93,12 +96,17 @@
     <string name="toast_web_title_imported">वेब से व्यंजन का शीर्षक आयात किया गया!</string>
     <string name="toast_web_recipe_imported">वेब से व्यंजन का पूरा विवरण आयात किया गया!</string>
     <string name="toast_web_import_failed">वेब पेज का विवरण प्राप्त नहीं हो सका</string>
+    <string name="dialog_discard_title">बदलाव छोड़ें?</string>
+    <string name="dialog_discard_message">आपके पास सहेजे न गए बदलाव हैं। क्या आप सहेजे बिना बाहर जाना चाहते हैं?</string>
+    <string name="action_discard">छोड़ें</string>
+    <string name="action_keep_editing">संपादन जारी रखें</string>
 
     <!-- Recipe Detail Screen -->
     <string name="label_chef_prefix">शेफ: %1$s</string>
     <string name="meta_prep_mins">तैयारी: %1$dमि</string>
     <string name="meta_cook_mins">पकाना: %1$dमि</string>
     <string name="meta_servings">%1$d सर्विंग्स</string>
+    <string name="meta_occasion">🎉 %1$s</string>
     <string name="label_moms_secret_tip">💡 मम्मी का सीक्रेट नुस्खा</string>
     <string name="label_nutrition_info">🥗 पोषण जानकारी</string>
     <string name="nut_calories_format">कैलोरी: %1$s kcal</string>
@@ -303,6 +311,7 @@
     <string name="desc_delete_item">वस्तु हटाएं</string>
     <string name="desc_video_camera">गैलरी वीडियो चुनें</string>
     <string name="desc_video_preview">व्यंजन वीडियो पूर्वावलोकन</string>
+    <string name="desc_recipe_hero">व्यंजन की तस्वीर</string>
 
     <string name="about_annapurna_title">माता अन्नपूर्णा</string>
     <string name="about_annapurna_desc">अन्नपूर्णा देवी—भोजन, पोषण और समृद्धि की हिंदू देवी के नाम पर। संस्कृत में \'अन्न\' का अर्थ भोजन और \'पूर्णा\' का अर्थ पूर्ण है। वह इस दिव्य आशीर्वाद का प्रतीक हैं कि कोई भी घर या रसोई कभी भूखी न रहे।</string>

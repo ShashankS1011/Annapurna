@@ -36,10 +36,16 @@ public class MainActivity extends BaseActivity {
     private static final int SORT_FAVORITES = 3;
 
     private TextView txtGreetingHeader;
+    private TextView txtEmptyTitle;
+    private TextView txtEmptySubtitle;
+    private MaterialButton btnEmptyAddRecipe;
+    private MaterialButton btnClearFilters;
+    private ChipGroup chipGroupCategories;
     private EditText etSearch;
     private RecyclerView rvRecipes;
     private LinearLayout layoutEmptyState;
 
+    private RecipeViewModel recipeViewModel;
     private RecipeAdapter recipeAdapter;
     private List<RecipeEntity> fullRecipeList = new ArrayList<>();
     private String selectedCategory = "ALL";
@@ -61,26 +67,50 @@ public class MainActivity extends BaseActivity {
         ImageButton btnSortRecipes = findViewById(R.id.btnSortRecipes);
         rvRecipes = findViewById(R.id.rvRecipes);
         layoutEmptyState = findViewById(R.id.layoutEmptyState);
-        MaterialButton btnEmptyAddRecipe = findViewById(R.id.btnEmptyAddRecipe);
+        txtEmptyTitle = findViewById(R.id.txtEmptyTitle);
+        txtEmptySubtitle = findViewById(R.id.txtEmptySubtitle);
+        btnEmptyAddRecipe = findViewById(R.id.btnEmptyAddRecipe);
+        btnClearFilters = findViewById(R.id.btnClearFilters);
         FloatingActionButton fabAddRecipe = findViewById(R.id.fabAddRecipe);
         FloatingActionButton fabSettings = findViewById(R.id.fabSettings);
         ImageView btnGrocery = findViewById(R.id.btnGrocery);
         ImageView btnMealPlanner = findViewById(R.id.btnMealPlanner);
 
+        currentSortMode = ThemeHelper.getSavedSortMode(this);
+
         rvRecipes.setLayoutManager(new LinearLayoutManager(this));
-        recipeAdapter = new RecipeAdapter(recipe -> {
-            Intent intent = new Intent(MainActivity.this, RecipeDetailActivity.class);
-            intent.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, recipe.getId());
-            startActivity(intent);
+        recipeAdapter = new RecipeAdapter(new RecipeAdapter.OnRecipeClickListener() {
+            @Override
+            public void onRecipeClick(RecipeEntity recipe) {
+                Intent intent = new Intent(MainActivity.this, RecipeDetailActivity.class);
+                intent.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, recipe.getId());
+                startActivity(intent);
+            }
+
+            @Override
+            public void onFavoriteToggle(RecipeEntity recipe) {
+                if (recipeViewModel != null) {
+                    recipeViewModel.toggleFavorite(recipe.getId(), recipe.isFavorite());
+                }
+            }
         });
         rvRecipes.setAdapter(recipeAdapter);
 
         // Observe LiveData from Room via ViewModel (no manual thread/onResume reload needed)
-        RecipeViewModel recipeViewModel = new ViewModelProvider(this).get(RecipeViewModel.class);
+        recipeViewModel = new ViewModelProvider(this).get(RecipeViewModel.class);
         recipeViewModel.getAllRecipes().observe(this, recipes -> {
             fullRecipeList = recipes != null ? recipes : new ArrayList<>();
             filterRecipes(etSearch.getText() != null ? etSearch.getText().toString() : "");
         });
+
+        if (btnClearFilters != null) {
+            btnClearFilters.setOnClickListener(v -> {
+                if (etSearch != null) etSearch.setText("");
+                selectedCategory = "ALL";
+                if (chipGroupCategories != null) chipGroupCategories.check(R.id.chipAll);
+                filterRecipes("");
+            });
+        }
 
         if (btnSortRecipes != null) {
             btnSortRecipes.setOnClickListener(this::showSortMenu);
@@ -129,7 +159,7 @@ public class MainActivity extends BaseActivity {
             });
         }
 
-        ChipGroup chipGroupCategories = findViewById(R.id.chipGroupCategories);
+        chipGroupCategories = findViewById(R.id.chipGroupCategories);
         if (chipGroupCategories != null) {
             chipGroupCategories.setOnCheckedStateChangeListener((group, checkedIds) -> {
                 int checkedId = checkedIds.isEmpty() ? View.NO_ID : checkedIds.get(0);
@@ -173,6 +203,7 @@ public class MainActivity extends BaseActivity {
         popup.getMenu().add(0, SORT_FAVORITES, 3, R.string.sort_favorites);
         popup.setOnMenuItemClickListener(item -> {
             currentSortMode = item.getItemId();
+            ThemeHelper.saveSortMode(this, currentSortMode);
             filterRecipes(etSearch.getText() != null ? etSearch.getText().toString() : "");
             return true;
         });
@@ -212,6 +243,7 @@ public class MainActivity extends BaseActivity {
                     containsIgnoreCase(r.getName(), lowerQuery) ||
                     containsIgnoreCase(r.getChef(), lowerQuery) ||
                     containsIgnoreCase(r.getCategory(), lowerQuery) ||
+                    containsIgnoreCase(r.getOccasion(), lowerQuery) ||
                     containsIgnoreCase(r.getIngredients(), lowerQuery);
 
             if (matchesCategory && matchesSearch) {
@@ -292,6 +324,19 @@ public class MainActivity extends BaseActivity {
         if (recipes == null || recipes.isEmpty()) {
             rvRecipes.setVisibility(View.GONE);
             layoutEmptyState.setVisibility(View.VISIBLE);
+            boolean hasAnyRecipes = !fullRecipeList.isEmpty();
+            if (txtEmptyTitle != null) {
+                txtEmptyTitle.setText(hasAnyRecipes ? R.string.empty_filtered_title : R.string.empty_recipes_title);
+            }
+            if (txtEmptySubtitle != null) {
+                txtEmptySubtitle.setText(hasAnyRecipes ? R.string.empty_filtered_subtitle : R.string.empty_recipes_subtitle);
+            }
+            if (btnEmptyAddRecipe != null) {
+                btnEmptyAddRecipe.setVisibility(hasAnyRecipes ? View.GONE : View.VISIBLE);
+            }
+            if (btnClearFilters != null) {
+                btnClearFilters.setVisibility(hasAnyRecipes ? View.VISIBLE : View.GONE);
+            }
         } else {
             rvRecipes.setVisibility(View.VISIBLE);
             layoutEmptyState.setVisibility(View.GONE);

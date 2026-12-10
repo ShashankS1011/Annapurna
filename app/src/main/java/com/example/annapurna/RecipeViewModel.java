@@ -27,6 +27,10 @@ public class RecipeViewModel extends AndroidViewModel {
         return repository.getRecipeById(id);
     }
 
+    public LiveData<List<String>> getUniqueChefs() {
+        return repository.getUniqueChefs();
+    }
+
     public void insert(RecipeEntity recipe) {
         repository.insert(recipe);
     }

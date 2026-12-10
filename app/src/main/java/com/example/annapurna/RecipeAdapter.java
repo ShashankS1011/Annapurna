@@ -1,15 +1,20 @@
 package com.example.annapurna;
 
 import android.content.Context;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
 
 import java.util.Objects;
 
@@ -21,6 +26,9 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
 
     public interface OnRecipeClickListener {
         void onRecipeClick(RecipeEntity recipe);
+
+        default void onFavoriteToggle(RecipeEntity recipe) {
+        }
     }
 
     private final OnRecipeClickListener listener;
@@ -39,6 +47,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                     Objects.equals(oldItem.getCategory(), newItem.getCategory()) &&
                     oldItem.isFavorite() == newItem.isFavorite() &&
                     Objects.equals(oldItem.getVideoPath(), newItem.getVideoPath()) &&
+                    Objects.equals(oldItem.getThumbnailUrl(), newItem.getThumbnailUrl()) &&
                     oldItem.getPrepTimeMinutes() == newItem.getPrepTimeMinutes() &&
                     oldItem.getCookTimeMinutes() == newItem.getCookTimeMinutes() &&
                     Objects.equals(oldItem.getDifficulty(), newItem.getDifficulty()) &&
@@ -89,16 +98,22 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
     }
 
     static class RecipeViewHolder extends RecyclerView.ViewHolder {
+        private final View cardItemThumb;
+        private final ImageView imgItemThumbnail;
         private final TextView txtName;
         private final TextView txtChef;
         private final TextView txtCategory;
+        private final ImageButton btnFavorite;
         private final TextView txtBadge;
 
         public RecipeViewHolder(@NonNull View itemView) {
             super(itemView);
+            cardItemThumb = itemView.findViewById(R.id.cardItemThumb);
+            imgItemThumbnail = itemView.findViewById(R.id.imgItemThumbnail);
             txtName = itemView.findViewById(R.id.txtItemName);
             txtChef = itemView.findViewById(R.id.txtItemChef);
             txtCategory = itemView.findViewById(R.id.txtItemCategory);
+            btnFavorite = itemView.findViewById(R.id.btnItemFavorite);
             txtBadge = itemView.findViewById(R.id.txtItemBadge);
         }
 
@@ -126,15 +141,38 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
                 txtCategory.setText(meta.toString());
             }
 
+            if (cardItemThumb != null && imgItemThumbnail != null) {
+                String thumbUrl = recipe.getThumbnailUrl();
+                String videoPath = recipe.getVideoPath();
+                boolean isLocalVideo = videoPath != null && !videoPath.trim().isEmpty()
+                        && LinkParserUtil.SOURCE_LOCAL.equalsIgnoreCase(recipe.getVideoSource())
+                        && !videoPath.startsWith("http");
+                if (thumbUrl != null && !thumbUrl.trim().isEmpty()) {
+                    cardItemThumb.setVisibility(View.VISIBLE);
+                    Glide.with(ctx).load(thumbUrl.trim()).into(imgItemThumbnail);
+                } else if (isLocalVideo) {
+                    cardItemThumb.setVisibility(View.VISIBLE);
+                    Glide.with(ctx).load(Uri.parse(videoPath)).into(imgItemThumbnail);
+                } else {
+                    cardItemThumb.setVisibility(View.GONE);
+                }
+            }
+
+            if (btnFavorite != null) {
+                btnFavorite.setImageResource(
+                        recipe.isFavorite()
+                                ? android.R.drawable.btn_star_big_on
+                                : android.R.drawable.btn_star_big_off
+                );
+                btnFavorite.setOnClickListener(v -> {
+                    if (listener != null) listener.onFavoriteToggle(recipe);
+                });
+            }
+
             if (txtBadge != null) {
-                StringBuilder badgeStr = new StringBuilder();
-                if (recipe.isFavorite()) {
-                    badgeStr.append("⭐ ");
-                }
-                if (recipe.getVideoPath() != null && !recipe.getVideoPath().trim().isEmpty()) {
-                    badgeStr.append("🎥");
-                }
-                txtBadge.setText(badgeStr.toString().trim());
+                boolean hasVideo = recipe.getVideoPath() != null && !recipe.getVideoPath().trim().isEmpty();
+                txtBadge.setVisibility(hasVideo ? View.VISIBLE : View.GONE);
+                txtBadge.setText(hasVideo ? "🎥" : "");
             }
 
             itemView.setOnClickListener(v -> {

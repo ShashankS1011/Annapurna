@@ -14,9 +14,9 @@ Annapurna is an offline-first native Android application built to preserve gener
 
 ## Download
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v2.5.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.5.0)
+[![Download APK](https://img.shields.io/badge/Download_APK-v2.5.1-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.5.1)
 
-[Direct APK Download (v2.5.0)](https://github.com/ShashankS1011/Annapurna/releases/download/v2.5.0/app-debug.apk) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+[Direct APK Download (v2.5.1)](https://github.com/ShashankS1011/Annapurna/releases/download/v2.5.1/app-debug.apk) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
 
 ---
 

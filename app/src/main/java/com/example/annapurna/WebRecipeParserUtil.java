@@ -438,16 +438,56 @@ public class WebRecipeParserUtil {
         sb.append(stepNum).append(". ").append(cleaned);
     }
 
-    private static int extractServingsHint(String line) {
+    static int extractServingsHint(String line) {
+        if (line == null || line.isEmpty()) return 0;
         String lower = line.toLowerCase(Locale.ROOT);
         if (!lower.contains("serv")) return 0;
-        Matcher m1 = Pattern.compile("serves\\s*:?\\s*(\\d+)", Pattern.CASE_INSENSITIVE).matcher(line);
-        if (m1.find()) {
-            return Math.min(50, Math.max(0, safeParseInt(m1.group(1))));
+
+        int searchFrom = 0;
+        while (searchFrom < lower.length()) {
+            int servesIdx = lower.indexOf("serves", searchFrom);
+            if (servesIdx < 0) break;
+            boolean leftBoundary = servesIdx == 0 || !Character.isLetterOrDigit(lower.charAt(servesIdx - 1));
+            int after = servesIdx + 6;
+            boolean rightBoundary = after >= lower.length() || !Character.isLetterOrDigit(lower.charAt(after));
+            if (leftBoundary && rightBoundary) {
+                int pos = after;
+                while (pos < lower.length() && Character.isWhitespace(lower.charAt(pos))) pos++;
+                if (pos < lower.length() && lower.charAt(pos) == ':') {
+                    pos++;
+                    while (pos < lower.length() && Character.isWhitespace(lower.charAt(pos))) pos++;
+                }
+                int digitStart = pos;
+                while (pos < lower.length() && Character.isDigit(lower.charAt(pos))) pos++;
+                if (pos > digitStart) {
+                    int parsed = Math.min(50, Math.max(0, safeParseInt(lower.substring(digitStart, pos))));
+                    if (parsed > 0) return parsed;
+                }
+            }
+            searchFrom = after;
         }
-        Matcher m2 = Pattern.compile("(\\d+)\\s+servings?", Pattern.CASE_INSENSITIVE).matcher(line);
-        if (m2.find()) {
-            return Math.min(50, Math.max(0, safeParseInt(m2.group(1))));
+
+        int srvSearchFrom = 0;
+        while (srvSearchFrom < lower.length()) {
+            int srvIdx = lower.indexOf("serving", srvSearchFrom);
+            if (srvIdx < 0) break;
+            int afterWord = srvIdx + 7;
+            if (afterWord < lower.length() && lower.charAt(afterWord) == 's') {
+                afterWord++;
+            }
+            boolean rightBoundary = afterWord >= lower.length() || !Character.isLetterOrDigit(lower.charAt(afterWord));
+            if (rightBoundary && srvIdx > 0 && Character.isWhitespace(lower.charAt(srvIdx - 1))) {
+                int pos = srvIdx - 1;
+                while (pos >= 0 && Character.isWhitespace(lower.charAt(pos))) pos--;
+                int digitEnd = pos + 1;
+                while (pos >= 0 && Character.isDigit(lower.charAt(pos))) pos--;
+                int digitStart = pos + 1;
+                if (digitEnd > digitStart && (digitStart == 0 || !Character.isLetterOrDigit(lower.charAt(digitStart - 1)))) {
+                    int parsed = Math.min(50, Math.max(0, safeParseInt(lower.substring(digitStart, digitEnd))));
+                    if (parsed > 0) return parsed;
+                }
+            }
+            srvSearchFrom = afterWord;
         }
         return 0;
     }

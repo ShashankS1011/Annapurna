@@ -65,4 +65,23 @@ public class WebRecipeParserCleanTest {
         assertEquals("2 cups flattened rice\n1 tsp mustard seeds", parsed.ingredients);
         assertEquals("1. Rinse poha and temper spices.", parsed.instructions);
     }
+
+    @Test
+    public void testExtractServingsHintAndLinearTimeSafety() {
+        assertEquals(4, WebRecipeParserUtil.extractServingsHint("Serves 4"));
+        assertEquals(6, WebRecipeParserUtil.extractServingsHint("Serves: 6 people"));
+        assertEquals(3, WebRecipeParserUtil.extractServingsHint("Makes 3 servings"));
+        assertEquals(1, WebRecipeParserUtil.extractServingsHint("1 serving"));
+        assertEquals(0, WebRecipeParserUtil.extractServingsHint("No count here"));
+
+        StringBuilder evilServes = new StringBuilder("serves");
+        StringBuilder evilDigits = new StringBuilder();
+        for (int i = 0; i < 20000; i++) {
+            evilServes.append(' ');
+            evilDigits.append('9');
+        }
+        evilDigits.append("servings");
+        assertEquals(0, WebRecipeParserUtil.extractServingsHint(evilServes.toString()));
+        assertEquals(0, WebRecipeParserUtil.extractServingsHint(evilDigits.toString()));
+    }
 }

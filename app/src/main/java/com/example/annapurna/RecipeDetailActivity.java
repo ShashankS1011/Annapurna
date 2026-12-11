@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Shashank Singh
+// SPDX-License-Identifier: MIT
+
 package com.example.annapurna;
 
 import android.annotation.SuppressLint;

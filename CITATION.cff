@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use or reference Annapurna, please cite it using the metadata below."
+title: "Annapurna"
+type: software
+authors:
+  - family-names: "Singh"
+    given-names: "Shashank"
+repository-code: "https://github.com/ShashankS1011/Annapurna"
+url: "https://github.com/ShashankS1011/Annapurna/releases/latest"
+license: "MIT"
+version: "2.5.2"
+keywords:
+  - android
+  - recipe-manager
+  - meal-planner
+  - offline-first
+  - open-source

@@ -1,0 +1,65 @@
+package com.example.annapurna;
+
+import org.junit.Test;
+
+import java.util.List;
+
+import static org.junit.Assert.*;
+
+public class SampleRecipeSeederTest {
+
+    @Test
+    public void createStarterRecipes_returnsExpectedRecipes() {
+        List<RecipeEntity> recipes = SampleRecipeSeeder.createStarterRecipes();
+
+        assertEquals(4, recipes.size());
+
+        String[] expectedNames = {
+                "Grandma's Dal Tadka",
+                "Kadak Masala Chai",
+                "Kanda Batata Poha",
+                "Festive Besan Ladoo"
+        };
+
+        String[] expectedChefs = {
+                "Dadi", "Mom", "Shashank", "Nani"
+        };
+
+        String[] expectedCategories = {
+                "Main Course", "Beverages", "Breakfast", "Sweets"
+        };
+
+        for (int i = 0; i < recipes.size(); i++) {
+            RecipeEntity recipe = recipes.get(i);
+
+            assertEquals(expectedNames[i], recipe.getName());
+            assertEquals(expectedChefs[i], recipe.getChef());
+            assertEquals(expectedCategories[i], recipe.getCategory());
+        }
+    }
+
+    @Test
+    public void createStarterRecipes_containsValidRecipeDetails() {
+        List<RecipeEntity> recipes = SampleRecipeSeeder.createStarterRecipes();
+
+        for (RecipeEntity recipe : recipes) {
+            assertNotNull(recipe.getName());
+            assertFalse(recipe.getName().trim().isEmpty());
+
+            assertNotNull(recipe.getChef());
+            assertFalse(recipe.getChef().trim().isEmpty());
+
+            assertNotNull(recipe.getCategory());
+            assertFalse(recipe.getCategory().trim().isEmpty());
+
+            assertNotNull(recipe.getIngredients());
+            assertFalse(recipe.getIngredients().trim().isEmpty());
+
+            assertNotNull(recipe.getInstructions());
+            assertFalse(recipe.getInstructions().trim().isEmpty());
+
+            assertTrue("Servings must be positive for " + recipe.getName(),
+                    recipe.getServings() > 0);
+        }
+    }
+}

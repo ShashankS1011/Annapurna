@@ -38,6 +38,10 @@
 | :---: | :---: | :---: | :---: |
 | ![Recipe Vault](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Recipe Detail](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![Weekly Meal Planner](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Grocery Shopping List](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
 
+| Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Adaptive Light Theme |
+| :---: | :---: | :---: | :---: |
+| ![Hands-Free Cooking Mode](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png) | ![Add and Auto-Import Recipe](fastlane/metadata/android/en-US/images/phoneScreenshots/6.png) | ![Settings and Spice Themes](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Adaptive Light Theme](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png) |
+
 ---
 
 ## Visual Showcase & Spice Themes

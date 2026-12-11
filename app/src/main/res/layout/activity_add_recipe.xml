@@ -10,7 +10,7 @@
     <!-- Top App Bar / Header -->
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="60dp"
         android:paddingHorizontal="16dp">
 
         <ImageView
@@ -23,16 +23,16 @@
             android:contentDescription="@string/desc_back"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            app:tint="?attr/kitchenPrimary" />
+            app:tint="?attr/kitchenTextMain" />
 
         <TextView
             android:id="@+id/txtAddRecipeTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="sans-serif-bold"
             android:text="@string/title_new_recipe"
-            android:textColor="?attr/kitchenPrimary"
+            android:textColor="?attr/kitchenTextMain"
             android:textSize="20sp" />
     </RelativeLayout>
 
@@ -54,10 +54,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/card_bg"
+                app:cardBackgroundColor="?attr/kitchenSurface"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/kitchenOutline"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -71,12 +72,12 @@
                         android:layout_marginBottom="12dp"
                         android:fontFamily="sans-serif-bold"
                         android:text="@string/section_recipe_essentials"
-                        android:textColor="?attr/kitchenPrimary"
+                        android:textColor="?attr/kitchenAccent"
                         android:textSize="16sp" />
 
                     <!-- Recipe Name -->
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_recipe_title_required"
@@ -85,7 +86,7 @@
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
                         app:startIconDrawable="@drawable/ic_restaurant_menu"
-                        app:startIconTint="?attr/kitchenPrimary">
+                        app:startIconTint="?attr/kitchenAccent">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editRecipeName"
@@ -97,7 +98,7 @@
 
                     <!-- Chef Name -->
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -107,7 +108,7 @@
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
                         app:startIconDrawable="@drawable/ic_person_chef"
-                        app:startIconTint="?attr/kitchenPrimary">
+                        app:startIconTint="?attr/kitchenAccent">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/editChefName"
@@ -138,18 +139,19 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="@string/label_meal_category"
-                                android:textColor="?attr/kitchenPrimary"
+                                android:textColor="?attr/kitchenAccent"
                                 android:textSize="12sp" />
 
                             <com.google.android.material.card.MaterialCardView
                                 android:layout_width="match_parent"
                                 android:layout_height="52dp"
                                 android:layout_marginTop="4dp"
-                                app:cardBackgroundColor="@color/card_bg"
+                                app:cardBackgroundColor="?attr/kitchenSurfaceTonal"
                                 app:cardCornerRadius="12dp"
                                 app:cardElevation="0dp"
-                                app:strokeColor="@color/divider"
+                                app:strokeColor="?attr/kitchenOutline"
                                 app:strokeWidth="1dp">
 
                                 <Spinner
@@ -170,18 +172,19 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="@string/label_difficulty"
-                                android:textColor="?attr/kitchenPrimary"
+                                android:textColor="?attr/kitchenAccent"
                                 android:textSize="12sp" />
 
                             <com.google.android.material.card.MaterialCardView
                                 android:layout_width="match_parent"
                                 android:layout_height="52dp"
                                 android:layout_marginTop="4dp"
-                                app:cardBackgroundColor="@color/card_bg"
+                                app:cardBackgroundColor="?attr/kitchenSurfaceTonal"
                                 app:cardCornerRadius="12dp"
                                 app:cardElevation="0dp"
-                                app:strokeColor="@color/divider"
+                                app:strokeColor="?attr/kitchenOutline"
                                 app:strokeWidth="1dp">
 
                                 <Spinner
@@ -202,7 +205,7 @@
                         android:orientation="horizontal">
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="6dp"
@@ -222,7 +225,7 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
@@ -244,7 +247,7 @@
 
                     <!-- Base Servings -->
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -270,10 +273,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/card_bg"
+                app:cardBackgroundColor="?attr/kitchenSurface"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/kitchenOutline"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -287,12 +291,12 @@
                         android:layout_marginBottom="12dp"
                         android:fontFamily="sans-serif-bold"
                         android:text="@string/section_ingredients_steps"
-                        android:textColor="?attr/kitchenPrimary"
+                        android:textColor="?attr/kitchenAccent"
                         android:textSize="16sp" />
 
                     <!-- Ingredients -->
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_ingredients"
@@ -313,7 +317,7 @@
 
                     <!-- Step-by-Step Instructions -->
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -341,10 +345,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/card_bg"
+                app:cardBackgroundColor="?attr/kitchenSurface"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/kitchenOutline"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -358,12 +363,12 @@
                         android:layout_marginBottom="12dp"
                         android:fontFamily="sans-serif-bold"
                         android:text="@string/section_special_touches"
-                        android:textColor="?attr/kitchenPrimary"
+                        android:textColor="?attr/kitchenAccent"
                         android:textSize="16sp" />
 
                     <!-- Mom's Secret Tip -->
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_secret_tip"
@@ -372,7 +377,7 @@
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
                         app:startIconDrawable="@drawable/ic_lightbulb"
-                        app:startIconTint="?attr/kitchenPrimary">
+                        app:startIconTint="?attr/kitchenAccent">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editSecretTip"
@@ -385,7 +390,7 @@
 
                     <!-- Special Occasion -->
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -395,7 +400,7 @@
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
                         app:startIconDrawable="@drawable/ic_celebration"
-                        app:startIconTint="?attr/kitchenPrimary">
+                        app:startIconTint="?attr/kitchenAccent">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editOccasion"
@@ -407,7 +412,7 @@
 
                     <!-- Cooking Notes -->
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -435,10 +440,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/card_bg"
+                app:cardBackgroundColor="?attr/kitchenSurface"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/kitchenOutline"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -452,7 +458,7 @@
                         android:layout_marginBottom="12dp"
                         android:fontFamily="sans-serif-bold"
                         android:text="@string/section_nutrition_optional"
-                        android:textColor="?attr/kitchenPrimary"
+                        android:textColor="?attr/kitchenAccent"
                         android:textSize="16sp" />
 
                     <LinearLayout
@@ -462,7 +468,7 @@
                         android:orientation="horizontal">
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="6dp"
@@ -482,7 +488,7 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
@@ -510,7 +516,7 @@
                         android:orientation="horizontal">
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="6dp"
@@ -530,7 +536,7 @@
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
@@ -558,10 +564,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                app:cardBackgroundColor="@color/card_bg"
+                app:cardBackgroundColor="?attr/kitchenSurface"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/kitchenOutline"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -575,12 +582,12 @@
                         android:layout_marginBottom="12dp"
                         android:fontFamily="sans-serif-bold"
                         android:text="@string/section_video_guide"
-                        android:textColor="?attr/kitchenPrimary"
+                        android:textColor="?attr/kitchenAccent"
                         android:textSize="16sp" />
 
                     <!-- Paste YouTube / Instagram URL -->
                     <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/hint_video_url"
@@ -589,7 +596,7 @@
                         app:boxCornerRadiusTopEnd="12dp"
                         app:boxCornerRadiusTopStart="12dp"
                         app:startIconDrawable="@drawable/ic_link"
-                        app:startIconTint="?attr/kitchenPrimary">
+                        app:startIconTint="?attr/kitchenAccent">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/editVideoUrl"
@@ -602,22 +609,22 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginTop="10dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnImportWebUrl"
-                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
                             android:layout_height="40dp"
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:text="@string/action_import_web_recipe"
-                            android:textColor="?attr/kitchenPrimary"
+                            android:textColor="?attr/kitchenOnPrimaryContainer"
                             android:textSize="12sp"
-                            app:cornerRadius="8dp"
-                            app:strokeColor="?attr/kitchenPrimary" />
+                            app:backgroundTint="?attr/kitchenPrimaryContainer"
+                            app:cornerRadius="10dp" />
 
                         <ProgressBar
                             android:id="@+id/progressImport"
@@ -634,11 +641,11 @@
                         android:id="@+id/txtDetectedSource"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
                         android:layout_marginStart="4dp"
-                        android:textColor="?attr/kitchenPrimary"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="sans-serif-bold"
+                        android:textColor="?attr/kitchenAccent"
                         android:textSize="12sp"
-                        android:textStyle="bold"
                         tools:text="Source: YouTube Video Detected" />
 
                     <!-- Divider OR text -->
@@ -647,10 +654,10 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
                         android:layout_marginVertical="10dp"
+                        android:fontFamily="sans-serif-bold"
                         android:text="@string/label_or_divider"
                         android:textColor="?attr/kitchenTextSecondary"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
+                        android:textSize="11sp" />
 
                     <!-- Gallery Pick Card Box -->
                     <com.google.android.material.card.MaterialCardView
@@ -659,10 +666,10 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardBackgroundColor="@color/card_bg"
-                        app:cardCornerRadius="12dp"
+                        app:cardBackgroundColor="?attr/kitchenSurfaceTonal"
+                        app:cardCornerRadius="14dp"
                         app:cardElevation="0dp"
-                        app:strokeColor="?attr/kitchenPrimary"
+                        app:strokeColor="?attr/kitchenOutline"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -674,17 +681,17 @@
 
                             <com.google.android.material.button.MaterialButton
                                 android:id="@+id/btnSelectVideo"
-                                style="@style/Widget.MaterialComponents.Button.TextButton"
+                                style="@style/Widget.Material3.Button.TextButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-bold"
                                 android:text="@string/action_attach_gallery_video"
-                                android:textColor="?attr/kitchenPrimary"
-                                android:textStyle="bold"
+                                android:textColor="?attr/kitchenAccent"
                                 app:icon="@drawable/ic_videocam"
                                 app:iconGravity="top"
                                 app:iconPadding="6dp"
                                 app:iconSize="28dp"
-                                app:iconTint="?attr/kitchenPrimary" />
+                                app:iconTint="?attr/kitchenAccent" />
 
                             <TextView
                                 android:id="@+id/txtSelectedVideoPath"
@@ -706,7 +713,7 @@
                         android:layout_marginTop="12dp"
                         android:visibility="gone"
                         app:cardBackgroundColor="@color/black"
-                        app:cardCornerRadius="12dp"
+                        app:cardCornerRadius="14dp"
                         app:cardElevation="0dp">
 
                         <ImageView
@@ -743,7 +750,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnClearVideo"
-                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            style="@style/Widget.Material3.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="34dp"
                             android:layout_gravity="bottom|end"
@@ -763,9 +770,11 @@
             <!-- Save Recipe Hero Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveRecipe"
+                style="@style/Widget.Material3.Button"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginBottom="32dp"
+                android:fontFamily="sans-serif-bold"
                 android:text="@string/action_save_recipe_vault"
                 android:textColor="@color/white"
                 android:textSize="16sp"

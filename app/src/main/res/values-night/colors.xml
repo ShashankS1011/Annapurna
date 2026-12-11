@@ -1,14 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Theme Surfaces & Cards (Dark) -->
-    <color name="card_bg">#1E1E1E</color>
-    <color name="divider">#333333</color>
+    <!-- Theme Surfaces & Cards (Dark - Neutral M3 Charcoal) -->
+    <color name="card_bg">#1E1C1A</color>
+    <color name="surface_tonal">#292623</color>
+    <color name="divider">#34312D</color>
+
+    <!-- Tonal Containers & Accents (Dark) -->
+    <color name="kesar_theme_primary">#E86C2C</color>
+    <color name="kesar_theme_accent">#FFA873</color>
+    <color name="kesar_container">#4A2610</color>
+    <color name="kesar_on_container">#FFD3B6</color>
+
+    <color name="tulsi_theme_primary">#3E9143</color>
+    <color name="tulsi_theme_accent">#81D685</color>
+    <color name="tulsi_container">#173B1A</color>
+    <color name="tulsi_on_container">#B8F1BC</color>
+
+    <color name="mitti_theme_primary">#8D6E63</color>
+    <color name="mitti_theme_accent">#D7B9AE</color>
+    <color name="mitti_container">#3D2B24</color>
+    <color name="mitti_on_container">#F2DDD4</color>
+
+    <color name="masala_theme_primary">#D84343</color>
+    <color name="masala_theme_accent">#FF9494</color>
+    <color name="masala_container">#4B1919</color>
+    <color name="masala_on_container">#FFCACA</color>
+
+    <color name="haldi_theme_primary">#C98000</color>
+    <color name="haldi_theme_accent">#FFD266</color>
+    <color name="haldi_container">#443106</color>
+    <color name="haldi_on_container">#FFE8AD</color>
 
     <!-- Special Features & Status (Dark) -->
-    <color name="moms_secret_bg">#2A2415</color>
-    <color name="moms_secret_border">#FBC02D</color>
-    <color name="success">#4CAF50</color>
+    <color name="moms_secret_bg">#292317</color>
+    <color name="moms_secret_border">#8A6D29</color>
+    <color name="success">#66BB6A</color>
     <color name="error">#EF5350</color>
 
 </resources>

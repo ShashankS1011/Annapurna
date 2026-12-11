@@ -102,6 +102,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
 
     static class RecipeViewHolder extends RecyclerView.ViewHolder {
         private final View cardItemThumb;
+        private final ImageView imgItemPlaceholder;
         private final ImageView imgItemThumbnail;
         private final ImageView imgThumbPlayOverlay;
         private final TextView txtName;
@@ -113,6 +114,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
         public RecipeViewHolder(@NonNull View itemView) {
             super(itemView);
             cardItemThumb = itemView.findViewById(R.id.cardItemThumb);
+            imgItemPlaceholder = itemView.findViewById(R.id.imgItemPlaceholder);
             imgItemThumbnail = itemView.findViewById(R.id.imgItemThumbnail);
             imgThumbPlayOverlay = itemView.findViewById(R.id.imgThumbPlayOverlay);
             txtName = itemView.findViewById(R.id.txtItemName);
@@ -147,19 +149,24 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
             }
 
             if (cardItemThumb != null && imgItemThumbnail != null) {
+                cardItemThumb.setVisibility(View.VISIBLE);
                 String thumbUrl = recipe.getThumbnailUrl();
                 String videoPath = recipe.getVideoPath();
                 boolean isLocalVideo = videoPath != null && !videoPath.trim().isEmpty()
                         && LinkParserUtil.SOURCE_LOCAL.equalsIgnoreCase(recipe.getVideoSource())
                         && !videoPath.startsWith("http");
                 if (thumbUrl != null && !thumbUrl.trim().isEmpty()) {
-                    cardItemThumb.setVisibility(View.VISIBLE);
+                    if (imgItemPlaceholder != null) imgItemPlaceholder.setVisibility(View.GONE);
+                    imgItemThumbnail.setVisibility(View.VISIBLE);
                     Glide.with(ctx).load(thumbUrl.trim()).into(imgItemThumbnail);
                 } else if (isLocalVideo) {
-                    cardItemThumb.setVisibility(View.VISIBLE);
+                    if (imgItemPlaceholder != null) imgItemPlaceholder.setVisibility(View.GONE);
+                    imgItemThumbnail.setVisibility(View.VISIBLE);
                     Glide.with(ctx).load(Uri.parse(videoPath)).into(imgItemThumbnail);
                 } else {
-                    cardItemThumb.setVisibility(View.GONE);
+                    Glide.with(ctx).clear(imgItemThumbnail);
+                    imgItemThumbnail.setVisibility(View.GONE);
+                    if (imgItemPlaceholder != null) imgItemPlaceholder.setVisibility(View.VISIBLE);
                 }
             }
 

@@ -22,21 +22,21 @@
 
             <ImageView
                 android:id="@+id/btnBack"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/desc_back"
-                android:padding="4dp"
+                android:padding="8dp"
                 android:src="@drawable/ic_back"
-                app:tint="?attr/kitchenPrimary" />
+                app:tint="?attr/kitchenTextMain" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="8dp"
                 android:fontFamily="sans-serif-bold"
                 android:text="@string/title_settings"
-                android:textColor="?attr/kitchenPrimary"
+                android:textColor="?attr/kitchenTextMain"
                 android:textSize="22sp" />
         </LinearLayout>
 
@@ -53,11 +53,11 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="1dp"
-            app:strokeColor="?attr/kitchenPrimary"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/kitchenSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/kitchenOutline"
             app:strokeWidth="1dp">
 
             <RadioGroup
@@ -112,11 +112,11 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="1dp"
-            app:strokeColor="?attr/kitchenPrimary"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/kitchenSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/kitchenOutline"
             app:strokeWidth="1dp">
 
             <RadioGroup
@@ -178,7 +178,7 @@
             </RadioGroup>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- SECTION 2: Cooking Assistance -->
+        <!-- SECTION 3: Cooking Assistance -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -191,14 +191,14 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="1dp"
-            app:strokeColor="?attr/kitchenPrimary"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/kitchenSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/kitchenOutline"
             app:strokeWidth="1dp">
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switchCookingMode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -209,7 +209,7 @@
                 android:textSize="15sp" />
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- SECTION 3: Data Management -->
+        <!-- SECTION 4: Data Management -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -222,11 +222,11 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="1dp"
-            app:strokeColor="?attr/kitchenPrimary"
+            android:layout_marginTop="10dp"
+            app:cardBackgroundColor="?attr/kitchenSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/kitchenOutline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -237,57 +237,57 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnExportJson"
+                    style="@style/Widget.Material3.Button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/btn_export_json"
                     android:textColor="@color/white"
                     app:backgroundTint="?attr/kitchenPrimary"
-                    app:cornerRadius="8dp" />
+                    app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnImportJson"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="10dp"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/btn_import_json"
-                    android:textColor="?attr/kitchenPrimary"
-                    app:cornerRadius="8dp"
-                    app:strokeColor="?attr/kitchenPrimary"
-                    app:strokeWidth="1.5dp" />
+                    android:textColor="?attr/kitchenOnPrimaryContainer"
+                    app:backgroundTint="?attr/kitchenPrimaryContainer"
+                    app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLoadSamples"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="10dp"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/btn_load_sample_recipes"
-                    android:textColor="?attr/kitchenPrimary"
-                    app:cornerRadius="8dp"
-                    app:strokeColor="?attr/kitchenPrimary"
-                    app:strokeWidth="1.5dp" />
+                    android:textColor="?attr/kitchenAccent"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="?attr/kitchenOutline"
+                    app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnClearData"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="10dp"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/action_delete_selected_recipes"
                     android:textColor="@color/error"
-                    app:cornerRadius="8dp"
+                    app:cornerRadius="12dp"
                     app:strokeColor="@color/error"
-                    app:strokeWidth="1.5dp" />
+                    app:strokeWidth="1dp" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- SECTION 4: About Us -->
+        <!-- SECTION 5: About Us -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -300,12 +300,12 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:layout_marginBottom="24dp"
-            app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="1dp"
-            app:strokeColor="?attr/kitchenPrimary"
+            app:cardBackgroundColor="?attr/kitchenSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/kitchenOutline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -316,15 +316,14 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAboutUs"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/title_about"
-                    android:textColor="?attr/kitchenPrimary"
-                    app:cornerRadius="8dp"
-                    app:strokeColor="?attr/kitchenPrimary"
-                    app:strokeWidth="1.5dp" />
+                    android:textColor="?attr/kitchenOnPrimaryContainer"
+                    app:backgroundTint="?attr/kitchenPrimaryContainer"
+                    app:cornerRadius="12dp" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

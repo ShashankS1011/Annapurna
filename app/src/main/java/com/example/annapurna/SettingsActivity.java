@@ -15,7 +15,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.android.material.materialswitch.MaterialSwitch;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -52,7 +52,7 @@ public class SettingsActivity extends BaseActivity {
         ImageView btnBack = findViewById(R.id.btnBack);
         rgAppearance = findViewById(R.id.rgAppearance);
         rgThemes = findViewById(R.id.rgThemes);
-        SwitchMaterial switchCookingMode = findViewById(R.id.switchCookingMode);
+        MaterialSwitch switchCookingMode = findViewById(R.id.switchCookingMode);
         MaterialButton btnExportJson = findViewById(R.id.btnExportJson);
         MaterialButton btnImportJson = findViewById(R.id.btnImportJson);
         MaterialButton btnLoadSamples = findViewById(R.id.btnLoadSamples);

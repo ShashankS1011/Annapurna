@@ -36,8 +36,8 @@ android {
         applicationId = "com.example.annapurna"
         minSdk = 24
         targetSdk = 37
-        versionCode = 9
-        versionName = "2.5.2"
+        versionCode = 10
+        versionName = "2.6.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

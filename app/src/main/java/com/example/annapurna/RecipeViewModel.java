@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Shashank Singh
+// SPDX-License-Identifier: MIT
+
 package com.example.annapurna;
 
 import android.app.Application;
@@ -41,6 +44,21 @@ public class RecipeViewModel extends AndroidViewModel {
 
     public void deleteRecipe(RecipeEntity recipe) {
         repository.delete(recipe);
+    }
+
+    public void deleteRecipeWithMealPlanSnapshot(
+            RecipeEntity recipe,
+            RecipeRepository.MealPlanSnapshotCallback callback
+    ) {
+        repository.deleteWithMealPlanSnapshot(recipe, callback);
+    }
+
+    public void restoreRecipeWithMealPlans(RecipeEntity recipe, List<MealPlanEntity> mealPlans) {
+        repository.restoreRecipeWithMealPlans(recipe, mealPlans);
+    }
+
+    public void cleanupOrphanedMedia() {
+        repository.cleanupOrphanedMedia();
     }
 
     public void toggleFavorite(int recipeId, boolean currentFavoriteStatus) {

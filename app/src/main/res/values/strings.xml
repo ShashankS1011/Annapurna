@@ -321,8 +321,8 @@
     <string name="settings_cooking_assistance">Cooking Assistance</string>
     <string name="settings_cooking_mode_label">Cooking Mode (Keep Screen On)</string>
     <string name="settings_backup_header">Backup &amp; Restore</string>
-    <string name="btn_export_json">Export Full Backup (JSON)</string>
-    <string name="btn_import_json">Import Backup (JSON)</string>
+    <string name="btn_export_json">Export Full Backup (ZIP / JSON)</string>
+    <string name="btn_import_json">Import Backup (ZIP / JSON)</string>
     <string name="btn_load_sample_recipes">Load Sample Starter Recipes</string>
     <string name="action_delete_selected_recipes">Delete Selected Recipes</string>
     <string name="section_about">About</string>
@@ -375,4 +375,36 @@
     <string name="shortcut_add_recipe_long">Add New Family Recipe</string>
     <string name="shortcut_grocery_short">Grocery List</string>
     <string name="shortcut_grocery_long">Smart Grocery Shopping List</string>
+
+    <!-- Material 3 Polish & UX Features -->
+    <string name="action_new_recipe">New Recipe</string>
+    <string name="action_undo">Undo</string>
+    <string name="toast_grocery_item_removed">Removed %1$s</string>
+    <string name="toast_recipe_deleted_undo">Deleted %1$s</string>
+    <string name="toast_meal_cleared_undo">Cleared %1$s (%2$s)</string>
+    <string name="action_attach_recipe_photo">Attach Recipe Photo</string>
+    <string name="label_photo_attached">Recipe photo attached</string>
+    <string name="saving_local_photo">Saving photo…</string>
+    <string name="toast_photo_saved_ready">Photo saved to recipe vault!</string>
+    <string name="toast_local_photo_access_error">Unable to read selected photo.</string>
+    <string name="media_badge_photo">Recipe Photo</string>
+    <string name="action_start_cooking">Cooking Mode</string>
+    <string name="cooking_mode_title">Step-by-Step Cooking</string>
+    <string name="action_keep_screen_on">Keep screen on</string>
+    <string name="action_read_step">Read Step</string>
+    <string name="action_exit">Exit</string>
+    <string name="cooking_mode_no_steps">No instructions added for this recipe yet.</string>
+    <string name="action_ingredients">Ingredients</string>
+    <string name="cooking_ingredients_header_format">%1$s  •  %2$s</string>
+    <string name="cooking_ingredients_empty">No ingredients listed for this recipe.</string>
+    <string name="dialog_export_format_title">Choose Backup Format</string>
+    <string name="option_export_zip">Portable ZIP with Photos (.zip)</string>
+    <string name="option_export_json">Lightweight Data Only (.json)</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="duplicate_recipe_name_format">%1$s (Copy)</string>
+    <string name="toast_recipe_duplicated">Created copy: %1$s</string>
+    <string name="notification_channel_timer_name">Cooking Timers</string>
+    <string name="notification_channel_timer_desc">Alerts when a recipe countdown timer finishes</string>
+    <string name="timer_notification_title">Timer Done!</string>
+    <string name="timer_notification_body">%1$s cooking timer finished.</string>
 </resources>

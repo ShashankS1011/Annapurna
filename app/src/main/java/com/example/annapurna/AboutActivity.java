@@ -1,11 +1,14 @@
+// Copyright (c) 2026 Shashank Singh
+// SPDX-License-Identifier: MIT
+
 package com.example.annapurna;
 
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+
+import com.example.annapurna.databinding.ActivityAboutBinding;
 
 /**
  * About activity showing app info, developer profile, and family cookbook mission.
@@ -17,17 +20,11 @@ public class AboutActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_about);
+        ActivityAboutBinding binding = ActivityAboutBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        ImageView btnBack = findViewById(R.id.btnAboutBack);
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
-        }
-
-        TextView txtVersion = findViewById(R.id.txtAboutVersion);
-        if (txtVersion != null) {
-            txtVersion.setText(getString(R.string.version_label, BuildConfig.VERSION_NAME));
-        }
+        binding.btnAboutBack.setOnClickListener(v -> finish());
+        binding.txtAboutVersion.setText(getString(R.string.version_label, BuildConfig.VERSION_NAME));
 
         View.OnClickListener openGithub = v -> {
             try {
@@ -37,14 +34,7 @@ public class AboutActivity extends BaseActivity {
             }
         };
 
-        View cardDeveloperProfile = findViewById(R.id.cardDeveloperProfile);
-        if (cardDeveloperProfile != null) {
-            cardDeveloperProfile.setOnClickListener(openGithub);
-        }
-
-        TextView txtCreatorCredit = findViewById(R.id.txtCreatorCredit);
-        if (txtCreatorCredit != null) {
-            txtCreatorCredit.setOnClickListener(openGithub);
-        }
+        binding.cardDeveloperProfile.setOnClickListener(openGithub);
+        binding.txtCreatorCredit.setOnClickListener(openGithub);
     }
 }

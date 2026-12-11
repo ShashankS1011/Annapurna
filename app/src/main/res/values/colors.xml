@@ -5,54 +5,66 @@
 
     <!-- Theme Surfaces & Cards (Light) -->
     <color name="card_bg">#FFFFFF</color>
-    <color name="divider">#E0E0E0</color>
+    <color name="surface_tonal">#F5F0EB</color>
+    <color name="divider">#E8E2DC</color>
 
     <!-- Base App Neutral Colors -->
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="text_dark">#1A1A1A</color>
-    <color name="text_muted_light">#666666</color>
-    <color name="text_light">#F5F5F5</color>
-    <color name="text_muted_dark">#AAAAAA</color>
+    <color name="text_dark">#1C1B1F</color>
+    <color name="text_muted_light">#5F5B57</color>
+    <color name="text_light">#F3EFEA</color>
+    <color name="text_muted_dark">#AEA8A2</color>
 
     <!-- Kesar (Saffron Orange) -->
-    <color name="kesar_primary">#E65100</color>
-    <color name="kesar_primary_dark">#BF360C</color>
-    <color name="kesar_accent">#FF9800</color>
-    <color name="kesar_bg_light">#FFF8F5</color>
-    <color name="kesar_bg_dark">#1A0C02</color>
+    <color name="kesar_primary_dark">#A83800</color>
+    <color name="kesar_accent">#FF8F40</color>
+    <color name="kesar_bg_light">#FCF9F6</color>
+    <color name="kesar_bg_dark">#141210</color>
+    <color name="kesar_theme_primary">#D84B00</color>
+    <color name="kesar_theme_accent">#D84B00</color>
+    <color name="kesar_container">#FFE6D5</color>
+    <color name="kesar_on_container">#521B00</color>
 
     <!-- Tulsi (Fresh Botanical Green) -->
-    <color name="tulsi_primary">#2E7D32</color>
     <color name="tulsi_primary_dark">#1B5E20</color>
-    <color name="tulsi_accent">#4CAF50</color>
-    <color name="tulsi_bg_light">#F5FBF6</color>
-    <color name="tulsi_bg_dark">#031405</color>
+    <color name="tulsi_bg_light">#F7FBF7</color>
+    <color name="tulsi_bg_dark">#111411</color>
+    <color name="tulsi_theme_primary">#2E7D32</color>
+    <color name="tulsi_theme_accent">#2E7D32</color>
+    <color name="tulsi_container">#D8F2DA</color>
+    <color name="tulsi_on_container">#0D3B12</color>
 
     <!-- Mitti (Earthy Terracotta Brown) -->
-    <color name="mitti_primary">#5D4037</color>
-    <color name="mitti_primary_dark">#3E2723</color>
-    <color name="mitti_accent">#8D6E63</color>
-    <color name="mitti_bg_light">#FAF6F0</color>
-    <color name="mitti_bg_dark">#170F0D</color>
+    <color name="mitti_primary_dark">#4B3027</color>
+    <color name="mitti_bg_light">#FAF7F4</color>
+    <color name="mitti_bg_dark">#141211</color>
+    <color name="mitti_theme_primary">#6D4C41</color>
+    <color name="mitti_theme_accent">#6D4C41</color>
+    <color name="mitti_container">#EFE2DC</color>
+    <color name="mitti_on_container">#362019</color>
 
     <!-- Masala (Rich Spiced Crimson) -->
-    <color name="masala_primary">#C62828</color>
     <color name="masala_primary_dark">#8E0000</color>
-    <color name="masala_accent">#E53935</color>
-    <color name="masala_bg_light">#FFF5F5</color>
-    <color name="masala_bg_dark">#1A0303</color>
+    <color name="masala_bg_light">#FCF7F7</color>
+    <color name="masala_bg_dark">#151111</color>
+    <color name="masala_theme_primary">#C62828</color>
+    <color name="masala_theme_accent">#C62828</color>
+    <color name="masala_container">#FCDADA</color>
+    <color name="masala_on_container">#5F0C0C</color>
 
-    <!-- Haldi (Turmeric Yellow) -->
-    <color name="haldi_primary">#F57F17</color>
-    <color name="haldi_primary_dark">#F57F17</color>
-    <color name="haldi_accent">#FBC02D</color>
-    <color name="haldi_bg_light">#FFFDE7</color>
-    <color name="haldi_bg_dark">#1A1702</color>
+    <!-- Haldi (Turmeric Amber) -->
+    <color name="haldi_primary_dark">#8C5200</color>
+    <color name="haldi_bg_light">#FCFBF4</color>
+    <color name="haldi_bg_dark">#14130F</color>
+    <color name="haldi_theme_primary">#B86E00</color>
+    <color name="haldi_theme_accent">#B86E00</color>
+    <color name="haldi_container">#FFEDC2</color>
+    <color name="haldi_on_container">#472800</color>
 
     <!-- Special Features & Status -->
-    <color name="moms_secret_bg">#FFF8E1</color>
-    <color name="moms_secret_border">#FBC02D</color>
+    <color name="moms_secret_bg">#FFF6DC</color>
+    <color name="moms_secret_border">#E8C468</color>
     <color name="success">#2E7D32</color>
     <color name="error">#C62828</color>
 </resources>

@@ -22,23 +22,22 @@
 
             <ImageView
                 android:id="@+id/btnAboutBack"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/desc_back"
-                android:padding="6dp"
+                android:padding="8dp"
                 android:src="@drawable/ic_back"
-                app:tint="?attr/kitchenPrimary" />
+                app:tint="?attr/kitchenTextMain" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="8dp"
                 android:fontFamily="sans-serif-bold"
                 android:text="@string/title_about"
-                android:textColor="?attr/kitchenPrimary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textColor="?attr/kitchenTextMain"
+                android:textSize="22sp" />
         </LinearLayout>
 
         <!-- App Logo & Branding Center -->
@@ -63,9 +62,8 @@
                 android:layout_marginTop="12dp"
                 android:fontFamily="sans-serif-bold"
                 android:text="@string/app_name"
-                android:textColor="?attr/kitchenPrimary"
-                android:textSize="32sp"
-                android:textStyle="bold" />
+                android:textColor="?attr/kitchenAccent"
+                android:textSize="32sp" />
 
             <TextView
                 android:id="@+id/txtAboutVersion"
@@ -94,10 +92,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="2dp"
-            app:strokeColor="?attr/kitchenPrimary"
+            app:cardBackgroundColor="?attr/kitchenSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/kitchenOutline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -111,8 +109,8 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-bold"
                     android:text="@string/about_annapurna_title"
-                    android:textColor="?attr/kitchenPrimary"
-                    android:textSize="18sp" />
+                    android:textColor="?attr/kitchenAccent"
+                    android:textSize="17sp" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -130,11 +128,11 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             app:cardBackgroundColor="@color/moms_secret_bg"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="2dp"
-            app:strokeColor="?attr/kitchenPrimary"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/moms_secret_border"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -148,8 +146,8 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-bold"
                     android:text="@string/about_mothers_tribute_title"
-                    android:textColor="?attr/kitchenPrimary"
-                    android:textSize="18sp" />
+                    android:textColor="?attr/kitchenAccent"
+                    android:textSize="17sp" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -167,11 +165,11 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="2dp"
-            app:strokeColor="?attr/kitchenPrimary"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="?attr/kitchenSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/kitchenOutline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -185,8 +183,8 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-bold"
                     android:text="@string/about_capabilities_title"
-                    android:textColor="?attr/kitchenPrimary"
-                    android:textSize="18sp" />
+                    android:textColor="?attr/kitchenAccent"
+                    android:textSize="17sp" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -205,13 +203,13 @@
             android:id="@+id/cardDeveloperProfile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="@color/card_bg"
-            app:cardCornerRadius="14dp"
-            app:cardElevation="2dp"
-            app:strokeColor="?attr/kitchenPrimary"
+            app:cardBackgroundColor="?attr/kitchenSurface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/kitchenOutline"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -225,8 +223,8 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-bold"
                     android:text="@string/about_developer_title"
-                    android:textColor="?attr/kitchenPrimary"
-                    android:textSize="18sp" />
+                    android:textColor="?attr/kitchenAccent"
+                    android:textSize="17sp" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -264,7 +262,7 @@
             android:gravity="center"
             android:padding="8dp"
             android:text="@string/creator_credit"
-            android:textColor="?attr/kitchenPrimary"
+            android:textColor="?attr/kitchenAccent"
             android:textSize="14sp" />
 
     </LinearLayout>

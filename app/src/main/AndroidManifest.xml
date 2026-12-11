@@ -4,6 +4,8 @@
     <!-- Network permissions for streaming YouTube / Instagram videos and importing recipe URLs -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Optional runtime notification permission for background cooking timer completion alerts -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".AnnapurnaApp"
@@ -47,7 +49,8 @@
         <activity
             android:name=".GroceryListActivity"
             android:exported="false"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Weekly Meal Planner Activity -->
         <activity
@@ -61,7 +64,8 @@
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
             android:hardwareAccelerated="true"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- About Screen Activity -->
         <activity
@@ -88,6 +92,10 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_today_meals_info" />
         </receiver>
+
+        <receiver
+            android:name=".TimerAlertReceiver"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

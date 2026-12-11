@@ -321,8 +321,8 @@
     <string name="settings_cooking_assistance">कुकिंग सहायता</string>
     <string name="settings_cooking_mode_label">कुकिंग मोड (स्क्रीन चालू रखें)</string>
     <string name="settings_backup_header">बैकअप और रिस्टोर</string>
-    <string name="btn_export_json">पूर्ण बैकअप निर्यात करें (JSON)</string>
-    <string name="btn_import_json">बैकअप आयात करें (JSON)</string>
+    <string name="btn_export_json">पूर्ण बैकअप निर्यात करें (ZIP / JSON)</string>
+    <string name="btn_import_json">बैकअप आयात करें (ZIP / JSON)</string>
     <string name="btn_load_sample_recipes">स्टार्टर सैंपल व्यंजन जोड़ें</string>
     <string name="action_delete_selected_recipes">चयनित व्यंजन हटाएं</string>
     <string name="section_about">जानकारी</string>
@@ -375,4 +375,36 @@
     <string name="shortcut_add_recipe_long">नया पारिवारिक व्यंजन जोड़ें</string>
     <string name="shortcut_grocery_short">किराना लिस्ट</string>
     <string name="shortcut_grocery_long">स्मार्ट किराना शॉपिंग लिस्ट</string>
+
+    <!-- Material 3 Polish & UX Features -->
+    <string name="action_new_recipe">नया व्यंजन</string>
+    <string name="action_undo">पूर्ववत करें</string>
+    <string name="toast_grocery_item_removed">%1$s हटाया गया</string>
+    <string name="toast_recipe_deleted_undo">%1$s हटाया गया</string>
+    <string name="toast_meal_cleared_undo">%1$s (%2$s) हटाया गया</string>
+    <string name="action_attach_recipe_photo">व्यंजन की फ़ोटो जोड़ें</string>
+    <string name="label_photo_attached">व्यंजन की फ़ोटो जोड़ी गई</string>
+    <string name="saving_local_photo">फ़ोटो सहेजी जा रही है…</string>
+    <string name="toast_photo_saved_ready">फ़ोटो सहेजी गई!</string>
+    <string name="toast_local_photo_access_error">चयनित फ़ोटो पढ़ी नहीं जा सकी।</string>
+    <string name="media_badge_photo">व्यंजन फ़ोटो</string>
+    <string name="action_start_cooking">कुकिंग मोड</string>
+    <string name="cooking_mode_title">चरण-दर-चरण कुकिंग</string>
+    <string name="action_keep_screen_on">स्क्रीन चालू रखें</string>
+    <string name="action_read_step">चरण पढ़ें</string>
+    <string name="action_exit">बाहर निकलें</string>
+    <string name="cooking_mode_no_steps">इस व्यंजन के लिए अभी कोई निर्देश नहीं जोड़े गए हैं।</string>
+    <string name="action_ingredients">सामग्री</string>
+    <string name="cooking_ingredients_header_format">%1$s  •  %2$s</string>
+    <string name="cooking_ingredients_empty">इस व्यंजन के लिए कोई सामग्री सूचीबद्ध नहीं है।</string>
+    <string name="dialog_export_format_title">बैकअप फ़ॉर्मैट चुनें</string>
+    <string name="option_export_zip">फ़ोटो सहित पोर्टेबल ZIP (.zip)</string>
+    <string name="option_export_json">केवल हल्का डेटा (.json)</string>
+    <string name="action_duplicate">प्रतिलिपि बनाएं</string>
+    <string name="duplicate_recipe_name_format">%1$s (प्रतिलिपि)</string>
+    <string name="toast_recipe_duplicated">प्रतिलिपि बनाई गई: %1$s</string>
+    <string name="notification_channel_timer_name">कुकिंग टाइमर</string>
+    <string name="notification_channel_timer_desc">जब किसी व्यंजन का काउंटडाउन टाइमर पूरा हो तब सूचना देता है</string>
+    <string name="timer_notification_title">टाइमर पूरा हुआ!</string>
+    <string name="timer_notification_body">%1$s कुकिंग टाइमर पूरा हो गया है।</string>
 </resources>

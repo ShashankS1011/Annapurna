@@ -7,4 +7,9 @@
     <attr name="kitchenBg" format="color" />
     <attr name="kitchenTextMain" format="color" />
     <attr name="kitchenTextSecondary" format="color" />
+    <attr name="kitchenSurface" format="color" />
+    <attr name="kitchenSurfaceTonal" format="color" />
+    <attr name="kitchenOutline" format="color" />
+    <attr name="kitchenPrimaryContainer" format="color" />
+    <attr name="kitchenOnPrimaryContainer" format="color" />
 </resources>

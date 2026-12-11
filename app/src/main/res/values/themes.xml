@@ -1,19 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Base Application Theme -->
-    <style name="Theme.Annapurna" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="android:statusBarColor">?attr/kitchenPrimaryDark</item>
-        <item name="android:windowLightStatusBar">false</item>
+    <!-- Base Application Theme (Material 3) -->
+    <style name="Theme.Annapurna" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">?attr/kitchenBg</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">?attr/kitchenBg</item>
+        <item name="android:colorBackground">?attr/kitchenBg</item>
+
+        <!-- Material 3 Surface & Text Tokens -->
+        <item name="colorPrimary">?attr/kitchenPrimary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">?attr/kitchenPrimaryContainer</item>
+        <item name="colorOnPrimaryContainer">?attr/kitchenOnPrimaryContainer</item>
+        <item name="colorSecondary">?attr/kitchenPrimary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">?attr/kitchenPrimaryContainer</item>
+        <item name="colorOnSecondaryContainer">?attr/kitchenOnPrimaryContainer</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="colorSurfaceVariant">@color/surface_tonal</item>
+        <item name="colorOnSurface">@color/text_dark</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted_light</item>
+        <item name="colorOutline">@color/divider</item>
+        <item name="colorOutlineVariant">@color/divider</item>
 
         <!-- Kitchen Attributes (Default Kesar Theme) -->
-        <item name="kitchenPrimary">@color/kesar_primary</item>
+        <item name="kitchenPrimary">@color/kesar_theme_primary</item>
         <item name="kitchenPrimaryDark">@color/kesar_primary_dark</item>
-        <item name="kitchenAccent">@color/kesar_accent</item>
+        <item name="kitchenAccent">@color/kesar_theme_accent</item>
         <item name="kitchenBg">@color/kesar_bg_light</item>
         <item name="kitchenTextMain">@color/text_dark</item>
         <item name="kitchenTextSecondary">@color/text_muted_light</item>
+        <item name="kitchenSurface">@color/card_bg</item>
+        <item name="kitchenSurfaceTonal">@color/surface_tonal</item>
+        <item name="kitchenOutline">@color/divider</item>
+        <item name="kitchenPrimaryContainer">@color/kesar_container</item>
+        <item name="kitchenOnPrimaryContainer">@color/kesar_on_container</item>
     </style>
 
     <!-- Android 12+ SplashScreen Starting Theme -->
@@ -25,48 +47,48 @@
 
     <!-- Spice Theme Variants -->
     <style name="Theme.Annapurna.Kesar" parent="Theme.Annapurna">
-        <item name="kitchenPrimary">@color/kesar_primary</item>
+        <item name="kitchenPrimary">@color/kesar_theme_primary</item>
         <item name="kitchenPrimaryDark">@color/kesar_primary_dark</item>
-        <item name="kitchenAccent">@color/kesar_accent</item>
+        <item name="kitchenAccent">@color/kesar_theme_accent</item>
         <item name="kitchenBg">@color/kesar_bg_light</item>
-        <item name="kitchenTextMain">@color/text_dark</item>
-        <item name="kitchenTextSecondary">@color/text_muted_light</item>
+        <item name="kitchenPrimaryContainer">@color/kesar_container</item>
+        <item name="kitchenOnPrimaryContainer">@color/kesar_on_container</item>
     </style>
 
     <style name="Theme.Annapurna.Tulsi" parent="Theme.Annapurna">
-        <item name="kitchenPrimary">@color/tulsi_primary</item>
+        <item name="kitchenPrimary">@color/tulsi_theme_primary</item>
         <item name="kitchenPrimaryDark">@color/tulsi_primary_dark</item>
-        <item name="kitchenAccent">@color/tulsi_accent</item>
+        <item name="kitchenAccent">@color/tulsi_theme_accent</item>
         <item name="kitchenBg">@color/tulsi_bg_light</item>
-        <item name="kitchenTextMain">@color/text_dark</item>
-        <item name="kitchenTextSecondary">@color/text_muted_light</item>
+        <item name="kitchenPrimaryContainer">@color/tulsi_container</item>
+        <item name="kitchenOnPrimaryContainer">@color/tulsi_on_container</item>
     </style>
 
     <style name="Theme.Annapurna.Mitti" parent="Theme.Annapurna">
-        <item name="kitchenPrimary">@color/mitti_primary</item>
+        <item name="kitchenPrimary">@color/mitti_theme_primary</item>
         <item name="kitchenPrimaryDark">@color/mitti_primary_dark</item>
-        <item name="kitchenAccent">@color/mitti_accent</item>
+        <item name="kitchenAccent">@color/mitti_theme_accent</item>
         <item name="kitchenBg">@color/mitti_bg_light</item>
-        <item name="kitchenTextMain">@color/text_dark</item>
-        <item name="kitchenTextSecondary">@color/text_muted_light</item>
+        <item name="kitchenPrimaryContainer">@color/mitti_container</item>
+        <item name="kitchenOnPrimaryContainer">@color/mitti_on_container</item>
     </style>
 
     <style name="Theme.Annapurna.Masala" parent="Theme.Annapurna">
-        <item name="kitchenPrimary">@color/masala_primary</item>
+        <item name="kitchenPrimary">@color/masala_theme_primary</item>
         <item name="kitchenPrimaryDark">@color/masala_primary_dark</item>
-        <item name="kitchenAccent">@color/masala_accent</item>
+        <item name="kitchenAccent">@color/masala_theme_accent</item>
         <item name="kitchenBg">@color/masala_bg_light</item>
-        <item name="kitchenTextMain">@color/text_dark</item>
-        <item name="kitchenTextSecondary">@color/text_muted_light</item>
+        <item name="kitchenPrimaryContainer">@color/masala_container</item>
+        <item name="kitchenOnPrimaryContainer">@color/masala_on_container</item>
     </style>
 
     <style name="Theme.Annapurna.Haldi" parent="Theme.Annapurna">
-        <item name="kitchenPrimary">@color/haldi_primary</item>
+        <item name="kitchenPrimary">@color/haldi_theme_primary</item>
         <item name="kitchenPrimaryDark">@color/haldi_primary_dark</item>
-        <item name="kitchenAccent">@color/haldi_accent</item>
+        <item name="kitchenAccent">@color/haldi_theme_accent</item>
         <item name="kitchenBg">@color/haldi_bg_light</item>
-        <item name="kitchenTextMain">@color/text_dark</item>
-        <item name="kitchenTextSecondary">@color/text_muted_light</item>
+        <item name="kitchenPrimaryContainer">@color/haldi_container</item>
+        <item name="kitchenOnPrimaryContainer">@color/haldi_on_container</item>
     </style>
 
 </resources>

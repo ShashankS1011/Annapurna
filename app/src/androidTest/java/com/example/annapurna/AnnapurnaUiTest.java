@@ -1,0 +1,65 @@
+// Copyright (c) 2026 Shashank Singh
+// SPDX-License-Identifier: MIT
+
+package com.example.annapurna;
+
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.action.ViewActions.scrollTo;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+
+@RunWith(AndroidJUnit4.class)
+public class AnnapurnaUiTest {
+
+    @Test
+    public void mainActivity_displaysNavigationAndSearchControls() {
+        try (ActivityScenario<MainActivity> ignored = ActivityScenario.launch(MainActivity.class)) {
+            onView(withId(R.id.etSearch)).check(matches(isDisplayed()));
+            onView(withId(R.id.fabAddRecipe)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnGrocery)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnMealPlanner)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnSettings)).check(matches(isDisplayed()));
+
+            onView(withId(R.id.etSearch)).perform(replaceText("Dal"), closeSoftKeyboard());
+        }
+    }
+
+    @Test
+    public void groceryListActivity_displaysInputAndProgress() {
+        try (ActivityScenario<GroceryListActivity> ignored = ActivityScenario.launch(GroceryListActivity.class)) {
+            onView(withId(R.id.etAddGroceryItem)).check(matches(isDisplayed()));
+            onView(withId(R.id.btnAddGroceryItem)).check(matches(isDisplayed()));
+            onView(withId(R.id.tvProgressCount)).check(matches(isDisplayed()));
+        }
+    }
+
+    @Test
+    public void settingsActivity_displaysThemeAndBackupControls() {
+        try (ActivityScenario<SettingsActivity> ignored = ActivityScenario.launch(SettingsActivity.class)) {
+            onView(withId(R.id.rgAppearance)).perform(scrollTo()).check(matches(isDisplayed()));
+            onView(withId(R.id.rgThemes)).perform(scrollTo()).check(matches(isDisplayed()));
+            onView(withId(R.id.switchCookingMode)).perform(scrollTo()).check(matches(isDisplayed()));
+            onView(withId(R.id.btnExportJson)).perform(scrollTo()).check(matches(isDisplayed()));
+            onView(withId(R.id.btnImportJson)).perform(scrollTo()).check(matches(isDisplayed()));
+        }
+    }
+
+    @Test
+    public void addRecipeActivity_displaysFormControls() {
+        try (ActivityScenario<AddRecipeActivity> ignored = ActivityScenario.launch(AddRecipeActivity.class)) {
+            onView(withId(R.id.editRecipeName)).perform(scrollTo()).check(matches(isDisplayed()));
+            onView(withId(R.id.editChefName)).perform(scrollTo()).check(matches(isDisplayed()));
+            onView(withId(R.id.btnSelectPhoto)).perform(scrollTo()).check(matches(isDisplayed()));
+            onView(withId(R.id.btnSaveRecipe)).perform(scrollTo()).check(matches(isDisplayed()));
+        }
+    }
+}

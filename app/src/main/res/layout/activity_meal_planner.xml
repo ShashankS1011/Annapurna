@@ -10,51 +10,52 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/kitchenPrimary"
+        android:background="?attr/kitchenBg"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:paddingHorizontal="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="10dp">
 
         <ImageView
             android:id="@+id/btnMealPlannerBack"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
-            android:padding="4dp"
+            android:padding="8dp"
             android:src="@drawable/ic_back"
-            app:tint="@color/white" />
+            app:tint="?attr/kitchenTextMain" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:fontFamily="sans-serif-bold"
             android:text="@string/meal_planner_header"
-            android:textColor="@color/white"
-            android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textColor="?attr/kitchenTextMain"
+            android:textSize="22sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGenerateGroceryList"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
             android:text="@string/action_grocery"
-            android:textColor="@color/white"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textColor="?attr/kitchenAccent"
+            android:textSize="12sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnShareMealPlan"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
             android:text="@string/action_share_plan"
-            android:textColor="@color/white"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textColor="?attr/kitchenAccent"
+            android:textSize="12sp" />
     </LinearLayout>
 
     <!-- Day Selection Scrollable Bar -->
@@ -62,66 +63,75 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipToPadding="false"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="12dp"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="10dp"
         android:scrollbars="none">
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/cgDaysOfWeek"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            app:chipSpacingHorizontal="8dp"
+            app:selectionRequired="true"
             app:singleLine="true"
             app:singleSelection="true">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipMonday"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="@string/day_mon" />
+                android:text="@string/day_mon"
+                app:chipCornerRadius="12dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTuesday"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/day_tue" />
+                android:text="@string/day_tue"
+                app:chipCornerRadius="12dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipWednesday"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/day_wed" />
+                android:text="@string/day_wed"
+                app:chipCornerRadius="12dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipThursday"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/day_thu" />
+                android:text="@string/day_thu"
+                app:chipCornerRadius="12dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFriday"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/day_fri" />
+                android:text="@string/day_fri"
+                app:chipCornerRadius="12dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSaturday"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/day_sat" />
+                android:text="@string/day_sat"
+                app:chipCornerRadius="12dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSunday"
-                style="@style/Widget.MaterialComponents.Chip.Choice"
+                style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/day_sun" />
+                android:text="@string/day_sun"
+                app:chipCornerRadius="12dp" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
@@ -131,7 +141,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="sans-serif-bold"
         android:paddingHorizontal="16dp"
-        android:paddingBottom="8dp"
+        android:paddingBottom="10dp"
         android:textColor="?attr/kitchenTextMain"
         android:textSize="16sp"
         tools:text="Monday's Meal Schedule" />
@@ -154,24 +164,23 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp"
-                app:strokeColor="?attr/kitchenPrimary"
-                app:strokeWidth="1dp">
+                app:cardBackgroundColor="?attr/kitchenPrimaryContainer"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="12dp">
+                    android:padding="14dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-bold"
                         android:text="@string/label_daily_nutrition_summary"
-                        android:textColor="?attr/kitchenPrimary"
+                        android:textColor="?attr/kitchenOnPrimaryContainer"
                         android:textSize="14sp" />
 
                     <TextView
@@ -179,8 +188,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:alpha="0.9"
                         android:fontFamily="sans-serif-medium"
-                        android:textColor="?attr/kitchenTextSecondary"
+                        android:textColor="?attr/kitchenOnPrimaryContainer"
                         android:textSize="12sp"
                         tools:text="Calories: 0 kcal | Protein: 0g | Carbs: 0g | Fats: 0g" />
                 </LinearLayout>
@@ -192,10 +202,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp"
-                app:strokeColor="?attr/kitchenPrimary"
+                app:cardBackgroundColor="?attr/kitchenSurface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/kitchenOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -216,24 +226,30 @@
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-bold"
                             android:text="@string/meal_breakfast"
-                            android:textColor="?attr/kitchenPrimary"
-                            android:textSize="16sp" />
+                            android:textColor="?attr/kitchenAccent"
+                            android:textSize="15sp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnPlanBreakfast"
-                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="34dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="12dp"
                             android:text="@string/action_plan_plus"
-                            android:textColor="?attr/kitchenPrimary"
-                            android:textSize="12sp" />
+                            android:textColor="?attr/kitchenOnPrimaryContainer"
+                            android:textSize="11sp"
+                            app:backgroundTint="?attr/kitchenPrimaryContainer"
+                            app:cornerRadius="10dp" />
                     </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvBreakfastRecipeName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/label_no_meal_planned"
                         android:textColor="?attr/kitchenTextSecondary"
@@ -247,10 +263,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp"
-                app:strokeColor="?attr/kitchenPrimary"
+                app:cardBackgroundColor="?attr/kitchenSurface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/kitchenOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -271,24 +287,30 @@
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-bold"
                             android:text="@string/meal_lunch"
-                            android:textColor="?attr/kitchenPrimary"
-                            android:textSize="16sp" />
+                            android:textColor="?attr/kitchenAccent"
+                            android:textSize="15sp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnPlanLunch"
-                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="34dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="12dp"
                             android:text="@string/action_plan_plus"
-                            android:textColor="?attr/kitchenPrimary"
-                            android:textSize="12sp" />
+                            android:textColor="?attr/kitchenOnPrimaryContainer"
+                            android:textSize="11sp"
+                            app:backgroundTint="?attr/kitchenPrimaryContainer"
+                            app:cornerRadius="10dp" />
                     </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvLunchRecipeName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/label_no_meal_planned"
                         android:textColor="?attr/kitchenTextSecondary"
@@ -302,10 +324,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp"
-                app:strokeColor="?attr/kitchenPrimary"
+                app:cardBackgroundColor="?attr/kitchenSurface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/kitchenOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -326,24 +348,30 @@
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-bold"
                             android:text="@string/meal_snacks"
-                            android:textColor="?attr/kitchenPrimary"
-                            android:textSize="16sp" />
+                            android:textColor="?attr/kitchenAccent"
+                            android:textSize="15sp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnPlanSnacks"
-                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="34dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="12dp"
                             android:text="@string/action_plan_plus"
-                            android:textColor="?attr/kitchenPrimary"
-                            android:textSize="12sp" />
+                            android:textColor="?attr/kitchenOnPrimaryContainer"
+                            android:textSize="11sp"
+                            app:backgroundTint="?attr/kitchenPrimaryContainer"
+                            app:cornerRadius="10dp" />
                     </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvSnacksRecipeName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/label_no_meal_planned"
                         android:textColor="?attr/kitchenTextSecondary"
@@ -356,11 +384,11 @@
                 android:id="@+id/cardDinner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="2dp"
-                app:strokeColor="?attr/kitchenPrimary"
+                android:layout_marginBottom="14dp"
+                app:cardBackgroundColor="?attr/kitchenSurface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/kitchenOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -381,24 +409,30 @@
                             android:layout_weight="1"
                             android:fontFamily="sans-serif-bold"
                             android:text="@string/meal_dinner"
-                            android:textColor="?attr/kitchenPrimary"
-                            android:textSize="16sp" />
+                            android:textColor="?attr/kitchenAccent"
+                            android:textSize="15sp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnPlanDinner"
-                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_height="34dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="12dp"
                             android:text="@string/action_plan_plus"
-                            android:textColor="?attr/kitchenPrimary"
-                            android:textSize="12sp" />
+                            android:textColor="?attr/kitchenOnPrimaryContainer"
+                            android:textSize="11sp"
+                            app:backgroundTint="?attr/kitchenPrimaryContainer"
+                            app:cornerRadius="10dp" />
                     </LinearLayout>
 
                     <TextView
                         android:id="@+id/tvDinnerRecipeName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="6dp"
                         android:fontFamily="sans-serif-medium"
                         android:text="@string/label_no_meal_planned"
                         android:textColor="?attr/kitchenTextSecondary"
@@ -408,16 +442,15 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnClearWeek"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="16dp"
                 android:text="@string/action_clear_week"
                 android:textColor="@color/error"
-                app:cornerRadius="10dp"
+                app:cornerRadius="12dp"
                 app:strokeColor="@color/error"
-                app:strokeWidth="1.2dp" />
+                app:strokeWidth="1dp" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

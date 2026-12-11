@@ -4,9 +4,9 @@
     android:id="@+id/widgetContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_category"
+    android:background="@drawable/bg_widget_kesar"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="14dp">
 
     <TextView
         android:id="@+id/tvWidgetTitle"
@@ -15,15 +15,16 @@
         android:fontFamily="sans-serif-bold"
         android:text="@string/widget_title_default"
         android:textColor="#FFFFFF"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:textSize="15sp" />
 
     <TextView
         android:id="@+id/tvWidgetBreakfast"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textColor="#EEEEEE"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="#E6FFFFFF"
         android:textSize="12sp"
         tools:text="Breakfast: None" />
 
@@ -31,8 +32,10 @@
         android:id="@+id/tvWidgetLunch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:textColor="#EEEEEE"
+        android:layout_marginTop="3dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="#E6FFFFFF"
         android:textSize="12sp"
         tools:text="Lunch: None" />
 
@@ -40,8 +43,10 @@
         android:id="@+id/tvWidgetSnacks"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:textColor="#EEEEEE"
+        android:layout_marginTop="3dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="#E6FFFFFF"
         android:textSize="12sp"
         tools:text="Snacks: None" />
 
@@ -49,8 +54,10 @@
         android:id="@+id/tvWidgetDinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:textColor="#EEEEEE"
+        android:layout_marginTop="3dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="#E6FFFFFF"
         android:textSize="12sp"
         tools:text="Dinner: None" />
 

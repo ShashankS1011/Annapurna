@@ -91,6 +91,20 @@ public class RecipeScalerUtilTest {
     }
 
     @Test
+    public void testFormatIngredientsForClipboard() {
+        assertEquals("", RecipeScalerUtil.formatIngredientsForClipboard(null, 2, 4, false));
+        assertEquals("", RecipeScalerUtil.formatIngredientsForClipboard("   ", 2, 4, false));
+        assertEquals("2 cup Rice\n2 tbsp Ghee",
+                RecipeScalerUtil.formatIngredientsForClipboard("1 cup Rice\n1 tbsp Ghee", 2, 4, false));
+        assertEquals("480 ml Rice\n30 ml Ghee",
+                RecipeScalerUtil.formatIngredientsForClipboard("1 cup Rice\n1 tbsp Ghee", 2, 4, true));
+        assertEquals("Salt to taste",
+                RecipeScalerUtil.formatIngredientsForClipboard("Salt to taste", 2, 4, false));
+        assertEquals("1 cup Rice",
+                RecipeScalerUtil.formatIngredientsForClipboard("- 1 cup Rice", 2, 2, false));
+    }
+
+    @Test
     public void testParseInstructionSteps() {
         List<String> steps = RecipeScalerUtil.parseInstructionSteps("  Step 1: Boil water \n\n Step 2: Add dal\r\n", "Fallback");
         assertEquals(Arrays.asList("Step 1: Boil water", "Step 2: Add dal"), steps);

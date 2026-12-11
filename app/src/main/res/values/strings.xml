@@ -206,6 +206,9 @@
     <string name="share_recipe_chooser">Share Recipe via</string>
     <string name="unit_toggle_original">Units: Original</string>
     <string name="unit_toggle_metric">Units: Metric (g/ml)</string>
+    <string name="action_copy_ingredients">Copy Ingredients</string>
+    <string name="toast_ingredients_copied">Ingredients copied to clipboard</string>
+    <string name="toast_ingredients_copy_failed">Failed to copy ingredients</string>
     <string name="dialog_share_export_title">Share or Export Recipe</string>
     <string name="option_share_plain_text">Share as Plain Text</string>
     <string name="option_share_markdown">Share as Markdown</string>

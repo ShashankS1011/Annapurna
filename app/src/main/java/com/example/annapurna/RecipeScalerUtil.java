@@ -271,6 +271,24 @@ public class RecipeScalerUtil {
         return result;
     }
 
+    /**
+     * Formats the scaled (and optionally metric-converted) ingredient lines as
+     * plain text, one ingredient per line, for copying to the clipboard.
+     * Returns an empty string when there are no ingredients to copy.
+     */
+    public static String formatIngredientsForClipboard(String rawIngredients, int baseServings,
+                                                       int targetServings, boolean convertToMetric) {
+        List<String> lines = parseIngredientLines(rawIngredients);
+        StringBuilder sb = new StringBuilder();
+        for (String line : lines) {
+            if (sb.length() > 0) {
+                sb.append("\n");
+            }
+            sb.append(scaleAndConvertIngredientLine(line, baseServings, targetServings, convertToMetric));
+        }
+        return sb.toString().trim();
+    }
+
     private static String stripLeadingBullet(String input) {
         if (input == null) return "";
         String s = input.trim();

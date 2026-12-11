@@ -4,6 +4,9 @@
 package com.example.annapurna;
 
 import android.Manifest;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Paint;
@@ -288,6 +291,8 @@ public class RecipeDetailActivity extends BaseActivity {
                 updateServingDisplay();
             }
         });
+
+        binding.btnCopyIngredients.setOnClickListener(v -> copyIngredientsToClipboard());
 
         binding.btnToggleUnits.setOnClickListener(v -> {
             useMetricUnits = !useMetricUnits;
@@ -611,6 +616,27 @@ public class RecipeDetailActivity extends BaseActivity {
         } else {
             Toast.makeText(this, R.string.toast_no_instructions_tts, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void copyIngredientsToClipboard() {
+        if (currentRecipe == null) {
+            Toast.makeText(this, R.string.toast_no_valid_ingredients, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String clipboardText = RecipeScalerUtil.formatIngredientsForClipboard(
+                currentRecipe.getIngredients(), getBaseServings(), servingCount, useMetricUnits);
+        if (clipboardText.isEmpty()) {
+            Toast.makeText(this, R.string.toast_no_valid_ingredients, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard == null) {
+            Toast.makeText(this, R.string.toast_ingredients_copy_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        clipboard.setPrimaryClip(ClipData.newPlainText(
+                getString(R.string.action_copy_ingredients), clipboardText));
+        Toast.makeText(this, R.string.toast_ingredients_copied, Toast.LENGTH_SHORT).show();
     }
 
     private void addIngredientsToGroceryList() {

@@ -218,16 +218,29 @@ public class MainActivity extends BaseActivity {
         if (deletedId <= 0 || recipeViewModel == null) return;
         for (RecipeEntity recipe : fullRecipeList) {
             if (recipe.getId() == deletedId) {
-                recipeViewModel.deleteRecipe(recipe);
-
-                Snackbar.make(
-                        binding.getRoot(),
-                        getString(R.string.toast_recipe_deleted_undo, recipe.getName()),
-                        Snackbar.LENGTH_LONG
-                )
-                        .setAnchorView(binding.fabAddRecipe)
-                        .setAction(R.string.action_undo, v -> recipeViewModel.insert(recipe))
-                        .show();
+                recipeViewModel.deleteRecipeWithMealPlanSnapshot(recipe, affectedMealPlans -> {
+                    if (isFinishing() || isDestroyed()) {
+                        recipeViewModel.cleanupOrphanedMedia();
+                        return;
+                    }
+                    Snackbar.make(
+                            binding.getRoot(),
+                            getString(R.string.toast_recipe_deleted_undo, recipe.getName()),
+                            Snackbar.LENGTH_LONG
+                    )
+                            .setAnchorView(binding.fabAddRecipe)
+                            .setAction(R.string.action_undo, v ->
+                                    recipeViewModel.restoreRecipeWithMealPlans(recipe, affectedMealPlans))
+                            .addCallback(new Snackbar.Callback() {
+                                @Override
+                                public void onDismissed(Snackbar transientBottomBar, int event) {
+                                    if (event != DISMISS_EVENT_ACTION && recipeViewModel != null) {
+                                        recipeViewModel.cleanupOrphanedMedia();
+                                    }
+                                }
+                            })
+                            .show();
+                });
                 return;
             }
         }

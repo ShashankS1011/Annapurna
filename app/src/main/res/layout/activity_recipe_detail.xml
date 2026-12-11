@@ -24,31 +24,38 @@
             android:src="@drawable/ic_back"
             app:tint="?attr/kitchenTextMain" />
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <ImageButton
+            android:id="@+id/btnDetailFavorite"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/btnDetailDuplicate"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_favorite"
+            android:src="@drawable/ic_star_outline"
+            app:tint="?attr/kitchenAccent" />
+
+        <ImageButton
+            android:id="@+id/btnDetailDuplicate"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@id/btnDetailShare"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/action_duplicate"
+            android:src="@drawable/ic_content_copy"
+            app:tint="?attr/kitchenTextMain" />
+
+        <ImageButton
+            android:id="@+id/btnDetailShare"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:orientation="horizontal">
-
-            <ImageButton
-                android:id="@+id/btnDetailFavorite"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/desc_favorite"
-                android:src="@drawable/ic_star_outline"
-                app:tint="?attr/kitchenAccent" />
-
-            <ImageButton
-                android:id="@+id/btnDetailShare"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/desc_share"
-                android:src="@drawable/ic_share"
-                app:tint="?attr/kitchenTextMain" />
-        </LinearLayout>
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/desc_share"
+            android:src="@drawable/ic_share"
+            app:tint="?attr/kitchenTextMain" />
     </RelativeLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -621,57 +628,54 @@
                 </LinearLayout>
 
                 <!-- Step-by-Step TTS Controls -->
-                <LinearLayout
+                <RelativeLayout
                     android:id="@+id/layoutTtsStepControls"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:orientation="vertical"
                     android:visibility="gone">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPrevStep"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_alignParentStart="true"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/action_prev_step"
+                        android:textColor="?attr/kitchenAccent"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/txtTtsStepIndicator"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_alignBaseline="@id/btnPrevStep"
+                        android:layout_toStartOf="@id/btnNextStep"
+                        android:layout_toEndOf="@id/btnPrevStep"
+                        android:fontFamily="sans-serif-bold"
+                        android:gravity="center"
+                        android:textColor="?attr/kitchenTextSecondary"
+                        android:textSize="12sp" />
 
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnPrevStep"
-                            style="@style/Widget.Material3.Button.TextButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="36dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:text="@string/action_prev_step"
-                            android:textColor="?attr/kitchenAccent"
-                            android:textSize="12sp" />
-
-                        <TextView
-                            android:id="@+id/txtTtsStepIndicator"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="sans-serif-bold"
-                            android:gravity="center"
-                            android:textColor="?attr/kitchenTextSecondary"
-                            android:textSize="12sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnNextStep"
-                            style="@style/Widget.Material3.Button.TextButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="36dp"
-                            android:insetTop="0dp"
-                            android:insetBottom="0dp"
-                            android:text="@string/action_next_step"
-                            android:textColor="?attr/kitchenAccent"
-                            android:textSize="12sp" />
-                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNextStep"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_alignParentEnd="true"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/action_next_step"
+                        android:textColor="?attr/kitchenAccent"
+                        android:textSize="12sp" />
 
                     <TextView
                         android:id="@+id/txtTtsActiveStep"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_below="@id/btnPrevStep"
                         android:layout_marginTop="4dp"
                         android:background="@drawable/bg_search"
                         android:ellipsize="end"
@@ -680,7 +684,7 @@
                         android:padding="12dp"
                         android:textColor="?attr/kitchenAccent"
                         android:textSize="13sp" />
-                </LinearLayout>
+                </RelativeLayout>
 
                 <TextView
                     android:id="@+id/txtDetailInstructions"

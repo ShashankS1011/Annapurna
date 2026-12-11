@@ -32,12 +32,17 @@ public class SettingsActivity extends BaseActivity {
 
     private final ActivityResultLauncher<String> createJsonLauncher =
             registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"), uri -> {
-                if (uri != null) exportRecipesToJson(uri);
+                if (uri != null) exportBackup(uri, false);
             });
 
-    private final ActivityResultLauncher<String[]> openJsonLauncher =
+    private final ActivityResultLauncher<String> createZipLauncher =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("application/zip"), uri -> {
+                if (uri != null) exportBackup(uri, true);
+            });
+
+    private final ActivityResultLauncher<String[]> openBackupLauncher =
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
-                if (uri != null) importRecipesFromJson(uri);
+                if (uri != null) importBackup(uri);
             });
 
     @Override
@@ -90,8 +95,13 @@ public class SettingsActivity extends BaseActivity {
                 ThemeHelper.setCookingModeEnabled(this, isChecked)
         );
 
-        binding.btnExportJson.setOnClickListener(v -> createJsonLauncher.launch("Annapurna_Backup.json"));
-        binding.btnImportJson.setOnClickListener(v -> openJsonLauncher.launch(new String[]{"application/json"}));
+        binding.btnExportJson.setOnClickListener(v -> showExportFormatDialog());
+        binding.btnImportJson.setOnClickListener(v -> openBackupLauncher.launch(new String[]{
+                "application/zip",
+                "application/x-zip-compressed",
+                "application/json",
+                "application/octet-stream"
+        }));
         binding.btnLoadSamples.setOnClickListener(v -> confirmLoadSampleRecipes());
         binding.btnClearData.setOnClickListener(v -> showSelectiveDeleteDialog());
         binding.btnAboutUs.setOnClickListener(v -> startActivity(new Intent(SettingsActivity.this, AboutActivity.class)));
@@ -209,6 +219,7 @@ public class SettingsActivity extends BaseActivity {
                 AppDatabase db = AppDatabase.getInstance(getApplicationContext());
                 db.mealPlanDao().deleteMealPlansByRecipeIds(recipeIds);
                 db.recipeDao().deleteRecipesByIds(recipeIds);
+                MediaStorageCleanupUtil.cleanupOrphanedLocalMedia(getApplicationContext());
                 TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
@@ -227,7 +238,25 @@ public class SettingsActivity extends BaseActivity {
         });
     }
 
-    private void exportRecipesToJson(Uri uri) {
+    private void showExportFormatDialog() {
+        String[] options = new String[]{
+                getString(R.string.option_export_zip),
+                getString(R.string.option_export_json)
+        };
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_export_format_title)
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        createZipLauncher.launch("Annapurna_Backup.zip");
+                    } else {
+                        createJsonLauncher.launch("Annapurna_Backup.json");
+                    }
+                })
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private void exportBackup(Uri uri, boolean asZip) {
         diskExecutor.execute(() -> {
             AppDatabase db = AppDatabase.getInstance(getApplicationContext());
             BackupHelper.BackupBundle bundle = new BackupHelper.BackupBundle();
@@ -236,7 +265,9 @@ public class SettingsActivity extends BaseActivity {
             bundle.groceryItems.addAll(db.groceryDao().getAllGroceryItemsList());
             bundle.pantryItems.addAll(db.pantryDao().getAllPantryItemsList());
 
-            boolean success = BackupHelper.exportFullBackupToJson(getApplicationContext(), uri, bundle);
+            boolean success = asZip
+                    ? BackupHelper.exportFullBackupToZip(getApplicationContext(), uri, bundle)
+                    : BackupHelper.exportFullBackupToJson(getApplicationContext(), uri, bundle);
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {
                     Toast.makeText(this,
@@ -247,11 +278,12 @@ public class SettingsActivity extends BaseActivity {
         });
     }
 
-    private void importRecipesFromJson(Uri uri) {
+    private void importBackup(Uri uri) {
         diskExecutor.execute(() -> {
-            BackupHelper.BackupBundle bundle = BackupHelper.importFullBackupFromJson(getApplicationContext(), uri);
+            BackupHelper.BackupBundle bundle = BackupHelper.importFullBackup(getApplicationContext(), uri);
             if (bundle.recipes.isEmpty() && bundle.mealPlans.isEmpty()
                     && bundle.groceryItems.isEmpty() && bundle.pantryItems.isEmpty()) {
+                MediaStorageCleanupUtil.cleanupOrphanedLocalMedia(getApplicationContext());
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
                         Toast.makeText(this, R.string.toast_import_empty_or_failed, Toast.LENGTH_SHORT).show();
@@ -277,6 +309,9 @@ public class SettingsActivity extends BaseActivity {
                     recipeIdsByName.put(recipe.getName().trim().toLowerCase(Locale.ROOT), (int) newId);
                 }
             }
+
+            // Clean up any extracted ZIP photos belonging to duplicate recipes that were skipped
+            MediaStorageCleanupUtil.cleanupOrphanedLocalMedia(getApplicationContext());
 
             // Restore meal plans (remapping recipeId by name when present)
             for (MealPlanEntity plan : bundle.mealPlans) {

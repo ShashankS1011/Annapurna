@@ -10,20 +10,38 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.BufferedInputStream;
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+import java.util.zip.ZipOutputStream;
 
 public class BackupHelper {
 
     public static final int BACKUP_VERSION = 3;
+    public static final String ZIP_BACKUP_JSON_ENTRY = "backup.json";
+    public static final String ZIP_PHOTOS_DIR_PREFIX = "recipe_photos/";
+
+    private static final int MAX_ZIP_ENTRIES = 500;
+    private static final long MAX_ZIP_JSON_BYTES = 16L * 1024L * 1024L;
+    private static final long MAX_ZIP_PHOTO_BYTES = 25L * 1024L * 1024L;
 
     public static class BackupBundle {
         public final List<RecipeEntity> recipes = new ArrayList<>();
@@ -53,14 +71,91 @@ public class BackupHelper {
         return false;
     }
 
+    public static boolean exportFullBackupToZip(Context context, Uri destinationUri, BackupBundle bundle) {
+        try (OutputStream outputStream = context.getContentResolver().openOutputStream(destinationUri)) {
+            if (outputStream == null) return false;
+            File photosDir = new File(context.getFilesDir(), MediaStorageCleanupUtil.DIR_RECIPE_PHOTOS);
+            return writeBackupZipToStream(outputStream, bundle, photosDir);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public static boolean writeBackupZipToStream(OutputStream outputStream, BackupBundle bundle, File photosDir) {
+        if (outputStream == null) return false;
+        try (ZipOutputStream zos = new ZipOutputStream(outputStream)) {
+            Map<String, File> zipPhotoEntries = new LinkedHashMap<>();
+            Map<Integer, String> recipeThumbOverrides = new HashMap<>();
+
+            if (bundle != null && photosDir != null && photosDir.isDirectory()) {
+                for (int i = 0; i < bundle.recipes.size(); i++) {
+                    RecipeEntity recipe = bundle.recipes.get(i);
+                    String filename = MediaStorageCleanupUtil.extractOwnedFilename(
+                            recipe.getThumbnailUrl(),
+                            MediaStorageCleanupUtil.DIR_RECIPE_PHOTOS
+                    );
+                    if (filename != null) {
+                        File photoFile = new File(photosDir, filename);
+                        if (photoFile.exists() && photoFile.isFile()) {
+                            String entryName = ZIP_PHOTOS_DIR_PREFIX + filename;
+                            zipPhotoEntries.put(entryName, photoFile);
+                            recipeThumbOverrides.put(i, entryName);
+                        }
+                    }
+                }
+            }
+
+            String json = serializeBackupBundleToJsonString(bundle, recipeThumbOverrides);
+            zos.putNextEntry(new ZipEntry(ZIP_BACKUP_JSON_ENTRY));
+            zos.write(json.getBytes(StandardCharsets.UTF_8));
+            zos.closeEntry();
+
+            byte[] buffer = new byte[16 * 1024];
+            for (Map.Entry<String, File> entry : zipPhotoEntries.entrySet()) {
+                zos.putNextEntry(new ZipEntry(entry.getKey()));
+                try (InputStream fis = new FileInputStream(entry.getValue())) {
+                    int read;
+                    while ((read = fis.read(buffer)) != -1) {
+                        zos.write(buffer, 0, read);
+                    }
+                }
+                zos.closeEntry();
+            }
+            zos.finish();
+            return true;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public static List<RecipeEntity> importRecipesFromJson(Context context, Uri sourceUri) {
         return importFullBackupFromJson(context, sourceUri).recipes;
     }
 
     public static BackupBundle importFullBackupFromJson(Context context, Uri sourceUri) {
-        try (InputStream inputStream = context.getContentResolver().openInputStream(sourceUri)) {
-            if (inputStream == null) return new BackupBundle();
-            BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
+        return importFullBackup(context, sourceUri);
+    }
+
+    /**
+     * Imports either a portable .zip backup (with recipe_photos/) or a plain .json backup.
+     */
+    public static BackupBundle importFullBackup(Context context, Uri sourceUri) {
+        try (InputStream rawStream = context.getContentResolver().openInputStream(sourceUri)) {
+            if (rawStream == null) return new BackupBundle();
+            BufferedInputStream bis = new BufferedInputStream(rawStream);
+            bis.mark(4);
+            byte[] magic = new byte[2];
+            int n = bis.read(magic);
+            bis.reset();
+
+            if (n == 2 && magic[0] == 'P' && magic[1] == 'K') {
+                File targetPhotosDir = new File(context.getFilesDir(), MediaStorageCleanupUtil.DIR_RECIPE_PHOTOS);
+                return readBackupZipFromStream(bis, targetPhotosDir);
+            }
+
+            BufferedReader reader = new BufferedReader(new InputStreamReader(bis, StandardCharsets.UTF_8));
             StringBuilder sb = new StringBuilder();
             String line;
             while ((line = reader.readLine()) != null) {
@@ -73,6 +168,131 @@ public class BackupHelper {
         return new BackupBundle();
     }
 
+    public static BackupBundle readBackupZipFromStream(InputStream inputStream, File targetPhotosDir) {
+        if (inputStream == null) return new BackupBundle();
+        String jsonContent = null;
+        Map<String, String> restoredPhotoUris = new HashMap<>();
+
+        try (ZipInputStream zis = new ZipInputStream(inputStream)) {
+            String canonicalPhotosRoot = null;
+            if (targetPhotosDir != null) {
+                if (!targetPhotosDir.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    targetPhotosDir.mkdirs();
+                }
+                canonicalPhotosRoot = targetPhotosDir.getCanonicalPath() + File.separator;
+            }
+
+            ZipEntry entry;
+            int entryCount = 0;
+            while ((entry = zis.getNextEntry()) != null) {
+                entryCount++;
+                if (entryCount > MAX_ZIP_ENTRIES) {
+                    throw new IOException("ZIP backup exceeds maximum entry limit");
+                }
+                if (entry.isDirectory()) {
+                    zis.closeEntry();
+                    continue;
+                }
+
+                String entryName = entry.getName() != null ? entry.getName().replace('\\', '/') : "";
+                if (ZIP_BACKUP_JSON_ENTRY.equals(entryName)) {
+                    jsonContent = readUtf8Bounded(zis);
+                } else if (entryName.startsWith(ZIP_PHOTOS_DIR_PREFIX) && canonicalPhotosRoot != null) {
+                    String relativeName = entryName.substring(ZIP_PHOTOS_DIR_PREFIX.length());
+                    if (isSafeSingleFilename(relativeName)) {
+                        String uniqueName = "restored_" + System.currentTimeMillis() + "_" + relativeName;
+                        File outFile = new File(targetPhotosDir, uniqueName);
+                        if (outFile.getCanonicalPath().startsWith(canonicalPhotosRoot)) {
+                            if (writeStreamBounded(zis, outFile)) {
+                                restoredPhotoUris.put(entryName, toFileUriString(outFile));
+                            }
+                        }
+                    }
+                }
+                zis.closeEntry();
+            }
+
+            if (jsonContent == null || jsonContent.trim().isEmpty()) {
+                return new BackupBundle();
+            }
+
+            BackupBundle bundle = parseBackupBundleFromJsonString(jsonContent);
+            for (RecipeEntity recipe : bundle.recipes) {
+                String thumb = recipe.getThumbnailUrl();
+                if (thumb != null) {
+                    String normalizedThumb = thumb.replace('\\', '/');
+                    String restoredUri = restoredPhotoUris.get(normalizedThumb);
+                    if (restoredUri != null) {
+                        recipe.setThumbnailUrl(restoredUri);
+                    }
+                }
+            }
+            return bundle;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new BackupBundle();
+        }
+    }
+
+    static boolean isSafeSingleFilename(String name) {
+        return name != null
+                && !name.isEmpty()
+                && !name.contains("/")
+                && !name.contains("\\")
+                && !name.contains("..")
+                && !".".equals(name);
+    }
+
+    private static String readUtf8Bounded(InputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        long total = 0L;
+        int read;
+        while ((read = in.read(buf)) != -1) {
+            total += read;
+            if (total > MAX_ZIP_JSON_BYTES) {
+                throw new IOException("ZIP JSON entry exceeds maximum allowed size");
+            }
+            out.write(buf, 0, read);
+        }
+        return out.toString(StandardCharsets.UTF_8.name());
+    }
+
+    private static boolean writeStreamBounded(InputStream in, File destFile) throws IOException {
+        long total = 0L;
+        boolean exceeded = false;
+        try (FileOutputStream fos = new FileOutputStream(destFile)) {
+            byte[] buf = new byte[16 * 1024];
+            int read;
+            while ((read = in.read(buf)) != -1) {
+                total += read;
+                if (total > MAX_ZIP_PHOTO_BYTES) {
+                    exceeded = true;
+                    break;
+                }
+                fos.write(buf, 0, read);
+            }
+            fos.flush();
+        }
+        if (exceeded || total == 0L) {
+            if (destFile.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                destFile.delete();
+            }
+            return false;
+        }
+        return true;
+    }
+
+    private static String toFileUriString(File file) {
+        String abs = file.getAbsolutePath().replace('\\', '/');
+        if (abs.startsWith("/")) {
+            return "file://" + abs;
+        }
+        return "file:///" + abs;
+    }
+
     public static String serializeRecipesToJsonString(List<RecipeEntity> recipes) throws JSONException {
         BackupBundle bundle = new BackupBundle();
         if (recipes != null) bundle.recipes.addAll(recipes);
@@ -80,9 +300,17 @@ public class BackupHelper {
     }
 
     public static String serializeBackupBundleToJsonString(BackupBundle bundle) throws JSONException {
+        return serializeBackupBundleToJsonString(bundle, null);
+    }
+
+    private static String serializeBackupBundleToJsonString(
+            BackupBundle bundle,
+            Map<Integer, String> thumbnailOverrides
+    ) throws JSONException {
         JSONArray recipesArray = new JSONArray();
         if (bundle != null) {
-            for (RecipeEntity recipe : bundle.recipes) {
+            for (int i = 0; i < bundle.recipes.size(); i++) {
+                RecipeEntity recipe = bundle.recipes.get(i);
                 JSONObject obj = new JSONObject();
                 obj.put("name", nonNull(recipe.getName()));
                 obj.put("chef", nonNull(recipe.getChef()));
@@ -103,7 +331,10 @@ public class BackupHelper {
                 obj.put("isFavorite", recipe.isFavorite());
                 obj.put("videoPath", nonNull(recipe.getVideoPath()));
                 obj.put("videoSource", nonNull(recipe.getVideoSource()));
-                obj.put("thumbnailUrl", nonNull(recipe.getThumbnailUrl()));
+                String thumb = (thumbnailOverrides != null && thumbnailOverrides.containsKey(i))
+                        ? thumbnailOverrides.get(i)
+                        : recipe.getThumbnailUrl();
+                obj.put("thumbnailUrl", nonNull(thumb));
                 obj.put("videoPlaybackPosition", recipe.getVideoPlaybackPosition());
                 recipesArray.put(obj);
             }

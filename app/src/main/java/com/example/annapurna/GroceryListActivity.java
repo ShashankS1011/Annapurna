@@ -20,6 +20,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -66,6 +67,31 @@ public class GroceryListActivity extends BaseActivity {
             }
         });
         binding.rvGroceryList.setAdapter(groceryAdapter);
+
+        new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(
+                0,
+                ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT
+        ) {
+            @Override
+            public boolean onMove(
+                    @NonNull RecyclerView recyclerView,
+                    @NonNull RecyclerView.ViewHolder viewHolder,
+                    @NonNull RecyclerView.ViewHolder target
+            ) {
+                return false;
+            }
+
+            @Override
+            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
+                int pos = viewHolder.getBindingAdapterPosition();
+                if (pos != RecyclerView.NO_POSITION) {
+                    List<GroceryItemEntity> items = groceryAdapter.getCurrentList();
+                    if (pos < items.size()) {
+                        deleteGroceryItemWithUndo(items.get(pos));
+                    }
+                }
+            }
+        }).attachToRecyclerView(binding.rvGroceryList);
 
         binding.btnAddGroceryItem.setOnClickListener(v -> addManualGroceryItem());
         binding.etAddGroceryItem.setOnEditorActionListener((v, actionId, event) -> {

@@ -26,8 +26,14 @@ public interface MealPlanDao {
     @Query("SELECT * FROM meal_plans WHERE dayOfWeek = :dayOfWeek AND mealType = :mealType LIMIT 1")
     MealPlanEntity getMealPlan(String dayOfWeek, String mealType);
 
+    @Query("SELECT * FROM meal_plans WHERE recipeId = :recipeId")
+    List<MealPlanEntity> getMealPlansByRecipeId(int recipeId);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insertOrUpdateMealPlan(MealPlanEntity mealPlan);
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    void insertMealPlans(List<MealPlanEntity> mealPlans);
 
     @Query("DELETE FROM meal_plans WHERE dayOfWeek = :dayOfWeek AND mealType = :mealType")
     void deleteMealPlan(String dayOfWeek, String mealType);

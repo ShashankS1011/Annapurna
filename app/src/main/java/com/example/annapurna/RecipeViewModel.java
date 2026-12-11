@@ -46,6 +46,21 @@ public class RecipeViewModel extends AndroidViewModel {
         repository.delete(recipe);
     }
 
+    public void deleteRecipeWithMealPlanSnapshot(
+            RecipeEntity recipe,
+            RecipeRepository.MealPlanSnapshotCallback callback
+    ) {
+        repository.deleteWithMealPlanSnapshot(recipe, callback);
+    }
+
+    public void restoreRecipeWithMealPlans(RecipeEntity recipe, List<MealPlanEntity> mealPlans) {
+        repository.restoreRecipeWithMealPlans(recipe, mealPlans);
+    }
+
+    public void cleanupOrphanedMedia() {
+        repository.cleanupOrphanedMedia();
+    }
+
     public void toggleFavorite(int recipeId, boolean currentFavoriteStatus) {
         repository.updateFavoriteStatus(recipeId, !currentFavoriteStatus);
     }

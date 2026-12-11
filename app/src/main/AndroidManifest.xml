@@ -4,6 +4,8 @@
     <!-- Network permissions for streaming YouTube / Instagram videos and importing recipe URLs -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Optional runtime notification permission for background cooking timer completion alerts -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".AnnapurnaApp"
@@ -90,6 +92,10 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_today_meals_info" />
         </receiver>
+
+        <receiver
+            android:name=".TimerAlertReceiver"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

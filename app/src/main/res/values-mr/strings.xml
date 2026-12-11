@@ -321,8 +321,8 @@
     <string name="settings_cooking_assistance">स्वयंपाक सहाय्य</string>
     <string name="settings_cooking_mode_label">कुकिंग मोड (स्क्रीन चालू ठेवा)</string>
     <string name="settings_backup_header">बॅकअप आणि पुनर्संचयित करा</string>
-    <string name="btn_export_json">संपूर्ण बॅकअप निर्यात करा (JSON)</string>
-    <string name="btn_import_json">बॅकअप आयात करा (JSON)</string>
+    <string name="btn_export_json">संपूर्ण बॅकअप निर्यात करा (ZIP / JSON)</string>
+    <string name="btn_import_json">बॅकअप आयात करा (ZIP / JSON)</string>
     <string name="btn_load_sample_recipes">नमुना प्रारंभिक पाककृती जोडा</string>
     <string name="action_delete_selected_recipes">निवडलेल्या पाककृती हटवा</string>
     <string name="section_about">माहिती</string>
@@ -394,4 +394,17 @@
     <string name="action_read_step">पायरी वाचा</string>
     <string name="action_exit">बाहेर पडा</string>
     <string name="cooking_mode_no_steps">या पाककृतीसाठी अद्याप सूचना जोडलेल्या नाहीत.</string>
+    <string name="action_ingredients">साहित्य</string>
+    <string name="cooking_ingredients_header_format">%1$s  •  %2$s</string>
+    <string name="cooking_ingredients_empty">या पाककृतीसाठी कोणतेही साहित्य नमूद केलेले नाही.</string>
+    <string name="dialog_export_format_title">बॅकअप स्वरूप निवडा</string>
+    <string name="option_export_zip">फोटोंसह पोर्टेबल ZIP (.zip)</string>
+    <string name="option_export_json">फक्त हलका डेटा (.json)</string>
+    <string name="action_duplicate">प्रत तयार करा</string>
+    <string name="duplicate_recipe_name_format">%1$s (प्रत)</string>
+    <string name="toast_recipe_duplicated">प्रत तयार केली: %1$s</string>
+    <string name="notification_channel_timer_name">स्वयंपाक टाइमर</string>
+    <string name="notification_channel_timer_desc">पाककृतीचा काउंटडाउन टाइमर पूर्ण झाल्यावर सूचना देते</string>
+    <string name="timer_notification_title">टाइमर पूर्ण झाला!</string>
+    <string name="timer_notification_body">%1$s स्वयंपाक टाइमर पूर्ण झाला.</string>
 </resources>

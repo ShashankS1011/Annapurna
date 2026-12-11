@@ -15,24 +15,18 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.webkit.MimeTypeMap;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.FileProvider;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
-import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+import com.example.annapurna.databinding.ActivityAddRecipeBinding;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.io.BufferedReader;
@@ -58,19 +52,7 @@ public class AddRecipeActivity extends BaseActivity {
             "Easy", "Medium", "Hard"
     };
 
-    // View References
-    private ImageView btnBack, imgVideoPreview;
-    private TextView txtAddRecipeTitle, txtPreviewBadge;
-    private MaterialAutoCompleteTextView editChefName;
-    private TextInputEditText editRecipeName, editPrepTime, editCookTime, editServings;
-    private TextInputEditText editIngredients, editInstructions;
-    private TextInputEditText editSecretTip, editOccasion, editNotes, editVideoUrl;
-    private TextInputEditText editCalories, editProtein, editCarbs, editFats;
-    private Spinner spinnerCategory, spinnerDifficulty;
-    private TextView txtDetectedSource, txtSelectedVideoPath;
-    private Button btnSelectVideo, btnSaveRecipe, btnImportWebUrl, btnClearVideo;
-    private ProgressBar progressImport;
-    private MaterialCardView cardVideoPicker, cardPreviewContainer;
+    private ActivityAddRecipeBinding binding;
 
     // Data State
     private RecipeViewModel recipeViewModel;
@@ -85,8 +67,43 @@ public class AddRecipeActivity extends BaseActivity {
     private String lastAutoImportedUrl = "";
     private boolean isPopulatingExistingRecipe = false;
     private volatile boolean isCopyingLocalVideo = false;
+    private volatile boolean isCopyingLocalPhoto = false;
     private int localVideoCopyGeneration = 0;
+    private int localPhotoCopyGeneration = 0;
     private static final long MAX_LOCAL_VIDEO_COPY_BYTES = 250L * 1024L * 1024L;
+    private static final long MAX_LOCAL_PHOTO_COPY_BYTES = 25L * 1024L * 1024L;
+
+    private final ActivityResultLauncher<Intent> photoPickerLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    Uri photoUri = result.getData().getData();
+                    if (photoUri != null) {
+                        boolean persistGranted = true;
+                        try {
+                            getContentResolver().takePersistableUriPermission(
+                                    photoUri,
+                                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            );
+                        } catch (SecurityException e) {
+                            persistGranted = false;
+                        }
+
+                        generatedThumbnailUrl = photoUri.toString();
+                        binding.txtSelectedPhotoPath.setText(R.string.saving_local_photo);
+                        binding.txtSelectedPhotoPath.setVisibility(View.VISIBLE);
+                        if (selectedVideoPath.isEmpty()) {
+                            binding.txtPreviewBadge.setText(R.string.media_badge_photo);
+                            binding.imgPreviewPlayIcon.setVisibility(View.GONE);
+                        } else {
+                            binding.imgPreviewPlayIcon.setVisibility(View.VISIBLE);
+                        }
+                        binding.cardPreviewContainer.setVisibility(View.VISIBLE);
+                        Glide.with(this).load(photoUri).into(binding.imgVideoPreview);
+
+                        persistLocalPhotoCopy(photoUri, persistGranted);
+                    }
+                }
+            });
 
     private final ActivityResultLauncher<Intent> videoPickerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -105,18 +122,20 @@ public class AddRecipeActivity extends BaseActivity {
 
                         selectedVideoPath = videoUri.toString();
                         currentVideoSource = LinkParserUtil.SOURCE_LOCAL;
-                        generatedThumbnailUrl = "";
-
-                        editVideoUrl.setText("");
-                        txtDetectedSource.setText(getString(R.string.source_local_video));
-                        txtSelectedVideoPath.setText(R.string.saving_local_video);
-                        txtSelectedVideoPath.setVisibility(View.VISIBLE);
-
-                        if (txtPreviewBadge != null) {
-                            txtPreviewBadge.setText(R.string.media_badge_local);
+                        if (!hasCustomLocalPhoto()) {
+                            generatedThumbnailUrl = "";
                         }
-                        cardPreviewContainer.setVisibility(View.VISIBLE);
-                        Glide.with(this).load(videoUri).into(imgVideoPreview);
+
+                        binding.editVideoUrl.setText("");
+                        binding.txtDetectedSource.setText(getString(R.string.source_local_video));
+                        binding.txtSelectedVideoPath.setText(R.string.saving_local_video);
+                        binding.txtSelectedVideoPath.setVisibility(View.VISIBLE);
+
+                        binding.txtPreviewBadge.setText(R.string.media_badge_local);
+                        binding.imgPreviewPlayIcon.setVisibility(View.VISIBLE);
+                        binding.cardPreviewContainer.setVisibility(View.VISIBLE);
+                        Glide.with(this).load(hasCustomLocalPhoto() ? Uri.parse(generatedThumbnailUrl) : videoUri)
+                                .into(binding.imgVideoPreview);
 
                         persistLocalVideoCopy(videoUri, persistGranted);
                     }
@@ -126,12 +145,13 @@ public class AddRecipeActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_add_recipe);
+        binding = ActivityAddRecipeBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        initViews();
+        setupImportButton();
         setupCategorySpinner();
         setupDifficultySpinner();
-        setupVideoInputListeners();
+        setupMediaInputListeners();
 
         recipeViewModel = new ViewModelProvider(this).get(RecipeViewModel.class);
         setupChefSuggestions();
@@ -144,15 +164,11 @@ public class AddRecipeActivity extends BaseActivity {
         }
 
         if (recipeId != -1) {
-            if (txtAddRecipeTitle != null) {
-                txtAddRecipeTitle.setText(R.string.title_edit_recipe);
-            }
-            btnSaveRecipe.setText(R.string.action_update_recipe);
+            binding.txtAddRecipeTitle.setText(R.string.title_edit_recipe);
+            binding.btnSaveRecipe.setText(R.string.action_update_recipe);
             loadExistingRecipe(recipeId);
         } else {
-            if (editServings != null) {
-                editServings.setText(String.valueOf(RecipeScalerUtil.DEFAULT_BASE_SERVINGS));
-            }
+            binding.editServings.setText(String.valueOf(RecipeScalerUtil.DEFAULT_BASE_SERVINGS));
             handleIncomingSharedText(getIntent());
             initialSnapshot = captureFormSnapshot();
         }
@@ -163,8 +179,8 @@ public class AddRecipeActivity extends BaseActivity {
                 attemptExitWithUnsavedCheck();
             }
         });
-        btnBack.setOnClickListener(v -> attemptExitWithUnsavedCheck());
-        btnSaveRecipe.setOnClickListener(v -> saveRecipe());
+        binding.btnBack.setOnClickListener(v -> attemptExitWithUnsavedCheck());
+        binding.btnSaveRecipe.setOnClickListener(v -> saveRecipe());
     }
 
     @Override
@@ -174,19 +190,30 @@ public class AddRecipeActivity extends BaseActivity {
         handleIncomingSharedText(intent);
     }
 
-    private void setupVideoInputListeners() {
-        View.OnClickListener pickVideoListener = v -> {
+    private boolean hasCustomLocalPhoto() {
+        return generatedThumbnailUrl != null
+                && (generatedThumbnailUrl.startsWith("file://") || generatedThumbnailUrl.startsWith("content://"));
+    }
+
+    private void setupMediaInputListeners() {
+        binding.btnSelectPhoto.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("image/*");
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+            photoPickerLauncher.launch(intent);
+        });
+
+        binding.btnSelectVideo.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
             intent.setType("video/*");
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
             videoPickerLauncher.launch(intent);
-        };
-        btnSelectVideo.setOnClickListener(pickVideoListener);
-        cardVideoPicker.setOnClickListener(pickVideoListener);
+        });
 
         // Attach watcher BEFORE handleIncomingSharedText/loadExistingRecipe so shared links sync immediately
-        editVideoUrl.addTextChangedListener(new TextWatcher() {
+        binding.editVideoUrl.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 processEnteredUrl(s != null ? s.toString() : "");
@@ -194,12 +221,8 @@ public class AddRecipeActivity extends BaseActivity {
             @Override public void afterTextChanged(Editable s) {}
         });
 
-        if (btnClearVideo != null) {
-            btnClearVideo.setOnClickListener(v -> clearAttachedMedia());
-        }
-        if (cardPreviewContainer != null) {
-            cardPreviewContainer.setOnClickListener(v -> previewSelectedMedia());
-        }
+        binding.btnClearVideo.setOnClickListener(v -> clearAttachedMedia());
+        binding.cardPreviewContainer.setOnClickListener(v -> previewSelectedMedia());
     }
 
     private void previewSelectedMedia() {
@@ -228,26 +251,63 @@ public class AddRecipeActivity extends BaseActivity {
         }
     }
 
+    private void persistLocalPhotoCopy(Uri sourceUri, boolean persistGranted) {
+        final int copyGen = ++localPhotoCopyGeneration;
+        isCopyingLocalPhoto = true;
+        ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
+            String resolvedPath = null;
+            try {
+                long declaredSize = queryOpenableSize(sourceUri);
+                if (declaredSize <= MAX_LOCAL_PHOTO_COPY_BYTES) {
+                    String mimeType = getContentResolver().getType(sourceUri);
+                    String ext = mimeType != null
+                            ? MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
+                            : null;
+                    String safeExt = (ext != null && !ext.isEmpty()) ? "." + ext : ".jpg";
+
+                    File dir = new File(getFilesDir(), "recipe_photos");
+                    if (dir.exists() || dir.mkdirs()) {
+                        File destFile = new File(dir, "photo_" + System.currentTimeMillis() + safeExt);
+                        if (copyUriToFile(sourceUri, destFile, MAX_LOCAL_PHOTO_COPY_BYTES)) {
+                            resolvedPath = Uri.fromFile(destFile).toString();
+                        }
+                    }
+                }
+            } catch (Exception ignored) {
+            }
+
+            final String finalCopiedUri = resolvedPath;
+            runOnUiThread(() -> {
+                if (copyGen != localPhotoCopyGeneration) return;
+                isCopyingLocalPhoto = false;
+                if (isFinishing() || isDestroyed()) return;
+                if (finalCopiedUri != null) {
+                    generatedThumbnailUrl = finalCopiedUri;
+                    binding.txtSelectedPhotoPath.setText(R.string.label_photo_attached);
+                    binding.txtSelectedPhotoPath.setVisibility(View.VISIBLE);
+                    Toast.makeText(this, R.string.toast_photo_saved_ready, Toast.LENGTH_SHORT).show();
+                } else if (persistGranted) {
+                    binding.txtSelectedPhotoPath.setText(R.string.label_photo_attached);
+                    binding.txtSelectedPhotoPath.setVisibility(View.VISIBLE);
+                } else {
+                    generatedThumbnailUrl = "";
+                    binding.txtSelectedPhotoPath.setVisibility(View.GONE);
+                    if (selectedVideoPath.isEmpty()) {
+                        binding.cardPreviewContainer.setVisibility(View.GONE);
+                    }
+                    Toast.makeText(this, R.string.toast_local_photo_access_error, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
+    }
+
     private void persistLocalVideoCopy(Uri sourceUri, boolean persistGranted) {
         final int copyGen = ++localVideoCopyGeneration;
         isCopyingLocalVideo = true;
         ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
             String resolvedPath = null;
             try {
-                long declaredSize = -1L;
-                try (Cursor cursor = getContentResolver().query(
-                        sourceUri,
-                        new String[]{OpenableColumns.SIZE},
-                        null, null, null)) {
-                    if (cursor != null && cursor.moveToFirst()) {
-                        int sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE);
-                        if (sizeIdx >= 0 && !cursor.isNull(sizeIdx)) {
-                            declaredSize = cursor.getLong(sizeIdx);
-                        }
-                    }
-                } catch (Exception ignored) {
-                }
-
+                long declaredSize = queryOpenableSize(sourceUri);
                 if (declaredSize <= MAX_LOCAL_VIDEO_COPY_BYTES) {
                     String mimeType = getContentResolver().getType(sourceUri);
                     String ext = mimeType != null
@@ -258,30 +318,7 @@ public class AddRecipeActivity extends BaseActivity {
                     File dir = new File(getFilesDir(), "recipe_videos");
                     if (dir.exists() || dir.mkdirs()) {
                         File destFile = new File(dir, "vid_" + System.currentTimeMillis() + safeExt);
-                        long copied = 0L;
-                        boolean exceededCap = false;
-                        try (InputStream in = getContentResolver().openInputStream(sourceUri);
-                             FileOutputStream out = new FileOutputStream(destFile)) {
-                            if (in != null) {
-                                byte[] buf = new byte[16 * 1024];
-                                int read;
-                                while ((read = in.read(buf)) != -1) {
-                                    copied += read;
-                                    if (copied > MAX_LOCAL_VIDEO_COPY_BYTES) {
-                                        exceededCap = true;
-                                        break;
-                                    }
-                                    out.write(buf, 0, read);
-                                }
-                                out.flush();
-                            }
-                        }
-                        if (exceededCap || copied == 0L) {
-                            if (destFile.exists()) {
-                                //noinspection ResultOfMethodCallIgnored
-                                destFile.delete();
-                            }
-                        } else {
+                        if (copyUriToFile(sourceUri, destFile, MAX_LOCAL_VIDEO_COPY_BYTES)) {
                             resolvedPath = Uri.fromFile(destFile).toString();
                         }
                     }
@@ -297,14 +334,10 @@ public class AddRecipeActivity extends BaseActivity {
                 if (!LinkParserUtil.SOURCE_LOCAL.equals(currentVideoSource)) return;
                 if (finalCopiedUri != null) {
                     selectedVideoPath = finalCopiedUri;
-                    if (txtSelectedVideoPath != null) {
-                        txtSelectedVideoPath.setText(R.string.label_video_selected);
-                    }
+                    binding.txtSelectedVideoPath.setText(R.string.label_video_selected);
                     Toast.makeText(this, R.string.toast_video_saved_ready, Toast.LENGTH_SHORT).show();
                 } else if (persistGranted) {
-                    if (txtSelectedVideoPath != null) {
-                        txtSelectedVideoPath.setText(R.string.label_video_selected);
-                    }
+                    binding.txtSelectedVideoPath.setText(R.string.label_video_selected);
                 } else {
                     clearAttachedMedia();
                     Toast.makeText(this, R.string.toast_local_video_access_error, Toast.LENGTH_SHORT).show();
@@ -313,9 +346,56 @@ public class AddRecipeActivity extends BaseActivity {
         });
     }
 
+    private long queryOpenableSize(Uri sourceUri) {
+        try (Cursor cursor = getContentResolver().query(
+                sourceUri,
+                new String[]{OpenableColumns.SIZE},
+                null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE);
+                if (sizeIdx >= 0 && !cursor.isNull(sizeIdx)) {
+                    return cursor.getLong(sizeIdx);
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return -1L;
+    }
+
+    private boolean copyUriToFile(Uri sourceUri, File destFile, long maxBytes) throws Exception {
+        long copied = 0L;
+        boolean exceededCap = false;
+        try (InputStream in = getContentResolver().openInputStream(sourceUri);
+             FileOutputStream out = new FileOutputStream(destFile)) {
+            if (in != null) {
+                byte[] buf = new byte[16 * 1024];
+                int read;
+                while ((read = in.read(buf)) != -1) {
+                    copied += read;
+                    if (copied > maxBytes) {
+                        exceededCap = true;
+                        break;
+                    }
+                    out.write(buf, 0, read);
+                }
+                out.flush();
+            }
+        }
+        if (exceededCap || copied == 0L) {
+            if (destFile.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                destFile.delete();
+            }
+            return false;
+        }
+        return true;
+    }
+
     private void clearAttachedMedia() {
         localVideoCopyGeneration++;
+        localPhotoCopyGeneration++;
         isCopyingLocalVideo = false;
+        isCopyingLocalPhoto = false;
         if (pendingAutoImportRunnable != null) {
             autoImportHandler.removeCallbacks(pendingAutoImportRunnable);
             pendingAutoImportRunnable = null;
@@ -324,66 +404,26 @@ public class AddRecipeActivity extends BaseActivity {
         selectedVideoPath = "";
         currentVideoSource = LinkParserUtil.SOURCE_LOCAL;
         generatedThumbnailUrl = "";
-        if (editVideoUrl != null) editVideoUrl.setText("");
-        if (txtDetectedSource != null) txtDetectedSource.setText("");
-        if (txtSelectedVideoPath != null) txtSelectedVideoPath.setVisibility(View.GONE);
-        if (imgVideoPreview != null) {
-            Glide.with(this).clear(imgVideoPreview);
-            imgVideoPreview.setImageDrawable(null);
-        }
-        if (cardPreviewContainer != null) cardPreviewContainer.setVisibility(View.GONE);
+        binding.editVideoUrl.setText("");
+        binding.txtDetectedSource.setText("");
+        binding.txtSelectedVideoPath.setVisibility(View.GONE);
+        binding.txtSelectedPhotoPath.setVisibility(View.GONE);
+        Glide.with(this).clear(binding.imgVideoPreview);
+        binding.imgVideoPreview.setImageDrawable(null);
+        binding.cardPreviewContainer.setVisibility(View.GONE);
     }
 
-    private void initViews() {
-        btnBack = findViewById(R.id.btnBack);
-        txtAddRecipeTitle = findViewById(R.id.txtAddRecipeTitle);
-        editRecipeName = findViewById(R.id.editRecipeName);
-        editChefName = findViewById(R.id.editChefName);
-        spinnerCategory = findViewById(R.id.spinnerCategory);
-        spinnerDifficulty = findViewById(R.id.spinnerDifficulty);
-        editPrepTime = findViewById(R.id.editPrepTime);
-        editCookTime = findViewById(R.id.editCookTime);
-        editServings = findViewById(R.id.editServings);
-
-        editIngredients = findViewById(R.id.editIngredients);
-        editInstructions = findViewById(R.id.editInstructions);
-
-        editSecretTip = findViewById(R.id.editSecretTip);
-        editOccasion = findViewById(R.id.editOccasion);
-        editNotes = findViewById(R.id.editNotes);
-
-        editCalories = findViewById(R.id.editCalories);
-        editProtein = findViewById(R.id.editProtein);
-        editCarbs = findViewById(R.id.editCarbs);
-        editFats = findViewById(R.id.editFats);
-
-        editVideoUrl = findViewById(R.id.editVideoUrl);
-        txtDetectedSource = findViewById(R.id.txtDetectedSource);
-        cardVideoPicker = findViewById(R.id.cardVideoPicker);
-        btnSelectVideo = findViewById(R.id.btnSelectVideo);
-        txtSelectedVideoPath = findViewById(R.id.txtSelectedVideoPath);
-
-        cardPreviewContainer = findViewById(R.id.cardPreviewContainer);
-        imgVideoPreview = findViewById(R.id.imgVideoPreview);
-        txtPreviewBadge = findViewById(R.id.txtPreviewBadge);
-        btnClearVideo = findViewById(R.id.btnClearVideo);
-
-        btnSaveRecipe = findViewById(R.id.btnSaveRecipe);
-        btnImportWebUrl = findViewById(R.id.btnImportWebUrl);
-        progressImport = findViewById(R.id.progressImport);
-
-        if (btnImportWebUrl != null) {
-            btnImportWebUrl.setOnClickListener(v -> {
-                if (pendingAutoImportRunnable != null) {
-                    autoImportHandler.removeCallbacks(pendingAutoImportRunnable);
-                    pendingAutoImportRunnable = null;
-                }
-                String urlText = editVideoUrl != null && editVideoUrl.getText() != null
-                        ? editVideoUrl.getText().toString()
-                        : "";
-                importRecipeFromWebUrl(urlText, false);
-            });
-        }
+    private void setupImportButton() {
+        binding.btnImportWebUrl.setOnClickListener(v -> {
+            if (pendingAutoImportRunnable != null) {
+                autoImportHandler.removeCallbacks(pendingAutoImportRunnable);
+                pendingAutoImportRunnable = null;
+            }
+            String urlText = binding.editVideoUrl.getText() != null
+                    ? binding.editVideoUrl.getText().toString()
+                    : "";
+            importRecipeFromWebUrl(urlText, false);
+        });
     }
 
     private void setupCategorySpinner() {
@@ -397,46 +437,43 @@ public class AddRecipeActivity extends BaseActivity {
                 getString(R.string.cat_general)
         };
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, localizedCategories);
-        spinnerCategory.setAdapter(adapter);
+        binding.spinnerCategory.setAdapter(adapter);
     }
 
     private void setupDifficultySpinner() {
-        if (spinnerDifficulty == null) return;
         String[] localizedLevels = new String[]{
                 getString(R.string.diff_easy),
                 getString(R.string.diff_medium),
                 getString(R.string.diff_hard)
         };
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, localizedLevels);
-        spinnerDifficulty.setAdapter(adapter);
+        binding.spinnerDifficulty.setAdapter(adapter);
     }
 
     private void loadExistingRecipe(int id) {
         recipeViewModel.getRecipeById(id).observe(this, recipe -> {
             if (recipe != null && existingRecipe == null) {
                 existingRecipe = recipe;
-                editRecipeName.setText(recipe.getName());
-                editChefName.setText(recipe.getChef());
-                editSecretTip.setText(recipe.getSecretTip());
-                editOccasion.setText(recipe.getOccasion());
-                editNotes.setText(recipe.getCookingNotes());
+                binding.editRecipeName.setText(recipe.getName());
+                binding.editChefName.setText(recipe.getChef());
+                binding.editSecretTip.setText(recipe.getSecretTip());
+                binding.editOccasion.setText(recipe.getOccasion());
+                binding.editNotes.setText(recipe.getCookingNotes());
 
-                if (editIngredients != null) editIngredients.setText(recipe.getIngredients());
-                if (editInstructions != null) editInstructions.setText(recipe.getInstructions());
-                if (editPrepTime != null && recipe.getPrepTimeMinutes() > 0) {
-                    editPrepTime.setText(String.valueOf(recipe.getPrepTimeMinutes()));
+                binding.editIngredients.setText(recipe.getIngredients());
+                binding.editInstructions.setText(recipe.getInstructions());
+                if (recipe.getPrepTimeMinutes() > 0) {
+                    binding.editPrepTime.setText(String.valueOf(recipe.getPrepTimeMinutes()));
                 }
-                if (editCookTime != null && recipe.getCookTimeMinutes() > 0) {
-                    editCookTime.setText(String.valueOf(recipe.getCookTimeMinutes()));
+                if (recipe.getCookTimeMinutes() > 0) {
+                    binding.editCookTime.setText(String.valueOf(recipe.getCookTimeMinutes()));
                 }
-                if (editServings != null) {
-                    editServings.setText(String.valueOf(recipe.getServings()));
-                }
+                binding.editServings.setText(String.valueOf(recipe.getServings()));
 
-                if (editCalories != null) editCalories.setText(recipe.getCalories());
-                if (editProtein != null) editProtein.setText(recipe.getProtein());
-                if (editCarbs != null) editCarbs.setText(recipe.getCarbs());
-                if (editFats != null) editFats.setText(recipe.getFats());
+                binding.nutritionSection.editCalories.setText(recipe.getCalories());
+                binding.nutritionSection.editProtein.setText(recipe.getProtein());
+                binding.nutritionSection.editCarbs.setText(recipe.getCarbs());
+                binding.nutritionSection.editFats.setText(recipe.getFats());
 
                 selectCategorySpinnerByKey(normalizeCategoryForSpinner(recipe.getCategory()));
                 selectDifficultySpinnerByKey(recipe.getDifficulty());
@@ -448,20 +485,28 @@ public class AddRecipeActivity extends BaseActivity {
                             && !recipe.getVideoPath().startsWith("http")) {
                         selectedVideoPath = recipe.getVideoPath();
                         currentVideoSource = LinkParserUtil.SOURCE_LOCAL;
-                        txtDetectedSource.setText(getString(R.string.source_local_video));
-                        txtSelectedVideoPath.setText(R.string.label_video_selected);
-                        txtSelectedVideoPath.setVisibility(View.VISIBLE);
-                        if (txtPreviewBadge != null) {
-                            txtPreviewBadge.setText(R.string.media_badge_local);
-                        }
-                        cardPreviewContainer.setVisibility(View.VISIBLE);
-                        Glide.with(this).load(Uri.parse(selectedVideoPath)).into(imgVideoPreview);
+                        binding.txtDetectedSource.setText(getString(R.string.source_local_video));
+                        binding.txtSelectedVideoPath.setText(R.string.label_video_selected);
+                        binding.txtSelectedVideoPath.setVisibility(View.VISIBLE);
+                        binding.txtPreviewBadge.setText(R.string.media_badge_local);
+                        binding.imgPreviewPlayIcon.setVisibility(View.VISIBLE);
+                        binding.cardPreviewContainer.setVisibility(View.VISIBLE);
+                        Glide.with(this).load(Uri.parse(selectedVideoPath)).into(binding.imgVideoPreview);
                     } else {
                         isPopulatingExistingRecipe = true;
                         lastAutoImportedUrl = LinkParserUtil.normalizeWebUrl(recipe.getVideoPath());
-                        editVideoUrl.setText(recipe.getVideoPath());
+                        binding.editVideoUrl.setText(recipe.getVideoPath());
                         isPopulatingExistingRecipe = false;
                     }
+                } else if (!generatedThumbnailUrl.isEmpty()) {
+                    if (hasCustomLocalPhoto()) {
+                        binding.txtSelectedPhotoPath.setText(R.string.label_photo_attached);
+                        binding.txtSelectedPhotoPath.setVisibility(View.VISIBLE);
+                    }
+                    binding.txtPreviewBadge.setText(R.string.media_badge_photo);
+                    binding.imgPreviewPlayIcon.setVisibility(View.GONE);
+                    binding.cardPreviewContainer.setVisibility(View.VISIBLE);
+                    Glide.with(this).load(generatedThumbnailUrl).into(binding.imgVideoPreview);
                 }
                 initialSnapshot = captureFormSnapshot();
             }
@@ -469,7 +514,7 @@ public class AddRecipeActivity extends BaseActivity {
     }
 
     private void setupChefSuggestions() {
-        if (editChefName == null || recipeViewModel == null) return;
+        if (recipeViewModel == null) return;
         recipeViewModel.getUniqueChefs().observe(this, (List<String> chefs) -> {
             if (chefs == null || chefs.isEmpty()) return;
             ArrayAdapter<String> chefAdapter = new ArrayAdapter<>(
@@ -477,16 +522,16 @@ public class AddRecipeActivity extends BaseActivity {
                     android.R.layout.simple_dropdown_item_1line,
                     chefs
             );
-            editChefName.setAdapter(chefAdapter);
+            binding.editChefName.setAdapter(chefAdapter);
         });
     }
 
     private String captureFormSnapshot() {
-        return safeText(editRecipeName) + "|" + safeText(editChefName) + "|"
-                + safeText(editIngredients) + "|" + safeText(editInstructions) + "|"
-                + safeText(editSecretTip) + "|" + safeText(editOccasion) + "|"
-                + safeText(editNotes) + "|" + safeText(editVideoUrl) + "|"
-                + selectedVideoPath;
+        return safeText(binding.editRecipeName) + "|" + safeText(binding.editChefName) + "|"
+                + safeText(binding.editIngredients) + "|" + safeText(binding.editInstructions) + "|"
+                + safeText(binding.editSecretTip) + "|" + safeText(binding.editOccasion) + "|"
+                + safeText(binding.editNotes) + "|" + safeText(binding.editVideoUrl) + "|"
+                + selectedVideoPath + "|" + generatedThumbnailUrl;
     }
 
     private void attemptExitWithUnsavedCheck() {
@@ -495,7 +540,7 @@ public class AddRecipeActivity extends BaseActivity {
             finish();
             return;
         }
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_discard_title)
                 .setMessage(R.string.dialog_discard_message)
                 .setPositiveButton(R.string.action_discard, (d, w) -> finish())
@@ -506,17 +551,17 @@ public class AddRecipeActivity extends BaseActivity {
     private void selectCategorySpinnerByKey(String categoryKey) {
         for (int i = 0; i < CATEGORY_KEYS.length; i++) {
             if (CATEGORY_KEYS[i].equalsIgnoreCase(categoryKey)) {
-                spinnerCategory.setSelection(i);
+                binding.spinnerCategory.setSelection(i);
                 return;
             }
         }
     }
 
     private void selectDifficultySpinnerByKey(String difficultyKey) {
-        if (spinnerDifficulty == null || difficultyKey == null) return;
+        if (difficultyKey == null) return;
         for (int i = 0; i < DIFFICULTY_KEYS.length; i++) {
             if (DIFFICULTY_KEYS[i].equalsIgnoreCase(difficultyKey)) {
-                spinnerDifficulty.setSelection(i);
+                binding.spinnerDifficulty.setSelection(i);
                 return;
             }
         }
@@ -536,10 +581,10 @@ public class AddRecipeActivity extends BaseActivity {
                 String extractedUrl = LinkParserUtil.normalizeWebUrl(sharedText);
                 if (extractedUrl.startsWith("https://") || extractedUrl.startsWith("http://")) {
                     lastAutoImportedUrl = extractedUrl;
-                    editVideoUrl.setText(extractedUrl);
+                    binding.editVideoUrl.setText(extractedUrl);
                     importRecipeFromWebUrl(extractedUrl, true);
                 } else {
-                    editVideoUrl.setText(extractedUrl);
+                    binding.editVideoUrl.setText(extractedUrl);
                 }
             }
         }
@@ -554,10 +599,19 @@ public class AddRecipeActivity extends BaseActivity {
             if (LinkParserUtil.SOURCE_LOCAL.equals(currentVideoSource)
                     && !selectedVideoPath.isEmpty()
                     && !selectedVideoPath.startsWith("http")) {
-                txtDetectedSource.setText(getString(R.string.source_local_video));
+                binding.txtDetectedSource.setText(getString(R.string.source_local_video));
+                binding.imgPreviewPlayIcon.setVisibility(View.VISIBLE);
+            } else if (hasCustomLocalPhoto()) {
+                binding.txtDetectedSource.setText("");
+                selectedVideoPath = "";
+                currentVideoSource = LinkParserUtil.SOURCE_LOCAL;
+                binding.txtPreviewBadge.setText(R.string.media_badge_photo);
+                binding.imgPreviewPlayIcon.setVisibility(View.GONE);
+                binding.cardPreviewContainer.setVisibility(View.VISIBLE);
+                Glide.with(this).load(generatedThumbnailUrl).into(binding.imgVideoPreview);
             } else {
-                txtDetectedSource.setText("");
-                cardPreviewContainer.setVisibility(View.GONE);
+                binding.txtDetectedSource.setText("");
+                binding.cardPreviewContainer.setVisibility(View.GONE);
                 selectedVideoPath = "";
                 generatedThumbnailUrl = "";
                 currentVideoSource = LinkParserUtil.SOURCE_LOCAL;
@@ -565,7 +619,7 @@ public class AddRecipeActivity extends BaseActivity {
             return;
         }
 
-        txtSelectedVideoPath.setVisibility(View.GONE);
+        binding.txtSelectedVideoPath.setVisibility(View.GONE);
 
         String cleanUrl = LinkParserUtil.normalizeWebUrl(rawText);
         String detectedSource = LinkParserUtil.detectSource(cleanUrl);
@@ -573,43 +627,46 @@ public class AddRecipeActivity extends BaseActivity {
 
         currentVideoSource = detectedSource;
         selectedVideoPath = cleanUrl;
-        if (!isPopulatingExistingRecipe && !cleanUrl.equals(previousVideoPath)) {
+        if (!isPopulatingExistingRecipe && !cleanUrl.equals(previousVideoPath) && !hasCustomLocalPhoto()) {
             generatedThumbnailUrl = "";
         }
 
         if (LinkParserUtil.SOURCE_YOUTUBE.equals(detectedSource)) {
-            txtDetectedSource.setText(getString(R.string.source_youtube_detected));
-            if (txtPreviewBadge != null) txtPreviewBadge.setText(R.string.media_badge_youtube);
+            binding.txtDetectedSource.setText(getString(R.string.source_youtube_detected));
+            binding.txtPreviewBadge.setText(R.string.media_badge_youtube);
+            binding.imgPreviewPlayIcon.setVisibility(View.VISIBLE);
             String ytId = LinkParserUtil.extractYouTubeId(cleanUrl);
             String thumb = LinkParserUtil.getYouTubeThumbnailUrl(ytId);
-            if (thumb != null) {
+            if (thumb != null && !hasCustomLocalPhoto()) {
                 generatedThumbnailUrl = thumb;
             }
-            cardPreviewContainer.setVisibility(View.VISIBLE);
+            binding.cardPreviewContainer.setVisibility(View.VISIBLE);
             if (generatedThumbnailUrl != null && !generatedThumbnailUrl.isEmpty()) {
-                Glide.with(this).load(generatedThumbnailUrl).into(imgVideoPreview);
+                Glide.with(this).load(generatedThumbnailUrl).into(binding.imgVideoPreview);
             } else {
-                Glide.with(this).clear(imgVideoPreview);
-                imgVideoPreview.setImageDrawable(null);
+                Glide.with(this).clear(binding.imgVideoPreview);
+                binding.imgVideoPreview.setImageDrawable(null);
             }
         } else if (LinkParserUtil.SOURCE_INSTAGRAM.equals(detectedSource)) {
-            txtDetectedSource.setText(getString(R.string.source_instagram_detected));
-            if (txtPreviewBadge != null) txtPreviewBadge.setText(R.string.media_badge_instagram);
-            cardPreviewContainer.setVisibility(View.VISIBLE);
+            binding.txtDetectedSource.setText(getString(R.string.source_instagram_detected));
+            binding.txtPreviewBadge.setText(R.string.media_badge_instagram);
+            binding.imgPreviewPlayIcon.setVisibility(View.VISIBLE);
+            binding.cardPreviewContainer.setVisibility(View.VISIBLE);
             if (generatedThumbnailUrl != null && !generatedThumbnailUrl.isEmpty()) {
-                Glide.with(this).load(generatedThumbnailUrl).into(imgVideoPreview);
+                Glide.with(this).load(generatedThumbnailUrl).into(binding.imgVideoPreview);
             } else {
-                Glide.with(this).clear(imgVideoPreview);
-                imgVideoPreview.setImageDrawable(null);
+                Glide.with(this).clear(binding.imgVideoPreview);
+                binding.imgVideoPreview.setImageDrawable(null);
             }
         } else {
-            txtDetectedSource.setText(getString(R.string.source_external_web));
-            if (txtPreviewBadge != null) txtPreviewBadge.setText(R.string.media_badge_web);
+            binding.txtDetectedSource.setText(getString(R.string.source_external_web));
+            binding.txtPreviewBadge.setText(R.string.media_badge_web);
+            binding.imgPreviewPlayIcon.setVisibility(View.VISIBLE);
             if (generatedThumbnailUrl != null && !generatedThumbnailUrl.isEmpty()) {
-                cardPreviewContainer.setVisibility(View.VISIBLE);
-                Glide.with(this).load(generatedThumbnailUrl).into(imgVideoPreview);
+                binding.cardPreviewContainer.setVisibility(View.VISIBLE);
+                Glide.with(this).load(generatedThumbnailUrl).into(binding.imgVideoPreview);
             } else {
-                cardPreviewContainer.setVisibility(View.GONE);
+                binding.cardPreviewContainer.setVisibility(View.GONE);
             }
         }
 
@@ -663,28 +720,32 @@ public class AddRecipeActivity extends BaseActivity {
             Toast.makeText(this, R.string.saving_local_video, Toast.LENGTH_SHORT).show();
             return;
         }
-        String name = safeText(editRecipeName);
-        String chef = safeText(editChefName);
-        int catIdx = spinnerCategory.getSelectedItemPosition();
+        if (isCopyingLocalPhoto) {
+            Toast.makeText(this, R.string.saving_local_photo, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String name = safeText(binding.editRecipeName);
+        String chef = safeText(binding.editChefName);
+        int catIdx = binding.spinnerCategory.getSelectedItemPosition();
         String category = (catIdx >= 0 && catIdx < CATEGORY_KEYS.length) ? CATEGORY_KEYS[catIdx] : "General";
 
-        int diffIdx = spinnerDifficulty != null ? spinnerDifficulty.getSelectedItemPosition() : 0;
+        int diffIdx = binding.spinnerDifficulty.getSelectedItemPosition();
         String difficulty = (diffIdx >= 0 && diffIdx < DIFFICULTY_KEYS.length) ? DIFFICULTY_KEYS[diffIdx] : "Easy";
 
         if (name.isEmpty()) {
-            editRecipeName.setError(getString(R.string.error_recipe_title_required));
-            editRecipeName.requestFocus();
+            binding.editRecipeName.setError(getString(R.string.error_recipe_title_required));
+            binding.editRecipeName.requestFocus();
             return;
         }
 
         if (chef.isEmpty()) {
-            editChefName.setError(getString(R.string.error_chef_required));
-            editChefName.requestFocus();
+            binding.editChefName.setError(getString(R.string.error_chef_required));
+            binding.editChefName.requestFocus();
             return;
         }
 
         // Always re-sync typed/shared URL right before persisting so links are never lost
-        String typedUrl = safeText(editVideoUrl);
+        String typedUrl = safeText(binding.editVideoUrl);
         if (!typedUrl.isEmpty()) {
             String normalizedUrl = LinkParserUtil.normalizeWebUrl(typedUrl);
             selectedVideoPath = normalizedUrl;
@@ -698,7 +759,7 @@ public class AddRecipeActivity extends BaseActivity {
             }
         }
 
-        int parsedServings = parseNonNegativeInt(editServings);
+        int parsedServings = parseNonNegativeInt(binding.editServings);
         if (parsedServings <= 0) {
             parsedServings = RecipeScalerUtil.DEFAULT_BASE_SERVINGS;
         }
@@ -708,21 +769,21 @@ public class AddRecipeActivity extends BaseActivity {
         recipe.setChef(chef);
         recipe.setCategory(category);
         recipe.setDifficulty(difficulty);
-        recipe.setPrepTimeMinutes(parseNonNegativeInt(editPrepTime));
-        recipe.setCookTimeMinutes(parseNonNegativeInt(editCookTime));
+        recipe.setPrepTimeMinutes(parseNonNegativeInt(binding.editPrepTime));
+        recipe.setCookTimeMinutes(parseNonNegativeInt(binding.editCookTime));
         recipe.setServings(parsedServings);
 
-        recipe.setIngredients(safeText(editIngredients));
-        recipe.setInstructions(safeText(editInstructions));
+        recipe.setIngredients(safeText(binding.editIngredients));
+        recipe.setInstructions(safeText(binding.editInstructions));
 
-        recipe.setSecretTip(safeText(editSecretTip));
-        recipe.setOccasion(safeText(editOccasion));
-        recipe.setCookingNotes(safeText(editNotes));
+        recipe.setSecretTip(safeText(binding.editSecretTip));
+        recipe.setOccasion(safeText(binding.editOccasion));
+        recipe.setCookingNotes(safeText(binding.editNotes));
 
-        recipe.setCalories(safeText(editCalories));
-        recipe.setProtein(safeText(editProtein));
-        recipe.setCarbs(safeText(editCarbs));
-        recipe.setFats(safeText(editFats));
+        recipe.setCalories(safeText(binding.nutritionSection.editCalories));
+        recipe.setProtein(safeText(binding.nutritionSection.editProtein));
+        recipe.setCarbs(safeText(binding.nutritionSection.editCarbs));
+        recipe.setFats(safeText(binding.nutritionSection.editFats));
 
         recipe.setVideoPath(selectedVideoPath);
         recipe.setVideoSource(currentVideoSource);
@@ -740,13 +801,9 @@ public class AddRecipeActivity extends BaseActivity {
     }
 
     private void setImportingUi(boolean importing) {
-        if (progressImport != null) {
-            progressImport.setVisibility(importing ? View.VISIBLE : View.GONE);
-        }
-        if (btnImportWebUrl != null) {
-            btnImportWebUrl.setEnabled(!importing);
-            btnImportWebUrl.setText(importing ? R.string.action_importing_recipe : R.string.action_import_web_recipe);
-        }
+        binding.progressImport.setVisibility(importing ? View.VISIBLE : View.GONE);
+        binding.btnImportWebUrl.setEnabled(!importing);
+        binding.btnImportWebUrl.setText(importing ? R.string.action_importing_recipe : R.string.action_import_web_recipe);
     }
 
     private String fetchUrlBody(String targetUrl, int maxChars, String customUserAgent) throws Exception {
@@ -875,50 +932,51 @@ public class AddRecipeActivity extends BaseActivity {
                         return;
                     }
 
-                    if (!finalParsed.name.isEmpty() && editRecipeName != null
-                            && (!isAutoTrigger || safeText(editRecipeName).isEmpty())) {
-                        editRecipeName.setText(finalParsed.name);
+                    if (!finalParsed.name.isEmpty()
+                            && (!isAutoTrigger || safeText(binding.editRecipeName).isEmpty())) {
+                        binding.editRecipeName.setText(finalParsed.name);
                     }
-                    if (!finalParsed.chef.isEmpty() && editChefName != null
-                            && (!isAutoTrigger || safeText(editChefName).isEmpty())) {
-                        editChefName.setText(finalParsed.chef);
+                    if (!finalParsed.chef.isEmpty()
+                            && (!isAutoTrigger || safeText(binding.editChefName).isEmpty())) {
+                        binding.editChefName.setText(finalParsed.chef);
                     }
                     if (!finalParsed.category.isEmpty()) {
                         selectCategorySpinnerByKey(WebRecipeParserUtil.mapWebCategoryToAppCategory(finalParsed.category));
                     }
-                    if (finalParsed.prepTimeMinutes > 0 && editPrepTime != null
-                            && (!isAutoTrigger || safeText(editPrepTime).isEmpty())) {
-                        editPrepTime.setText(String.valueOf(finalParsed.prepTimeMinutes));
+                    if (finalParsed.prepTimeMinutes > 0
+                            && (!isAutoTrigger || safeText(binding.editPrepTime).isEmpty())) {
+                        binding.editPrepTime.setText(String.valueOf(finalParsed.prepTimeMinutes));
                     }
-                    if (finalParsed.cookTimeMinutes > 0 && editCookTime != null
-                            && (!isAutoTrigger || safeText(editCookTime).isEmpty())) {
-                        editCookTime.setText(String.valueOf(finalParsed.cookTimeMinutes));
+                    if (finalParsed.cookTimeMinutes > 0
+                            && (!isAutoTrigger || safeText(binding.editCookTime).isEmpty())) {
+                        binding.editCookTime.setText(String.valueOf(finalParsed.cookTimeMinutes));
                     }
-                    if (finalParsed.servings > 0 && editServings != null
-                            && (!isAutoTrigger || safeText(editServings).isEmpty()
-                            || safeText(editServings).equals(String.valueOf(RecipeScalerUtil.DEFAULT_BASE_SERVINGS)))) {
-                        editServings.setText(String.valueOf(finalParsed.servings));
+                    if (finalParsed.servings > 0
+                            && (!isAutoTrigger || safeText(binding.editServings).isEmpty()
+                            || safeText(binding.editServings).equals(String.valueOf(RecipeScalerUtil.DEFAULT_BASE_SERVINGS)))) {
+                        binding.editServings.setText(String.valueOf(finalParsed.servings));
                     }
-                    if (!finalParsed.ingredients.isEmpty() && editIngredients != null
-                            && (!isAutoTrigger || safeText(editIngredients).isEmpty())) {
-                        editIngredients.setText(finalParsed.ingredients);
+                    if (!finalParsed.ingredients.isEmpty()
+                            && (!isAutoTrigger || safeText(binding.editIngredients).isEmpty())) {
+                        binding.editIngredients.setText(finalParsed.ingredients);
                     }
-                    if (!finalParsed.instructions.isEmpty() && editInstructions != null
-                            && (!isAutoTrigger || safeText(editInstructions).isEmpty())) {
-                        editInstructions.setText(finalParsed.instructions);
+                    if (!finalParsed.instructions.isEmpty()
+                            && (!isAutoTrigger || safeText(binding.editInstructions).isEmpty())) {
+                        binding.editInstructions.setText(finalParsed.instructions);
                     }
-                    if (!finalParsed.notes.isEmpty() && editNotes != null
-                            && (!isAutoTrigger || safeText(editNotes).isEmpty())) {
-                        editNotes.setText(finalParsed.notes);
+                    if (!finalParsed.notes.isEmpty()
+                            && (!isAutoTrigger || safeText(binding.editNotes).isEmpty())) {
+                        binding.editNotes.setText(finalParsed.notes);
                     }
-                    if (!finalParsed.calories.isEmpty() && editCalories != null) editCalories.setText(finalParsed.calories);
-                    if (!finalParsed.protein.isEmpty() && editProtein != null) editProtein.setText(finalParsed.protein);
-                    if (!finalParsed.carbs.isEmpty() && editCarbs != null) editCarbs.setText(finalParsed.carbs);
-                    if (!finalParsed.fats.isEmpty() && editFats != null) editFats.setText(finalParsed.fats);
-                    if (!finalParsed.thumbnailUrl.isEmpty()) {
+                    if (!finalParsed.calories.isEmpty()) binding.nutritionSection.editCalories.setText(finalParsed.calories);
+                    if (!finalParsed.protein.isEmpty()) binding.nutritionSection.editProtein.setText(finalParsed.protein);
+                    if (!finalParsed.carbs.isEmpty()) binding.nutritionSection.editCarbs.setText(finalParsed.carbs);
+                    if (!finalParsed.fats.isEmpty()) binding.nutritionSection.editFats.setText(finalParsed.fats);
+                    if (!finalParsed.thumbnailUrl.isEmpty() && !hasCustomLocalPhoto()) {
                         generatedThumbnailUrl = finalParsed.thumbnailUrl;
-                        cardPreviewContainer.setVisibility(View.VISIBLE);
-                        Glide.with(this).load(generatedThumbnailUrl).into(imgVideoPreview);
+                        binding.imgPreviewPlayIcon.setVisibility(View.VISIBLE);
+                        binding.cardPreviewContainer.setVisibility(View.VISIBLE);
+                        Glide.with(this).load(generatedThumbnailUrl).into(binding.imgVideoPreview);
                     }
 
                     int toastRes = LinkParserUtil.SOURCE_YOUTUBE.equals(source)

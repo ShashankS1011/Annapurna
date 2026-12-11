@@ -6,16 +6,14 @@ package com.example.annapurna;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.widget.ImageView;
 import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
 
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.materialswitch.MaterialSwitch;
+import com.example.annapurna.databinding.ActivitySettingsBinding;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -45,21 +43,15 @@ public class SettingsActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_settings);
+        ActivitySettingsBinding binding = ActivitySettingsBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         diskExecutor = ((AnnapurnaApp) getApplication()).getDiskIOExecutor();
 
-        ImageView btnBack = findViewById(R.id.btnBack);
-        rgAppearance = findViewById(R.id.rgAppearance);
-        rgThemes = findViewById(R.id.rgThemes);
-        MaterialSwitch switchCookingMode = findViewById(R.id.switchCookingMode);
-        MaterialButton btnExportJson = findViewById(R.id.btnExportJson);
-        MaterialButton btnImportJson = findViewById(R.id.btnImportJson);
-        MaterialButton btnLoadSamples = findViewById(R.id.btnLoadSamples);
-        MaterialButton btnClearData = findViewById(R.id.btnClearData);
-        MaterialButton btnAboutUs = findViewById(R.id.btnAboutUs);
+        rgAppearance = binding.rgAppearance;
+        rgThemes = binding.rgThemes;
 
-        btnBack.setOnClickListener(v -> finish());
+        binding.btnBack.setOnClickListener(v -> finish());
 
         setSelectedAppearanceRadio();
         if (rgAppearance != null) {
@@ -93,16 +85,16 @@ public class SettingsActivity extends BaseActivity {
             }
         });
 
-        switchCookingMode.setChecked(ThemeHelper.isCookingModeEnabled(this));
-        switchCookingMode.setOnCheckedChangeListener((btn, isChecked) ->
+        binding.switchCookingMode.setChecked(ThemeHelper.isCookingModeEnabled(this));
+        binding.switchCookingMode.setOnCheckedChangeListener((btn, isChecked) ->
                 ThemeHelper.setCookingModeEnabled(this, isChecked)
         );
 
-        btnExportJson.setOnClickListener(v -> createJsonLauncher.launch("Annapurna_Backup.json"));
-        btnImportJson.setOnClickListener(v -> openJsonLauncher.launch(new String[]{"application/json"}));
-        btnLoadSamples.setOnClickListener(v -> confirmLoadSampleRecipes());
-        btnClearData.setOnClickListener(v -> showSelectiveDeleteDialog());
-        btnAboutUs.setOnClickListener(v -> startActivity(new Intent(SettingsActivity.this, AboutActivity.class)));
+        binding.btnExportJson.setOnClickListener(v -> createJsonLauncher.launch("Annapurna_Backup.json"));
+        binding.btnImportJson.setOnClickListener(v -> openJsonLauncher.launch(new String[]{"application/json"}));
+        binding.btnLoadSamples.setOnClickListener(v -> confirmLoadSampleRecipes());
+        binding.btnClearData.setOnClickListener(v -> showSelectiveDeleteDialog());
+        binding.btnAboutUs.setOnClickListener(v -> startActivity(new Intent(SettingsActivity.this, AboutActivity.class)));
     }
 
     private void setSelectedAppearanceRadio() {
@@ -127,7 +119,7 @@ public class SettingsActivity extends BaseActivity {
     }
 
     private void confirmLoadSampleRecipes() {
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_load_samples_title)
                 .setMessage(R.string.dialog_load_samples_message)
                 .setPositiveButton(R.string.action_load_recipes, (dialog, which) -> loadSampleRecipes())
@@ -188,7 +180,7 @@ public class SettingsActivity extends BaseActivity {
 
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
-                new AlertDialog.Builder(this)
+                new MaterialAlertDialogBuilder(this)
                         .setTitle(R.string.dialog_delete_selected_title)
                         .setMultiChoiceItems(recipeTitles, checkedItems, (dialog, which, isChecked) ->
                                 checkedItems[which] = isChecked)

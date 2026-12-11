@@ -6,15 +6,14 @@ package com.example.annapurna;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
-
+import com.example.annapurna.databinding.ActivityMealPlannerBinding;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -32,25 +31,7 @@ public class MealPlannerActivity extends BaseActivity {
             "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
     };
 
-    private TextView tvSelectedDayHeader;
-    private TextView tvDailyNutritionSummary;
-
-    private TextView tvBreakfastRecipeName;
-    private MaterialButton btnPlanBreakfast;
-    private MaterialCardView cardBreakfast;
-
-    private TextView tvLunchRecipeName;
-    private MaterialButton btnPlanLunch;
-    private MaterialCardView cardLunch;
-
-    private TextView tvSnacksRecipeName;
-    private MaterialButton btnPlanSnacks;
-    private MaterialCardView cardSnacks;
-
-    private TextView tvDinnerRecipeName;
-    private MaterialButton btnPlanDinner;
-    private MaterialCardView cardDinner;
-
+    private ActivityMealPlannerBinding binding;
     private String currentDay = "Monday";
     private AppDatabase db;
     private ExecutorService diskExecutor;
@@ -59,57 +40,23 @@ public class MealPlannerActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_meal_planner);
+        binding = ActivityMealPlannerBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         db = AppDatabase.getInstance(getApplicationContext());
         diskExecutor = ((AnnapurnaApp) getApplication()).getDiskIOExecutor();
 
-        ImageView btnBack = findViewById(R.id.btnMealPlannerBack);
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
-        }
-
-        ChipGroup cgDaysOfWeek = findViewById(R.id.cgDaysOfWeek);
-        tvSelectedDayHeader = findViewById(R.id.tvSelectedDayHeader);
-
-        cardBreakfast = findViewById(R.id.cardBreakfast);
-        tvBreakfastRecipeName = findViewById(R.id.tvBreakfastRecipeName);
-        btnPlanBreakfast = findViewById(R.id.btnPlanBreakfast);
-
-        cardLunch = findViewById(R.id.cardLunch);
-        tvLunchRecipeName = findViewById(R.id.tvLunchRecipeName);
-        btnPlanLunch = findViewById(R.id.btnPlanLunch);
-
-        cardSnacks = findViewById(R.id.cardSnacks);
-        tvSnacksRecipeName = findViewById(R.id.tvSnacksRecipeName);
-        btnPlanSnacks = findViewById(R.id.btnPlanSnacks);
-
-        cardDinner = findViewById(R.id.cardDinner);
-        tvDinnerRecipeName = findViewById(R.id.tvDinnerRecipeName);
-        btnPlanDinner = findViewById(R.id.btnPlanDinner);
-
-        MaterialButton btnGenerateGroceryList = findViewById(R.id.btnGenerateGroceryList);
-        MaterialButton btnShareMealPlan = findViewById(R.id.btnShareMealPlan);
-        MaterialButton btnClearWeek = findViewById(R.id.btnClearWeek);
-        tvDailyNutritionSummary = findViewById(R.id.tvDailyNutritionSummary);
+        binding.btnMealPlannerBack.setOnClickListener(v -> finish());
 
         currentDay = getTodayCanonicalDay();
-        tvSelectedDayHeader.setText(getString(R.string.day_meal_schedule, localizeDay(currentDay)));
-        selectChipForDay(cgDaysOfWeek, currentDay);
-        setupDaySelector(cgDaysOfWeek);
+        binding.tvSelectedDayHeader.setText(getString(R.string.day_meal_schedule, localizeDay(currentDay)));
+        selectChipForDay(binding.cgDaysOfWeek, currentDay);
+        setupDaySelector(binding.cgDaysOfWeek);
         setupSlotListeners();
 
-        if (btnGenerateGroceryList != null) {
-            btnGenerateGroceryList.setOnClickListener(v -> generateGroceryListFromWeekPlan());
-        }
-
-        if (btnShareMealPlan != null) {
-            btnShareMealPlan.setOnClickListener(v -> shareWeeklyMealPlan());
-        }
-
-        if (btnClearWeek != null) {
-            btnClearWeek.setOnClickListener(v -> confirmClearWeek());
-        }
+        binding.btnGenerateGroceryList.setOnClickListener(v -> generateGroceryListFromWeekPlan());
+        binding.btnShareMealPlan.setOnClickListener(v -> shareWeeklyMealPlan());
+        binding.btnClearWeek.setOnClickListener(v -> confirmClearWeek());
     }
 
     private String getTodayCanonicalDay() {
@@ -162,33 +109,28 @@ public class MealPlannerActivity extends BaseActivity {
             else if (checkedId == R.id.chipSaturday) currentDay = "Saturday";
             else if (checkedId == R.id.chipSunday) currentDay = "Sunday";
 
-            tvSelectedDayHeader.setText(getString(R.string.day_meal_schedule, localizeDay(currentDay)));
+            binding.tvSelectedDayHeader.setText(getString(R.string.day_meal_schedule, localizeDay(currentDay)));
             loadMealPlansForDay(currentDay);
         });
     }
 
     private void setupSlotListeners() {
-        btnPlanBreakfast.setOnClickListener(v -> openRecipePickerDialog("Breakfast"));
-        btnPlanLunch.setOnClickListener(v -> openRecipePickerDialog("Lunch"));
-        btnPlanSnacks.setOnClickListener(v -> openRecipePickerDialog("Snacks"));
-        btnPlanDinner.setOnClickListener(v -> openRecipePickerDialog("Dinner"));
+        binding.btnPlanBreakfast.setOnClickListener(v -> openRecipePickerDialog("Breakfast"));
+        binding.btnPlanLunch.setOnClickListener(v -> openRecipePickerDialog("Lunch"));
+        binding.btnPlanSnacks.setOnClickListener(v -> openRecipePickerDialog("Snacks"));
+        binding.btnPlanDinner.setOnClickListener(v -> openRecipePickerDialog("Dinner"));
 
-        if (cardBreakfast != null) {
-            cardBreakfast.setOnClickListener(v -> openPlannedRecipe("Breakfast"));
-            cardBreakfast.setOnLongClickListener(v -> confirmClearSingleSlot("Breakfast"));
-        }
-        if (cardLunch != null) {
-            cardLunch.setOnClickListener(v -> openPlannedRecipe("Lunch"));
-            cardLunch.setOnLongClickListener(v -> confirmClearSingleSlot("Lunch"));
-        }
-        if (cardSnacks != null) {
-            cardSnacks.setOnClickListener(v -> openPlannedRecipe("Snacks"));
-            cardSnacks.setOnLongClickListener(v -> confirmClearSingleSlot("Snacks"));
-        }
-        if (cardDinner != null) {
-            cardDinner.setOnClickListener(v -> openPlannedRecipe("Dinner"));
-            cardDinner.setOnLongClickListener(v -> confirmClearSingleSlot("Dinner"));
-        }
+        binding.cardBreakfast.setOnClickListener(v -> openPlannedRecipe("Breakfast"));
+        binding.cardBreakfast.setOnLongClickListener(v -> confirmClearSingleSlot("Breakfast"));
+
+        binding.cardLunch.setOnClickListener(v -> openPlannedRecipe("Lunch"));
+        binding.cardLunch.setOnLongClickListener(v -> confirmClearSingleSlot("Lunch"));
+
+        binding.cardSnacks.setOnClickListener(v -> openPlannedRecipe("Snacks"));
+        binding.cardSnacks.setOnLongClickListener(v -> confirmClearSingleSlot("Snacks"));
+
+        binding.cardDinner.setOnClickListener(v -> openPlannedRecipe("Dinner"));
+        binding.cardDinner.setOnLongClickListener(v -> confirmClearSingleSlot("Dinner"));
     }
 
     private boolean confirmClearSingleSlot(String mealType) {
@@ -196,7 +138,7 @@ public class MealPlannerActivity extends BaseActivity {
         if (plan == null || plan.getRecipeId() <= 0) {
             return false;
         }
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.action_clear_meal_plan)
                 .setMessage(getString(R.string.dialog_clear_slot_message, localizeDay(currentDay), localizeMealType(mealType)))
                 .setPositiveButton(R.string.action_remove, (d, w) -> clearMealSlot(currentDay, mealType))
@@ -214,7 +156,7 @@ public class MealPlannerActivity extends BaseActivity {
                     Toast.makeText(this, R.string.toast_no_meals_planned_week, Toast.LENGTH_SHORT).show();
                     return;
                 }
-                new AlertDialog.Builder(this)
+                new MaterialAlertDialogBuilder(this)
                         .setTitle(R.string.dialog_clear_week_title)
                         .setMessage(R.string.dialog_clear_week_message)
                         .setPositiveButton(R.string.action_clear_week, (d, w) -> diskExecutor.execute(() -> {
@@ -274,14 +216,12 @@ public class MealPlannerActivity extends BaseActivity {
                 currentDayPlans.clear();
                 currentDayPlans.putAll(planMap);
 
-                updateSlotUI("Breakfast", tvBreakfastRecipeName, btnPlanBreakfast);
-                updateSlotUI("Lunch", tvLunchRecipeName, btnPlanLunch);
-                updateSlotUI("Snacks", tvSnacksRecipeName, btnPlanSnacks);
-                updateSlotUI("Dinner", tvDinnerRecipeName, btnPlanDinner);
+                updateSlotUI("Breakfast", binding.tvBreakfastRecipeName, binding.btnPlanBreakfast);
+                updateSlotUI("Lunch", binding.tvLunchRecipeName, binding.btnPlanLunch);
+                updateSlotUI("Snacks", binding.tvSnacksRecipeName, binding.btnPlanSnacks);
+                updateSlotUI("Dinner", binding.tvDinnerRecipeName, binding.btnPlanDinner);
 
-                if (tvDailyNutritionSummary != null) {
-                    tvDailyNutritionSummary.setText(summary);
-                }
+                binding.tvDailyNutritionSummary.setText(summary);
             });
         });
     }
@@ -326,7 +266,7 @@ public class MealPlannerActivity extends BaseActivity {
 
                 CharSequence[] items = recipeOptions.toArray(new CharSequence[0]);
 
-                new AlertDialog.Builder(this)
+                new MaterialAlertDialogBuilder(this)
                         .setTitle(getString(R.string.dialog_select_recipe_slot, localizeDay(currentDay), localizeMealType(mealType)))
                         .setItems(items, (dialog, which) -> {
                             if (which == 0) {
@@ -359,15 +299,32 @@ public class MealPlannerActivity extends BaseActivity {
     }
 
     private void clearMealSlot(String day, String mealType) {
+        final MealPlanEntity removedPlan = currentDayPlans.get(mealType);
         diskExecutor.execute(() -> {
             db.mealPlanDao().deleteMealPlan(day, mealType);
             TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {
-                    Toast.makeText(this,
-                            getString(R.string.toast_meal_cleared, localizeDay(day), localizeMealType(mealType)),
-                            Toast.LENGTH_SHORT).show();
                     loadMealPlansForDay(day);
+                    if (removedPlan != null && removedPlan.getRecipeId() > 0) {
+                        Snackbar.make(
+                                binding.getRoot(),
+                                getString(R.string.toast_meal_cleared_undo, localizeMealType(mealType), localizeDay(day)),
+                                Snackbar.LENGTH_LONG
+                        ).setAction(R.string.action_undo, v -> diskExecutor.execute(() -> {
+                            db.mealPlanDao().insertOrUpdateMealPlan(removedPlan);
+                            TodayMealWidgetProvider.sendRefreshBroadcast(getApplicationContext());
+                            runOnUiThread(() -> {
+                                if (!isFinishing() && !isDestroyed()) {
+                                    loadMealPlansForDay(day);
+                                }
+                            });
+                        })).show();
+                    } else {
+                        Toast.makeText(this,
+                                getString(R.string.toast_meal_cleared, localizeDay(day), localizeMealType(mealType)),
+                                Toast.LENGTH_SHORT).show();
+                    }
                 }
             });
         });
@@ -415,7 +372,7 @@ public class MealPlannerActivity extends BaseActivity {
                 if (isFinishing() || isDestroyed()) return;
                 String message = getResources().getQuantityString(
                         R.plurals.dialog_grocery_generated_plurals, addedCount, addedCount);
-                new AlertDialog.Builder(this)
+                new MaterialAlertDialogBuilder(this)
                         .setTitle(R.string.dialog_grocery_generated_title)
                         .setMessage(message)
                         .setPositiveButton(R.string.action_view_grocery_list, (dialog, which) ->

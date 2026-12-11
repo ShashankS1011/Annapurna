@@ -375,4 +375,23 @@
     <string name="shortcut_add_recipe_long">नवीन कौटुंबिक पाककृती जोडा</string>
     <string name="shortcut_grocery_short">किराणा यादी</string>
     <string name="shortcut_grocery_long">स्मार्ट किराणा खरेदी यादी</string>
+
+    <!-- Material 3 Polish & UX Features -->
+    <string name="action_new_recipe">नवीन पाककृती</string>
+    <string name="action_undo">पूर्ववत करा</string>
+    <string name="toast_grocery_item_removed">%1$s काढले</string>
+    <string name="toast_recipe_deleted_undo">%1$s काढली</string>
+    <string name="toast_meal_cleared_undo">%1$s (%2$s) काढले</string>
+    <string name="action_attach_recipe_photo">पाककृतीचा फोटो जोडा</string>
+    <string name="label_photo_attached">पाककृतीचा फोटो जोडला</string>
+    <string name="saving_local_photo">फोटो जतन करत आहे…</string>
+    <string name="toast_photo_saved_ready">फोटो जतन केला!</string>
+    <string name="toast_local_photo_access_error">निवडलेला फोटो वाचता आला नाही.</string>
+    <string name="media_badge_photo">पाककृती फोटो</string>
+    <string name="action_start_cooking">स्वयंपाक मोड</string>
+    <string name="cooking_mode_title">पायरी-पायरीने स्वयंपाक</string>
+    <string name="action_keep_screen_on">स्क्रीन चालू ठेवा</string>
+    <string name="action_read_step">पायरी वाचा</string>
+    <string name="action_exit">बाहेर पडा</string>
+    <string name="cooking_mode_no_steps">या पाककृतीसाठी अद्याप सूचना जोडलेल्या नाहीत.</string>
 </resources>

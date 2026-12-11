@@ -28,7 +28,6 @@
 
     <!-- Tulsi (Fresh Botanical Green) -->
     <color name="tulsi_primary_dark">#1B5E20</color>
-    <color name="tulsi_accent">#66BB6A</color>
     <color name="tulsi_bg_light">#F7FBF7</color>
     <color name="tulsi_bg_dark">#111411</color>
     <color name="tulsi_theme_primary">#2E7D32</color>
@@ -38,7 +37,6 @@
 
     <!-- Mitti (Earthy Terracotta Brown) -->
     <color name="mitti_primary_dark">#4B3027</color>
-    <color name="mitti_accent">#A1887F</color>
     <color name="mitti_bg_light">#FAF7F4</color>
     <color name="mitti_bg_dark">#141211</color>
     <color name="mitti_theme_primary">#6D4C41</color>
@@ -48,7 +46,6 @@
 
     <!-- Masala (Rich Spiced Crimson) -->
     <color name="masala_primary_dark">#8E0000</color>
-    <color name="masala_accent">#EF5350</color>
     <color name="masala_bg_light">#FCF7F7</color>
     <color name="masala_bg_dark">#151111</color>
     <color name="masala_theme_primary">#C62828</color>
@@ -58,7 +55,6 @@
 
     <!-- Haldi (Turmeric Amber) -->
     <color name="haldi_primary_dark">#8C5200</color>
-    <color name="haldi_accent">#FFCA28</color>
     <color name="haldi_bg_light">#FCFBF4</color>
     <color name="haldi_bg_dark">#14130F</color>
     <color name="haldi_theme_primary">#B86E00</color>

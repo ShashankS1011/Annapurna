@@ -52,6 +52,7 @@
     </RelativeLayout>
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollDetailContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/topBar">
@@ -590,10 +591,30 @@
                         android:textSize="18sp" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCookingMode"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:layout_marginEnd="4dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/action_start_cooking"
+                        android:textColor="?attr/kitchenOnPrimaryContainer"
+                        android:textSize="11sp"
+                        app:backgroundTint="?attr/kitchenPrimaryContainer"
+                        app:cornerRadius="10dp" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSpeakInstructions"
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="36dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="8dp"
                         android:text="@string/action_read_aloud"
                         android:textColor="?attr/kitchenAccent"
                         android:textSize="12sp" />
@@ -787,4 +808,8 @@
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/cookingMode"
+        layout="@layout/layout_cooking_mode" />
 </RelativeLayout>

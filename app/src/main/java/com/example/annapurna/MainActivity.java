@@ -8,23 +8,24 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
-import android.widget.EditText;
-import android.widget.ImageButton;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.view.ViewGroup;
 import android.widget.PopupMenu;
-import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
 import androidx.core.content.pm.ShortcutManagerCompat;
+import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.chip.ChipGroup;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.example.annapurna.databinding.ActivityMainBinding;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -38,21 +39,20 @@ public class MainActivity extends BaseActivity {
     private static final int SORT_QUICKEST = 2;
     private static final int SORT_FAVORITES = 3;
 
-    private TextView txtGreetingHeader;
-    private TextView txtEmptyTitle;
-    private TextView txtEmptySubtitle;
-    private MaterialButton btnEmptyAddRecipe;
-    private MaterialButton btnClearFilters;
-    private ChipGroup chipGroupCategories;
-    private EditText etSearch;
-    private RecyclerView rvRecipes;
-    private LinearLayout layoutEmptyState;
-
+    private ActivityMainBinding binding;
     private RecipeViewModel recipeViewModel;
     private RecipeAdapter recipeAdapter;
     private List<RecipeEntity> fullRecipeList = new ArrayList<>();
     private String selectedCategory = "ALL";
     private int currentSortMode = SORT_NEWEST;
+
+    private final ActivityResultLauncher<Intent> recipeDetailLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RecipeDetailActivity.RESULT_RECIPE_DELETED && result.getData() != null) {
+                    int deletedId = result.getData().getIntExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, -1);
+                    handleRecipeDeletedWithUndo(deletedId);
+                }
+            });
 
     @Override
     protected void onBeforeCreate() {
@@ -62,32 +62,19 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         handleShortcutIntent(getIntent());
-
-        txtGreetingHeader = findViewById(R.id.txtGreetingHeader);
-        etSearch = findViewById(R.id.etSearch);
-        ImageButton btnSortRecipes = findViewById(R.id.btnSortRecipes);
-        rvRecipes = findViewById(R.id.rvRecipes);
-        layoutEmptyState = findViewById(R.id.layoutEmptyState);
-        txtEmptyTitle = findViewById(R.id.txtEmptyTitle);
-        txtEmptySubtitle = findViewById(R.id.txtEmptySubtitle);
-        btnEmptyAddRecipe = findViewById(R.id.btnEmptyAddRecipe);
-        btnClearFilters = findViewById(R.id.btnClearFilters);
-        FloatingActionButton fabAddRecipe = findViewById(R.id.fabAddRecipe);
-        FloatingActionButton fabSettings = findViewById(R.id.fabSettings);
-        ImageView btnGrocery = findViewById(R.id.btnGrocery);
-        ImageView btnMealPlanner = findViewById(R.id.btnMealPlanner);
 
         currentSortMode = ThemeHelper.getSavedSortMode(this);
 
-        rvRecipes.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvRecipes.setLayoutManager(new LinearLayoutManager(this));
         recipeAdapter = new RecipeAdapter(new RecipeAdapter.OnRecipeClickListener() {
             @Override
             public void onRecipeClick(RecipeEntity recipe) {
                 Intent intent = new Intent(MainActivity.this, RecipeDetailActivity.class);
                 intent.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, recipe.getId());
-                startActivity(intent);
+                recipeDetailLauncher.launch(intent);
             }
 
             @Override
@@ -97,105 +84,153 @@ public class MainActivity extends BaseActivity {
                 }
             }
         });
-        rvRecipes.setAdapter(recipeAdapter);
+        binding.rvRecipes.setAdapter(recipeAdapter);
 
-        // Observe LiveData from Room via ViewModel (no manual thread/onResume reload needed)
+        binding.rvRecipes.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                if (dy > 8 && binding.fabAddRecipe.isExtended()) {
+                    binding.fabAddRecipe.shrink();
+                } else if (dy < -8 && !binding.fabAddRecipe.isExtended()) {
+                    binding.fabAddRecipe.extend();
+                }
+            }
+        });
+
+        // Observe LiveData from Room via ViewModel
         recipeViewModel = new ViewModelProvider(this).get(RecipeViewModel.class);
         recipeViewModel.getAllRecipes().observe(this, recipes -> {
             fullRecipeList = recipes != null ? recipes : new ArrayList<>();
-            filterRecipes(etSearch.getText() != null ? etSearch.getText().toString() : "");
+            filterRecipes(binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "");
         });
 
-        if (btnClearFilters != null) {
-            btnClearFilters.setOnClickListener(v -> {
-                if (etSearch != null) etSearch.setText("");
+        binding.btnClearFilters.setOnClickListener(v -> {
+            binding.etSearch.setText("");
+            selectedCategory = "ALL";
+            binding.chipGroupCategories.check(R.id.chipAll);
+            filterRecipes("");
+        });
+
+        binding.btnSortRecipes.setOnClickListener(this::showSortMenu);
+
+        binding.fabAddRecipe.setOnClickListener(v -> {
+            ShortcutManagerCompat.reportShortcutUsed(this, "add_recipe");
+            startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
+        });
+        binding.btnEmptyAddRecipe.setOnClickListener(v -> {
+            ShortcutManagerCompat.reportShortcutUsed(this, "add_recipe");
+            startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
+        });
+        binding.btnSettings.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        binding.btnGrocery.setOnClickListener(v -> {
+            ShortcutManagerCompat.reportShortcutUsed(this, "grocery_list");
+            startActivity(new Intent(MainActivity.this, GroceryListActivity.class));
+        });
+        binding.btnMealPlanner.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, MealPlannerActivity.class)));
+
+        binding.btnThemeToggle.setOnClickListener(v -> {
+            int currentMode = ThemeHelper.getSavedAppearance(this);
+            int nextMode;
+            int modeLabelRes;
+            if (currentMode == ThemeHelper.APPEARANCE_LIGHT) {
+                nextMode = ThemeHelper.APPEARANCE_DARK;
+                modeLabelRes = R.string.theme_mode_dark;
+            } else if (currentMode == ThemeHelper.APPEARANCE_DARK) {
+                nextMode = ThemeHelper.APPEARANCE_SYSTEM;
+                modeLabelRes = R.string.theme_mode_system;
+            } else {
+                nextMode = ThemeHelper.APPEARANCE_LIGHT;
+                modeLabelRes = R.string.theme_mode_light;
+            }
+            ThemeHelper.saveAppearance(this, nextMode);
+            Toast.makeText(this, getString(R.string.toast_switched_theme, getString(modeLabelRes)), Toast.LENGTH_SHORT).show();
+            recreate();
+        });
+
+        binding.chipGroupCategories.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            int checkedId = checkedIds.isEmpty() ? View.NO_ID : checkedIds.get(0);
+            if (checkedId == R.id.chipFavorites) {
+                selectedCategory = "FAVORITES";
+            } else if (checkedId == R.id.chipQuick) {
+                selectedCategory = "QUICK";
+            } else if (checkedId == R.id.chipBreakfast) {
+                selectedCategory = "Breakfast";
+            } else if (checkedId == R.id.chipMainCourse) {
+                selectedCategory = "Main Course";
+            } else if (checkedId == R.id.chipSweets) {
+                selectedCategory = "Sweets";
+            } else if (checkedId == R.id.chipSnacks) {
+                selectedCategory = "Snacks";
+            } else if (checkedId == R.id.chipBeverages) {
+                selectedCategory = "Beverages";
+            } else if (checkedId == R.id.chipSideDish) {
+                selectedCategory = "Side Dish";
+            } else {
                 selectedCategory = "ALL";
-                if (chipGroupCategories != null) chipGroupCategories.check(R.id.chipAll);
-                filterRecipes("");
-            });
-        }
-
-        if (btnSortRecipes != null) {
-            btnSortRecipes.setOnClickListener(this::showSortMenu);
-        }
-
-        fabAddRecipe.setOnClickListener(v -> {
-            ShortcutManagerCompat.reportShortcutUsed(this, "add_recipe");
-            startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
+            }
+            filterRecipes(binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "");
         });
-        btnEmptyAddRecipe.setOnClickListener(v -> {
-            ShortcutManagerCompat.reportShortcutUsed(this, "add_recipe");
-            startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
-        });
-        if (fabSettings != null) {
-            fabSettings.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
-        }
-        if (btnGrocery != null) {
-            btnGrocery.setOnClickListener(v -> {
-                ShortcutManagerCompat.reportShortcutUsed(this, "grocery_list");
-                startActivity(new Intent(MainActivity.this, GroceryListActivity.class));
-            });
-        }
-        if (btnMealPlanner != null) {
-            btnMealPlanner.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MealPlannerActivity.class)));
-        }
 
-        ImageView btnThemeToggle = findViewById(R.id.btnThemeToggle);
-        if (btnThemeToggle != null) {
-            btnThemeToggle.setOnClickListener(v -> {
-                int currentMode = ThemeHelper.getSavedAppearance(this);
-                int nextMode;
-                int modeLabelRes;
-                if (currentMode == ThemeHelper.APPEARANCE_LIGHT) {
-                    nextMode = ThemeHelper.APPEARANCE_DARK;
-                    modeLabelRes = R.string.theme_mode_dark;
-                } else if (currentMode == ThemeHelper.APPEARANCE_DARK) {
-                    nextMode = ThemeHelper.APPEARANCE_SYSTEM;
-                    modeLabelRes = R.string.theme_mode_system;
-                } else {
-                    nextMode = ThemeHelper.APPEARANCE_LIGHT;
-                    modeLabelRes = R.string.theme_mode_light;
-                }
-                ThemeHelper.saveAppearance(this, nextMode);
-                Toast.makeText(this, getString(R.string.toast_switched_theme, getString(modeLabelRes)), Toast.LENGTH_SHORT).show();
-                recreate();
-            });
-        }
-
-        chipGroupCategories = findViewById(R.id.chipGroupCategories);
-        if (chipGroupCategories != null) {
-            chipGroupCategories.setOnCheckedStateChangeListener((group, checkedIds) -> {
-                int checkedId = checkedIds.isEmpty() ? View.NO_ID : checkedIds.get(0);
-                if (checkedId == R.id.chipFavorites) {
-                    selectedCategory = "FAVORITES";
-                } else if (checkedId == R.id.chipQuick) {
-                    selectedCategory = "QUICK";
-                } else if (checkedId == R.id.chipBreakfast) {
-                    selectedCategory = "Breakfast";
-                } else if (checkedId == R.id.chipMainCourse) {
-                    selectedCategory = "Main Course";
-                } else if (checkedId == R.id.chipSweets) {
-                    selectedCategory = "Sweets";
-                } else if (checkedId == R.id.chipSnacks) {
-                    selectedCategory = "Snacks";
-                } else if (checkedId == R.id.chipBeverages) {
-                    selectedCategory = "Beverages";
-                } else if (checkedId == R.id.chipSideDish) {
-                    selectedCategory = "Side Dish";
-                } else {
-                    selectedCategory = "ALL";
-                }
-                filterRecipes(etSearch.getText() != null ? etSearch.getText().toString() : "");
-            });
-        }
-
-        etSearch.addTextChangedListener(new TextWatcher() {
+        binding.etSearch.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 filterRecipes(s.toString());
             }
             @Override public void afterTextChanged(Editable s) {}
         });
+    }
+
+    @Override
+    protected void applyWindowInsetsToRoot() {
+        if (binding == null) {
+            super.applyWindowInsetsToRoot();
+            return;
+        }
+        final int rvInitialBottom = binding.rvRecipes.getPaddingBottom();
+        final ViewGroup.MarginLayoutParams fabLp =
+                (ViewGroup.MarginLayoutParams) binding.fabAddRecipe.getLayoutParams();
+        final int fabInitialBottomMargin = fabLp.bottomMargin;
+        final int fabInitialEndMargin = fabLp.getMarginEnd();
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+            );
+            v.setPadding(bars.left, bars.top, bars.right, 0);
+            binding.rvRecipes.setPadding(
+                    binding.rvRecipes.getPaddingLeft(),
+                    binding.rvRecipes.getPaddingTop(),
+                    binding.rvRecipes.getPaddingRight(),
+                    rvInitialBottom + bars.bottom
+            );
+            ViewGroup.MarginLayoutParams params =
+                    (ViewGroup.MarginLayoutParams) binding.fabAddRecipe.getLayoutParams();
+            params.bottomMargin = fabInitialBottomMargin + bars.bottom;
+            params.setMarginEnd(fabInitialEndMargin);
+            binding.fabAddRecipe.setLayoutParams(params);
+            return WindowInsetsCompat.CONSUMED;
+        });
+    }
+
+    private void handleRecipeDeletedWithUndo(int deletedId) {
+        if (deletedId <= 0 || recipeViewModel == null) return;
+        for (RecipeEntity recipe : fullRecipeList) {
+            if (recipe.getId() == deletedId) {
+                recipeViewModel.deleteRecipe(recipe);
+
+                Snackbar.make(
+                        binding.getRoot(),
+                        getString(R.string.toast_recipe_deleted_undo, recipe.getName()),
+                        Snackbar.LENGTH_LONG
+                )
+                        .setAnchorView(binding.fabAddRecipe)
+                        .setAction(R.string.action_undo, v -> recipeViewModel.insert(recipe))
+                        .show();
+                return;
+            }
+        }
     }
 
     private void showSortMenu(View anchor) {
@@ -207,7 +242,7 @@ public class MainActivity extends BaseActivity {
         popup.setOnMenuItemClickListener(item -> {
             currentSortMode = item.getItemId();
             ThemeHelper.saveSortMode(this, currentSortMode);
-            filterRecipes(etSearch.getText() != null ? etSearch.getText().toString() : "");
+            filterRecipes(binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "");
             return true;
         });
         popup.show();
@@ -233,7 +268,7 @@ public class MainActivity extends BaseActivity {
             greeting = getString(R.string.good_night);
         }
 
-        txtGreetingHeader.setText(getString(R.string.greeting_chef, greeting));
+        binding.txtGreetingHeader.setText(getString(R.string.greeting_chef, greeting));
     }
 
     private void filterRecipes(String query) {
@@ -325,24 +360,16 @@ public class MainActivity extends BaseActivity {
 
     private void updateRecipeListVisibility(List<RecipeEntity> recipes) {
         if (recipes == null || recipes.isEmpty()) {
-            rvRecipes.setVisibility(View.GONE);
-            layoutEmptyState.setVisibility(View.VISIBLE);
+            binding.rvRecipes.setVisibility(View.GONE);
+            binding.layoutEmptyState.setVisibility(View.VISIBLE);
             boolean hasAnyRecipes = !fullRecipeList.isEmpty();
-            if (txtEmptyTitle != null) {
-                txtEmptyTitle.setText(hasAnyRecipes ? R.string.empty_filtered_title : R.string.empty_recipes_title);
-            }
-            if (txtEmptySubtitle != null) {
-                txtEmptySubtitle.setText(hasAnyRecipes ? R.string.empty_filtered_subtitle : R.string.empty_recipes_subtitle);
-            }
-            if (btnEmptyAddRecipe != null) {
-                btnEmptyAddRecipe.setVisibility(hasAnyRecipes ? View.GONE : View.VISIBLE);
-            }
-            if (btnClearFilters != null) {
-                btnClearFilters.setVisibility(hasAnyRecipes ? View.VISIBLE : View.GONE);
-            }
+            binding.txtEmptyTitle.setText(hasAnyRecipes ? R.string.empty_filtered_title : R.string.empty_recipes_title);
+            binding.txtEmptySubtitle.setText(hasAnyRecipes ? R.string.empty_filtered_subtitle : R.string.empty_recipes_subtitle);
+            binding.btnEmptyAddRecipe.setVisibility(hasAnyRecipes ? View.GONE : View.VISIBLE);
+            binding.btnClearFilters.setVisibility(hasAnyRecipes ? View.VISIBLE : View.GONE);
         } else {
-            rvRecipes.setVisibility(View.VISIBLE);
-            layoutEmptyState.setVisibility(View.GONE);
+            binding.rvRecipes.setVisibility(View.VISIBLE);
+            binding.layoutEmptyState.setVisibility(View.GONE);
         }
     }
 }

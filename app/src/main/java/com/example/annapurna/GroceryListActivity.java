@@ -13,21 +13,21 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.annapurna.databinding.ActivityGroceryListBinding;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,17 +36,7 @@ import java.util.concurrent.ExecutorService;
 
 public class GroceryListActivity extends BaseActivity {
 
-    private RecyclerView rvGroceryList;
-    private LinearLayout layoutGroceryEmpty;
-    private TextView tvProgressCount;
-    private ProgressBar pbGroceryProgress;
-    private EditText etAddGroceryItem;
-    private MaterialButton btnAddGroceryItem;
-    private ImageButton btnClearPurchased;
-    private MaterialButton btnClearAll;
-    private MaterialButton btnCheckPantry;
-    private MaterialButton btnManagePantry;
-
+    private ActivityGroceryListBinding binding;
     private GroceryAdapter groceryAdapter;
     private List<GroceryItemEntity> currentGroceryItems = new ArrayList<>();
     private AppDatabase db;
@@ -55,29 +45,15 @@ public class GroceryListActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_grocery_list);
+        binding = ActivityGroceryListBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         db = AppDatabase.getInstance(getApplicationContext());
         diskExecutor = ((AnnapurnaApp) getApplication()).getDiskIOExecutor();
 
-        ImageView btnBack = findViewById(R.id.btnGroceryBack);
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
-        }
+        binding.btnGroceryBack.setOnClickListener(v -> finish());
 
-        rvGroceryList = findViewById(R.id.rvGroceryList);
-        layoutGroceryEmpty = findViewById(R.id.layoutGroceryEmpty);
-        tvProgressCount = findViewById(R.id.tvProgressCount);
-        pbGroceryProgress = findViewById(R.id.pbGroceryProgress);
-        etAddGroceryItem = findViewById(R.id.etAddGroceryItem);
-        btnAddGroceryItem = findViewById(R.id.btnAddGroceryItem);
-        btnClearPurchased = findViewById(R.id.btnClearPurchased);
-        ImageButton btnShareGrocery = findViewById(R.id.btnShareGrocery);
-        btnClearAll = findViewById(R.id.btnClearAll);
-        btnCheckPantry = findViewById(R.id.btnCheckPantry);
-        btnManagePantry = findViewById(R.id.btnManagePantry);
-
-        rvGroceryList.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvGroceryList.setLayoutManager(new LinearLayoutManager(this));
         groceryAdapter = new GroceryAdapter(new GroceryAdapter.OnGroceryItemClickListener() {
             @Override
             public void onItemCheckChanged(GroceryItemEntity item, boolean isChecked) {
@@ -86,32 +62,38 @@ public class GroceryListActivity extends BaseActivity {
 
             @Override
             public void onItemDeleted(GroceryItemEntity item) {
-                diskExecutor.execute(() -> db.groceryDao().deleteGroceryItem(item));
+                deleteGroceryItemWithUndo(item);
             }
         });
-        rvGroceryList.setAdapter(groceryAdapter);
+        binding.rvGroceryList.setAdapter(groceryAdapter);
 
-        btnAddGroceryItem.setOnClickListener(v -> addManualGroceryItem());
-        etAddGroceryItem.setOnEditorActionListener((v, actionId, event) -> {
+        binding.btnAddGroceryItem.setOnClickListener(v -> addManualGroceryItem());
+        binding.etAddGroceryItem.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 addManualGroceryItem();
                 return true;
             }
             return false;
         });
-        btnClearPurchased.setOnClickListener(v -> clearPurchasedItems());
-        if (btnShareGrocery != null) {
-            btnShareGrocery.setOnClickListener(v -> shareGroceryList());
-        }
-        btnClearAll.setOnClickListener(v -> clearAllItems());
-        if (btnCheckPantry != null) {
-            btnCheckPantry.setOnClickListener(v -> checkPantryItems());
-        }
-        if (btnManagePantry != null) {
-            btnManagePantry.setOnClickListener(v -> showManagePantryDialog());
-        }
+        binding.btnClearPurchased.setOnClickListener(v -> clearPurchasedItems());
+        binding.btnShareGrocery.setOnClickListener(v -> shareGroceryList());
+        binding.btnClearAll.setOnClickListener(v -> clearAllItems());
+        binding.btnCheckPantry.setOnClickListener(v -> checkPantryItems());
+        binding.btnManagePantry.setOnClickListener(v -> showManagePantryDialog());
 
         observeGroceryItems();
+    }
+
+    private void deleteGroceryItemWithUndo(GroceryItemEntity item) {
+        diskExecutor.execute(() -> db.groceryDao().deleteGroceryItem(item));
+        Snackbar.make(
+                binding.getRoot(),
+                getString(R.string.toast_grocery_item_removed, item.getName()),
+                Snackbar.LENGTH_LONG
+        )
+                .setAction(R.string.action_undo, v ->
+                        diskExecutor.execute(() -> db.groceryDao().insertGroceryItem(item)))
+                .show();
     }
 
     private void observeGroceryItems() {
@@ -127,23 +109,25 @@ public class GroceryListActivity extends BaseActivity {
                 }
             }
 
-            tvProgressCount.setText(getResources().getQuantityString(
+            binding.tvProgressCount.setText(getResources().getQuantityString(
                     R.plurals.grocery_progress_count_plurals, total, purchased, total));
-            pbGroceryProgress.setMax(total > 0 ? total : 1);
-            pbGroceryProgress.setProgress(purchased);
+            binding.pbGroceryProgress.setMax(total > 0 ? total : 1);
+            binding.pbGroceryProgress.setProgress(purchased);
 
             if (total == 0) {
-                rvGroceryList.setVisibility(View.GONE);
-                layoutGroceryEmpty.setVisibility(View.VISIBLE);
+                binding.rvGroceryList.setVisibility(View.GONE);
+                binding.layoutGroceryEmpty.setVisibility(View.VISIBLE);
             } else {
-                rvGroceryList.setVisibility(View.VISIBLE);
-                layoutGroceryEmpty.setVisibility(View.GONE);
+                binding.rvGroceryList.setVisibility(View.VISIBLE);
+                binding.layoutGroceryEmpty.setVisibility(View.GONE);
             }
         });
     }
 
     private void addManualGroceryItem() {
-        String name = etAddGroceryItem.getText() != null ? etAddGroceryItem.getText().toString().trim() : "";
+        String name = binding.etAddGroceryItem.getText() != null
+                ? binding.etAddGroceryItem.getText().toString().trim()
+                : "";
         if (name.isEmpty()) {
             Toast.makeText(this, R.string.toast_enter_item_name, Toast.LENGTH_SHORT).show();
             return;
@@ -167,7 +151,7 @@ public class GroceryListActivity extends BaseActivity {
             db.groceryDao().insertGroceryItem(newItem);
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {
-                    etAddGroceryItem.setText("");
+                    binding.etAddGroceryItem.setText("");
                     Toast.makeText(GroceryListActivity.this, R.string.toast_item_added, Toast.LENGTH_SHORT).show();
                 }
             });
@@ -187,7 +171,7 @@ public class GroceryListActivity extends BaseActivity {
 
     private void clearAllItems() {
         if (currentGroceryItems.isEmpty()) return;
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_clear_grocery_title)
                 .setMessage(R.string.dialog_clear_grocery_message)
                 .setPositiveButton(R.string.action_clear_all, (dialog, which) -> diskExecutor.execute(() -> {
@@ -371,7 +355,7 @@ public class GroceryListActivity extends BaseActivity {
 
         refreshRef[0].run();
 
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_manage_pantry_title)
                 .setView(root)
                 .setPositiveButton(R.string.action_check_pantry, (d, w) -> checkPantryItems())

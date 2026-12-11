@@ -60,7 +60,7 @@ public class TodayMealWidgetProvider extends AppWidgetProvider {
                         appContext, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
                 String selectedTheme = ThemeHelper.getSavedKitchenTheme(appContext);
-                int widgetBgRes = R.drawable.bg_category;
+                int widgetBgRes = R.drawable.bg_widget_kesar;
                 if (ThemeHelper.THEME_TULSI.equals(selectedTheme)) widgetBgRes = R.drawable.bg_widget_tulsi;
                 else if (ThemeHelper.THEME_MITTI.equals(selectedTheme)) widgetBgRes = R.drawable.bg_widget_mitti;
                 else if (ThemeHelper.THEME_MASALA.equals(selectedTheme)) widgetBgRes = R.drawable.bg_widget_masala;

@@ -375,4 +375,23 @@
     <string name="shortcut_add_recipe_long">Add New Family Recipe</string>
     <string name="shortcut_grocery_short">Grocery List</string>
     <string name="shortcut_grocery_long">Smart Grocery Shopping List</string>
+
+    <!-- Material 3 Polish & UX Features -->
+    <string name="action_new_recipe">New Recipe</string>
+    <string name="action_undo">Undo</string>
+    <string name="toast_grocery_item_removed">Removed %1$s</string>
+    <string name="toast_recipe_deleted_undo">Deleted %1$s</string>
+    <string name="toast_meal_cleared_undo">Cleared %1$s (%2$s)</string>
+    <string name="action_attach_recipe_photo">Attach Recipe Photo</string>
+    <string name="label_photo_attached">Recipe photo attached</string>
+    <string name="saving_local_photo">Saving photo…</string>
+    <string name="toast_photo_saved_ready">Photo saved to recipe vault!</string>
+    <string name="toast_local_photo_access_error">Unable to read selected photo.</string>
+    <string name="media_badge_photo">Recipe Photo</string>
+    <string name="action_start_cooking">Cooking Mode</string>
+    <string name="cooking_mode_title">Step-by-Step Cooking</string>
+    <string name="action_keep_screen_on">Keep screen on</string>
+    <string name="action_read_step">Read Step</string>
+    <string name="action_exit">Exit</string>
+    <string name="cooking_mode_no_steps">No instructions added for this recipe yet.</string>
 </resources>

@@ -3,15 +3,19 @@
 
 package com.example.annapurna;
 
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
@@ -32,6 +36,25 @@ public abstract class BaseActivity extends AppCompatActivity {
         ThemeHelper.applyKitchenTheme(this);
 
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        applySystemBarAppearance();
+    }
+
+    protected boolean isDarkAppearanceActive() {
+        int mode = ThemeHelper.getSavedAppearance(this);
+        if (mode == ThemeHelper.APPEARANCE_DARK) return true;
+        if (mode == ThemeHelper.APPEARANCE_LIGHT) return false;
+        int nightMask = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        return nightMask == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private void applySystemBarAppearance() {
+        if (getWindow() == null) return;
+        boolean lightIcons = !isDarkAppearanceActive();
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(lightIcons);
+        controller.setAppearanceLightNavigationBars(lightIcons);
     }
 
     @Override
@@ -61,7 +84,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     /**
-     * Ensures content stays clear of system status and navigation bars on Android 15+ (edge-to-edge).
+     * Ensures content stays clear of system bars, display cutouts, and IME keyboard (edge-to-edge).
      */
     protected void applyWindowInsetsToRoot() {
         ViewGroup content = findViewById(android.R.id.content);
@@ -76,11 +99,12 @@ public abstract class BaseActivity extends AppCompatActivity {
             Insets bars = windowInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
             );
+            Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
             v.setPadding(
                     initialLeft + bars.left,
                     initialTop + bars.top,
                     initialRight + bars.right,
-                    initialBottom + bars.bottom
+                    initialBottom + Math.max(bars.bottom, ime.bottom)
             );
             return WindowInsetsCompat.CONSUMED;
         });

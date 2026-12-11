@@ -9,8 +9,9 @@
         android:id="@+id/headerLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="20dp"
+        android:paddingStart="20dp"
         android:paddingTop="16dp"
+        android:paddingEnd="12dp"
         android:paddingBottom="12dp">
 
         <LinearLayout
@@ -26,9 +27,11 @@
                 android:id="@+id/txtGreetingHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
                 android:fontFamily="sans-serif-bold"
+                android:maxLines="1"
                 android:textColor="?attr/kitchenTextMain"
-                android:textSize="24sp" />
+                android:textSize="22sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -51,38 +54,50 @@
 
             <ImageView
                 android:id="@+id/btnThemeToggle"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/desc_toggle_theme"
                 android:focusable="true"
-                android:padding="10dp"
+                android:padding="8dp"
                 android:src="@drawable/ic_theme_mode"
                 app:tint="?attr/kitchenTextMain" />
 
             <ImageView
                 android:id="@+id/btnMealPlanner"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/desc_meal_planner"
                 android:focusable="true"
-                android:padding="10dp"
+                android:padding="8dp"
                 android:src="@drawable/ic_calendar_today"
                 app:tint="?attr/kitchenTextMain" />
 
             <ImageView
                 android:id="@+id/btnGrocery"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/desc_grocery_list"
                 android:focusable="true"
-                android:padding="10dp"
+                android:padding="8dp"
                 android:src="@drawable/ic_grocery_list"
+                app:tint="?attr/kitchenTextMain" />
+
+            <ImageView
+                android:id="@+id/btnSettings"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/title_settings"
+                android:focusable="true"
+                android:padding="8dp"
+                android:src="@drawable/ic_settings"
                 app:tint="?attr/kitchenTextMain" />
         </LinearLayout>
     </RelativeLayout>
@@ -307,42 +322,21 @@
 
     </LinearLayout>
 
-    <!-- Bottom Floating Action Bar -->
-    <LinearLayout
-        android:id="@+id/bottomFabBar"
-        android:layout_width="match_parent"
+    <!-- Material 3 Extended FAB -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAddRecipe"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="20dp">
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fabSettings"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/title_settings"
-            android:src="@drawable/ic_settings"
-            app:backgroundTint="?attr/kitchenSurfaceTonal"
-            app:elevation="2dp"
-            app:tint="?attr/kitchenTextMain" />
-
-        <Space
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fabAddRecipe"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@string/desc_new_recipe"
-            android:src="@drawable/ic_add"
-            app:backgroundTint="?attr/kitchenPrimaryContainer"
-            app:elevation="3dp"
-            app:tint="?attr/kitchenOnPrimaryContainer" />
-    </LinearLayout>
+        android:layout_margin="20dp"
+        android:contentDescription="@string/desc_new_recipe"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/action_new_recipe"
+        android:textColor="?attr/kitchenOnPrimaryContainer"
+        app:backgroundTint="?attr/kitchenPrimaryContainer"
+        app:elevation="3dp"
+        app:icon="@drawable/ic_add"
+        app:iconTint="?attr/kitchenOnPrimaryContainer" />
 
 </RelativeLayout>

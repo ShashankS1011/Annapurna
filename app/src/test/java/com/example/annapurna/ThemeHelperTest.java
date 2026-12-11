@@ -1,9 +1,9 @@
+// SPDX-License-Identifier: MIT
 package com.example.annapurna;
 
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
-import android.content.SharedPreferences;
 
 import androidx.appcompat.app.AppCompatDelegate;
 

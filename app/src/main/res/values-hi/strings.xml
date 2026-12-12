@@ -206,6 +206,9 @@
     <string name="share_recipe_chooser">व्यंजन साझा करें</string>
     <string name="unit_toggle_original">इकाई: मूल</string>
     <string name="unit_toggle_metric">इकाई: मीट्रिक (g/ml)</string>
+    <string name="action_copy_ingredients">सामग्री कॉपी करें</string>
+    <string name="toast_ingredients_copied">सामग्री क्लिपबोर्ड पर कॉपी की गई</string>
+    <string name="toast_ingredients_copy_failed">सामग्री कॉपी करने में विफल</string>
     <string name="dialog_share_export_title">व्यंजन साझा या निर्यात करें</string>
     <string name="option_share_plain_text">साधारण टेक्स्ट साझा करें</string>
     <string name="option_share_markdown">Markdown साझा करें</string>

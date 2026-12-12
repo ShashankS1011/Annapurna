@@ -206,6 +206,9 @@
     <string name="share_recipe_chooser">पाककृती शेअर करा</string>
     <string name="unit_toggle_original">एकक: मूळ</string>
     <string name="unit_toggle_metric">एकक: मेट्रिक (g/ml)</string>
+    <string name="action_copy_ingredients">साहित्य कॉपी करा</string>
+    <string name="toast_ingredients_copied">साहित्य क्लिपबोर्डवर कॉपी केले</string>
+    <string name="toast_ingredients_copy_failed">साहित्य कॉपी करण्यात अयशस्वी</string>
     <string name="dialog_share_export_title">पाककृती शेअर किंवा निर्यात करा</string>
     <string name="option_share_plain_text">साधा मजकूर म्हणून शेअर करा</string>
     <string name="option_share_markdown">Markdown म्हणून शेअर करा</string>

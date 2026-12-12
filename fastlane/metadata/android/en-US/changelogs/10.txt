@@ -1,6 +1,6 @@
-- Upgraded to Material 3 design across all screens, cards, dialogs, and kitchen themes
-- Added edge-to-edge system bar & keyboard inset support across all activities
-- Added Step-by-Step Cooking Mode focus view with integrated timer and TTS read-step controls
-- Added local recipe photo picker persisted privately inside the recipe vault
-- Added Undo Snackbars for recipe deletion, grocery item removal, and meal slot clearing
-- Moved Settings into the top bar, upgraded the New Recipe FAB, and polished the home widget
+- Material 3 redesign, edge-to-edge layout & updated Spice Themes
+- Step-by-Step Cooking Mode with Ingredients sheet, TTS & background timer alerts
+- Local recipe photo picker, Duplicate Recipe & swipe-to-remove grocery items
+- Portable ZIP backup bundling recipes, meal plans, pantry & local photos
+- Undo Snackbars with meal plan slot restore & orphaned media cleanup
+- Copy scaled and unit-converted ingredients directly from recipe details

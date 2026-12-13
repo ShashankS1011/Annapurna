@@ -47,6 +47,7 @@
     <string name="action_clear_filters">फिल्टर साफ करा</string>
     <string name="label_by_chef">%1$s कडून</string>
     <string name="desc_sort_recipes">पाककृती क्रमवारी लावा</string>
+    <string name="desc_search_recipes">पाककृती शोधा</string>
     <string name="sort_newest">नवीनतम प्रथम</string>
     <string name="sort_az">नाव (A–Z)</string>
     <string name="sort_quickest">सर्वात वेगवान प्रथम</string>

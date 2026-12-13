@@ -47,6 +47,7 @@
     <string name="action_clear_filters">फ़िल्टर साफ़ करें</string>
     <string name="label_by_chef">द्वारा: %1$s</string>
     <string name="desc_sort_recipes">व्यंजन क्रमबद्ध करें</string>
+    <string name="desc_search_recipes">व्यंजन खोजें</string>
     <string name="sort_newest">नवीनतम पहले</string>
     <string name="sort_az">नाम (A–Z)</string>
     <string name="sort_quickest">सबसे तेज़ पहले</string>

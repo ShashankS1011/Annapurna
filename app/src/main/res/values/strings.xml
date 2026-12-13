@@ -47,6 +47,7 @@
     <string name="action_clear_filters">Clear Filters</string>
     <string name="label_by_chef">by %1$s</string>
     <string name="desc_sort_recipes">Sort recipes</string>
+    <string name="desc_search_recipes">Search recipes</string>
     <string name="sort_newest">Newest First</string>
     <string name="sort_az">Name (A–Z)</string>
     <string name="sort_quickest">Quickest First</string>

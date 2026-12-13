@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.PopupMenu;
@@ -248,13 +250,23 @@ public class MainActivity extends BaseActivity {
 
     private void showSortMenu(View anchor) {
         PopupMenu popup = new PopupMenu(this, anchor);
-        popup.getMenu().add(0, SORT_NEWEST, 0, R.string.sort_newest);
-        popup.getMenu().add(0, SORT_AZ, 1, R.string.sort_az);
-        popup.getMenu().add(0, SORT_QUICKEST, 2, R.string.sort_quickest);
-        popup.getMenu().add(0, SORT_FAVORITES, 3, R.string.sort_favorites);
+        Menu menu = popup.getMenu();
+        menu.add(0, SORT_NEWEST, 0, R.string.sort_newest);
+        menu.add(0, SORT_AZ, 1, R.string.sort_az);
+        menu.add(0, SORT_QUICKEST, 2, R.string.sort_quickest);
+        menu.add(0, SORT_FAVORITES, 3, R.string.sort_favorites);
+        menu.setGroupCheckable(0, true, true);
+        MenuItem selectedItem = menu.findItem(currentSortMode);
+        if (selectedItem == null) {
+            selectedItem = menu.findItem(SORT_NEWEST);
+        }
+        if (selectedItem != null) {
+            selectedItem.setChecked(true);
+        }
         popup.setOnMenuItemClickListener(item -> {
             currentSortMode = item.getItemId();
             ThemeHelper.saveSortMode(this, currentSortMode);
+            item.setChecked(true);
             filterRecipes(binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "");
             return true;
         });

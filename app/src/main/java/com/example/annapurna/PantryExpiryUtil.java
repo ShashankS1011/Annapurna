@@ -29,6 +29,25 @@ public final class PantryExpiryUtil {
     private PantryExpiryUtil() {
     }
 
+    public static long getPresetExpiryMillis(long nowMillis, String preset) {
+        if (preset == null) return nowMillis + 7 * DAY_MILLIS;
+        switch (preset.toLowerCase(java.util.Locale.US)) {
+            case "3_days":
+            case "3 days":
+                return nowMillis + 3 * DAY_MILLIS;
+            case "2_weeks":
+            case "2 weeks":
+                return nowMillis + 14 * DAY_MILLIS;
+            case "1_month":
+            case "1 month":
+                return nowMillis + 30 * DAY_MILLIS;
+            case "1_week":
+            case "1 week":
+            default:
+                return nowMillis + 7 * DAY_MILLIS;
+        }
+    }
+
     /** Latest expiry timestamp (inclusive) that a check at {@code nowMillis} reports. */
     public static long expiryThresholdMillis(long nowMillis) {
         return nowMillis + EXPIRY_WINDOW_DAYS * DAY_MILLIS;

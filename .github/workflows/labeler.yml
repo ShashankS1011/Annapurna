@@ -19,6 +19,7 @@ jobs:
 
       - name: Apply Path-Based Labels
         uses: actions/labeler@v5
+        continue-on-error: true
         with:
           repo-token: "${{ secrets.GITHUB_TOKEN }}"
-          sync-labels: true
+          sync-labels: false

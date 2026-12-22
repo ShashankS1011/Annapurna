@@ -19,7 +19,7 @@ room = "2.8.5"
 # kotlinx-serialization 1.8.1, but its bundle serializers were compiled with a
 # 1.9+ serialization plugin (see app/build.gradle.kts).
 kotlinxSerialization = "1.11.0"
-media3 = "1.11.1"
+media3 = "1.11.2"
 glide = "5.0.10"
 robolectric = "4.18.1"
 mlkitTranslate = "17.0.3"

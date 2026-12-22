@@ -229,6 +229,36 @@ public class BackupHelper {
         return importFullBackupFromJson(context, sourceUri).recipes;
     }
 
+    public static class BackupSummary {
+        public final int recipeCount;
+        public final int mealPlanCount;
+        public final int pantryItemCount;
+        public final int photoCount;
+
+        public BackupSummary(int recipeCount, int mealPlanCount, int pantryItemCount, int photoCount) {
+            this.recipeCount = recipeCount;
+            this.mealPlanCount = mealPlanCount;
+            this.pantryItemCount = pantryItemCount;
+            this.photoCount = photoCount;
+        }
+    }
+
+    public static BackupSummary inspectBackupSummary(BackupBundle bundle) {
+        if (bundle == null) return new BackupSummary(0, 0, 0, 0);
+        int photos = 0;
+        for (RecipeEntity r : bundle.recipes) {
+            if (r != null && r.getThumbnailUrl() != null && !r.getThumbnailUrl().isEmpty()) {
+                photos++;
+            }
+        }
+        return new BackupSummary(
+            bundle.recipes.size(),
+            bundle.mealPlans.size(),
+            bundle.pantryItems.size(),
+            photos
+        );
+    }
+
     public static BackupBundle importFullBackupFromJson(Context context, Uri sourceUri) {
         return importFullBackup(context, sourceUri);
     }

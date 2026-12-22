@@ -63,7 +63,8 @@
             android:label="@string/meal_planner_header"
             android:name=".MealPlannerActivity"
             android:exported="false"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Recipe Detail Activity -->
         <activity

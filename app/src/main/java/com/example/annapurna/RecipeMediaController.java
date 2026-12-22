@@ -66,6 +66,8 @@ public class RecipeMediaController {
     private WebChromeClient.CustomViewCallback customViewCallback;
     private FrameLayout fullscreenContainer;
     private WebChromeClient customWebChromeClient;
+    private WebView webViewPlayer;
+    private boolean webViewUnavailable = false;
 
     public RecipeMediaController(
             FragmentActivity activity,
@@ -77,10 +79,37 @@ public class RecipeMediaController {
         this.callbacks = callbacks;
     }
 
+    // WebView is instantiated lazily when an inline embed is played so opening recipes without
+    // WebView playback (or on devices missing a WebView provider) never crashes during inflation.
+    public void setupWebView() {
+        // Instantiation deferred to ensureWebView().
+    }
+
     // JavaScript is required exclusively for embedded YouTube/Instagram players restricted by LinkParserUtil.isAllowedEmbedUri.
     @SuppressLint("SetJavaScriptEnabled")
-    public void setupWebView() {
-        WebSettings settings = binding.webViewPlayer.getSettings();
+    private boolean ensureWebView() {
+        if (webViewPlayer != null) {
+            return true;
+        }
+        if (webViewUnavailable) {
+            return false;
+        }
+        try {
+            webViewPlayer = new WebView(activity);
+        } catch (Throwable t) {
+            Log.w(TAG, "WebView unavailable on device; falling back to external links", t);
+            webViewUnavailable = true;
+            webViewPlayer = null;
+            return false;
+        }
+
+        binding.webViewContainer.removeAllViews();
+        binding.webViewContainer.addView(webViewPlayer, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+
+        WebSettings settings = webViewPlayer.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
@@ -89,7 +118,7 @@ public class RecipeMediaController {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
 
-        binding.webViewPlayer.setWebViewClient(new WebViewClient() {
+        webViewPlayer.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request != null ? request.getUrl() : null;
@@ -159,7 +188,8 @@ public class RecipeMediaController {
             }
         };
 
-        binding.webViewPlayer.setWebChromeClient(customWebChromeClient);
+        webViewPlayer.setWebChromeClient(customWebChromeClient);
+        return true;
     }
 
     public boolean handleBackPressed() {
@@ -184,7 +214,10 @@ public class RecipeMediaController {
             player.release();
             player = null;
         }
-        binding.webViewPlayer.loadUrl("about:blank");
+        if (webViewPlayer != null) {
+            webViewPlayer.loadUrl("about:blank");
+        }
+        binding.webViewContainer.setVisibility(View.GONE);
     }
 
     public void onStart(RecipeEntity currentRecipe) {
@@ -201,11 +234,15 @@ public class RecipeMediaController {
     }
 
     public void onResume() {
-        binding.webViewPlayer.onResume();
+        if (webViewPlayer != null) {
+            webViewPlayer.onResume();
+        }
     }
 
     public void onPause() {
-        binding.webViewPlayer.onPause();
+        if (webViewPlayer != null) {
+            webViewPlayer.onPause();
+        }
     }
 
     public void onStop(RecipeEntity currentRecipe) {
@@ -228,12 +265,15 @@ public class RecipeMediaController {
             player.release();
             player = null;
         }
-        ViewParent parent = binding.webViewPlayer.getParent();
-        if (parent instanceof ViewGroup) {
-            ((ViewGroup) parent).removeView(binding.webViewPlayer);
+        if (webViewPlayer != null) {
+            ViewParent parent = webViewPlayer.getParent();
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(webViewPlayer);
+            }
+            webViewPlayer.loadUrl("about:blank");
+            webViewPlayer.destroy();
+            webViewPlayer = null;
         }
-        binding.webViewPlayer.loadUrl("about:blank");
-        binding.webViewPlayer.destroy();
     }
 
     public void openExternalVideoLink(RecipeEntity currentRecipe) {
@@ -305,8 +345,10 @@ public class RecipeMediaController {
 
         if (isInlineWebPlayerActive) {
             isInlineWebPlayerActive = false;
-            binding.webViewPlayer.loadUrl("about:blank");
-            binding.webViewPlayer.setVisibility(View.GONE);
+            if (webViewPlayer != null) {
+                webViewPlayer.loadUrl("about:blank");
+            }
+            binding.webViewContainer.setVisibility(View.GONE);
             showCoverOverlayForSocialVideo();
             binding.btnMediaPlayToggle.setText(R.string.action_play_here);
             return;
@@ -314,26 +356,26 @@ public class RecipeMediaController {
 
         if (LinkParserUtil.SOURCE_YOUTUBE.equalsIgnoreCase(activeEmbedSource)) {
             String videoId = LinkParserUtil.extractYouTubeId(activeVideoUrl);
-            if (videoId != null) {
+            if (videoId != null && ensureWebView()) {
                 isInlineWebPlayerActive = true;
                 binding.imgRecipeHero.setVisibility(View.GONE);
                 binding.layoutVideoPlayOverlay.setVisibility(View.GONE);
-                binding.webViewPlayer.setVisibility(View.VISIBLE);
+                binding.webViewContainer.setVisibility(View.VISIBLE);
                 String htmlData = LinkParserUtil.getYouTubeEmbedHtml(videoId);
-                binding.webViewPlayer.loadDataWithBaseURL(LinkParserUtil.EMBED_APP_ORIGIN, htmlData, "text/html", "utf-8", null);
+                webViewPlayer.loadDataWithBaseURL(LinkParserUtil.EMBED_APP_ORIGIN, htmlData, "text/html", "utf-8", null);
                 binding.btnMediaPlayToggle.setText(R.string.action_show_cover);
             } else {
                 openExternalVideoLink(currentRecipe);
             }
         } else if (LinkParserUtil.SOURCE_INSTAGRAM.equalsIgnoreCase(activeEmbedSource)) {
             String cleanUrl = LinkParserUtil.buildCleanInstagramPostUrl(activeVideoUrl);
-            if (cleanUrl.startsWith("https://")) {
+            if (cleanUrl.startsWith("https://") && ensureWebView()) {
                 isInlineWebPlayerActive = true;
                 binding.imgRecipeHero.setVisibility(View.GONE);
                 binding.layoutVideoPlayOverlay.setVisibility(View.GONE);
-                binding.webViewPlayer.setVisibility(View.VISIBLE);
+                binding.webViewContainer.setVisibility(View.VISIBLE);
                 String html = LinkParserUtil.getInstagramEmbedHtml(cleanUrl);
-                binding.webViewPlayer.loadDataWithBaseURL("https://www.instagram.com", html, "text/html", "utf-8", null);
+                webViewPlayer.loadDataWithBaseURL("https://www.instagram.com", html, "text/html", "utf-8", null);
                 binding.btnMediaPlayToggle.setText(R.string.action_show_cover);
             } else {
                 openExternalVideoLink(currentRecipe);
@@ -371,7 +413,7 @@ public class RecipeMediaController {
 
         if (videoPath.isEmpty()) {
             binding.playerView.setVisibility(View.GONE);
-            binding.webViewPlayer.setVisibility(View.GONE);
+            binding.webViewContainer.setVisibility(View.GONE);
             binding.layoutVideoPlayOverlay.setVisibility(View.GONE);
             binding.cardMediaBar.setVisibility(View.GONE);
             showHeroThumbnailOrHide(thumbUrl);
@@ -380,7 +422,7 @@ public class RecipeMediaController {
 
         if (LinkParserUtil.SOURCE_YOUTUBE.equalsIgnoreCase(source)) {
             binding.playerView.setVisibility(View.GONE);
-            binding.webViewPlayer.setVisibility(View.GONE);
+            binding.webViewContainer.setVisibility(View.GONE);
             showCoverOverlayForSocialVideo();
 
             String videoId = LinkParserUtil.extractYouTubeId(videoPath);
@@ -392,7 +434,7 @@ public class RecipeMediaController {
             binding.btnMediaOpenApp.setVisibility(View.VISIBLE);
         } else if (LinkParserUtil.SOURCE_INSTAGRAM.equalsIgnoreCase(source)) {
             binding.playerView.setVisibility(View.GONE);
-            binding.webViewPlayer.setVisibility(View.GONE);
+            binding.webViewContainer.setVisibility(View.GONE);
             showCoverOverlayForSocialVideo();
 
             binding.cardMediaBar.setVisibility(View.VISIBLE);
@@ -403,7 +445,7 @@ public class RecipeMediaController {
             binding.btnMediaOpenApp.setVisibility(View.VISIBLE);
         } else if (videoPath.startsWith("http://") || videoPath.startsWith("https://")) {
             binding.playerView.setVisibility(View.GONE);
-            binding.webViewPlayer.setVisibility(View.GONE);
+            binding.webViewContainer.setVisibility(View.GONE);
             binding.layoutVideoPlayOverlay.setVisibility(View.GONE);
             showHeroThumbnailOrHide(thumbUrl);
 
@@ -416,7 +458,7 @@ public class RecipeMediaController {
             isLocalVideoMode = true;
             playbackPosition = recipe.getVideoPlaybackPosition();
             binding.playerView.setVisibility(View.GONE);
-            binding.webViewPlayer.setVisibility(View.GONE);
+            binding.webViewContainer.setVisibility(View.GONE);
             showCoverOverlayForSocialVideo();
 
             binding.cardMediaBar.setVisibility(View.VISIBLE);

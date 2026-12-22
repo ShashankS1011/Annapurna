@@ -17,14 +17,9 @@
 
 ## Why Annapurna?
 
-**Privacy First & Works Offline**  
-No ads, no account sign-ups, and zero tracking. Your recipes and meal plans stay safely on your phone, never on a distant cloud server. You can back up or move your cookbook anytime with one tap.
-
-**Your Hands-Free Cooking Partner**  
-Cook stress-free with built-in timers, step-by-step voice instructions, and a screen that stays awake while your hands are messy. Cooking for a bigger crowd? Scale ingredient portions instantly with a single tap.
-
-**Smart Recipe & Meal Hub**  
-Save recipes instantly from YouTube, Instagram Reels, or your favorite food blogs using just a link. Plan your weekly meals in seconds, watch recipe videos right inside the app, and automatically generate your grocery shopping list.
+| Privacy First & Works Offline | Your Hands-Free Cooking Partner | Smart Recipe & Meal Hub |
+| :--- | :--- | :--- |
+| No ads, no account sign-ups, and zero tracking. Your recipes and meal plans stay safely on your phone, never on a distant cloud server. You can back up or move your cookbook anytime with one tap. | Cook stress-free with built-in timers, step-by-step voice instructions, and a screen that stays awake while your hands are messy. Cooking for a bigger crowd? Scale ingredient portions instantly with a single tap. | Save recipes instantly from YouTube, Instagram Reels, or your favorite food blogs using just a link. Plan your weekly meals in seconds, watch recipe videos right inside the app, and automatically generate your grocery shopping list. |
 
 ---
 

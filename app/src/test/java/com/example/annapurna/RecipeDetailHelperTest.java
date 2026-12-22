@@ -192,4 +192,13 @@ public class RecipeDetailHelperTest {
         assertEquals("Curd", plan.itemsToAdd.get(1).getName());
         assertEquals(2, plan.skippedDuplicates);
     }
+
+    @Test
+    public void testExtractStepTimerMinutes() {
+        assertEquals(15, RecipeDetailHelper.extractStepTimerMinutes("Simmer covered for 15 minutes."));
+        assertEquals(45, RecipeDetailHelper.extractStepTimerMinutes("Bake at 180C for 45 mins."));
+        assertEquals(120, RecipeDetailHelper.extractStepTimerMinutes("Marinate in fridge for 2 hours."));
+        assertEquals(0, RecipeDetailHelper.extractStepTimerMinutes("Garnish with chopped cilantro and serve."));
+        assertEquals(0, RecipeDetailHelper.extractStepTimerMinutes(null));
+    }
 }

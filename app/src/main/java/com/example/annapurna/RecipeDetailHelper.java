@@ -49,6 +49,35 @@ public final class RecipeDetailHelper {
         return Math.max(0, Math.min(index, stepCount - 1));
     }
 
+    private static final java.util.regex.Pattern DURATION_PATTERN =
+            java.util.regex.Pattern.compile("(?i)\\b(\\d{1,3})\\s*(?:min|mins|minute|minutes|hr|hrs|hour|hours)\\b");
+
+    /**
+     * Extracts timer duration in minutes from step instruction text (e.g. "Simmer for 15 minutes").
+     * Returns 0 if no duration pattern is detected.
+     */
+    public static int extractStepTimerMinutes(String stepText) {
+        if (stepText == null || stepText.trim().isEmpty()) {
+            return 0;
+        }
+        java.util.regex.Matcher matcher = DURATION_PATTERN.matcher(stepText);
+        if (matcher.find()) {
+            try {
+                String numStr = matcher.group(1);
+                String fullMatch = matcher.group(0);
+                if (numStr != null && fullMatch != null) {
+                    int val = Integer.parseInt(numStr);
+                    if (fullMatch.toLowerCase(Locale.US).contains("hr") || fullMatch.toLowerCase(Locale.US).contains("hour")) {
+                        return val * 60;
+                    }
+                    return val;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return 0;
+    }
+
     public static int totalTimeMinutes(RecipeEntity recipe) {
         return recipe.getPrepTimeMinutes() + recipe.getCookTimeMinutes();
     }

@@ -157,7 +157,7 @@ jobs:
             adb shell input keyevent KEYCODE_HOME || true
             adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
             sleep 3
-            ./gradlew connectedDebugAndroidTest --stacktrace || ./gradlew connectedDebugAndroidTest --stacktrace
+            ./gradlew connectedDebugAndroidTest --no-configuration-cache --stacktrace || ./gradlew connectedDebugAndroidTest --no-configuration-cache --stacktrace
 
       - name: Upload Instrumented Test Reports
         if: failure()

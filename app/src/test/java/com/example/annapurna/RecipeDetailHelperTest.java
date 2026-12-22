@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -200,5 +201,14 @@ public class RecipeDetailHelperTest {
         assertEquals(120, RecipeDetailHelper.extractStepTimerMinutes("Marinate in fridge for 2 hours."));
         assertEquals(0, RecipeDetailHelper.extractStepTimerMinutes("Garnish with chopped cilantro and serve."));
         assertEquals(0, RecipeDetailHelper.extractStepTimerMinutes(null));
+    }
+
+    @Test
+    public void testCalculateMacroPercentages() {
+        int[] macros = RecipeDetailHelper.calculateMacroPercentages(20f, 40f, 10f);
+        assertEquals(24, macros[0]);
+        assertEquals(48, macros[1]);
+        assertEquals(28, macros[2]);
+        assertArrayEquals(new int[]{0, 0, 0}, RecipeDetailHelper.calculateMacroPercentages(0f, 0f, 0f));
     }
 }

@@ -17,9 +17,14 @@
 
 ## Why Annapurna?
 
-| Privacy-First & Offline | Hands-Free Kitchen Assistant | Smart Recipe & Meal Hub |
-| :--- | :--- | :--- |
-| Zero ads, zero analytics, zero accounts—recipes and plans stay in local Room SQLite with full v3 JSON backup/restore, and nothing is uploaded; network access happens only for imports, video streaming, update checks, or translation-pack downloads you start. | Built-in stopwatch/countdown timers, TextToSpeech step-by-step voice guide, screen-awake cooking mode, and live serving/metric scaling. | Auto-import recipes from YouTube, Instagram Reels, or food blogs, play videos inline, plan 7-day macros, and auto-check grocery items from your pantry. |
+**Privacy First & Works Offline**  
+No ads, no account sign-ups, and zero tracking. Your recipes and meal plans stay safely on your phone, never on a distant cloud server. You can back up or move your cookbook anytime with one tap.
+
+**Your Hands-Free Cooking Partner**  
+Cook stress-free with built-in timers, step-by-step voice instructions, and a screen that stays awake while your hands are messy. Cooking for a bigger crowd? Scale ingredient portions instantly with a single tap.
+
+**Smart Recipe & Meal Hub**  
+Save recipes instantly from YouTube, Instagram Reels, or your favorite food blogs using just a link. Plan your weekly meals in seconds, watch recipe videos right inside the app, and automatically generate your grocery shopping list.
 
 ---
 

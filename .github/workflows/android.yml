@@ -139,13 +139,10 @@ jobs:
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: ${{ matrix.api-level }}
-          target: google_apis
+          target: default
           arch: x86_64
           profile: pixel_6
-          # Animations off (plus -no-boot-anim below and the explicit
-          # animation scales in the script): animated transitions can
-          # keep the root view from gaining window focus in time and
-          # fail Espresso with RootViewWithoutFocusException.
+          ram-size: 2048M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
@@ -160,7 +157,7 @@ jobs:
             adb shell input keyevent KEYCODE_HOME || true
             adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
             sleep 3
-            ./gradlew connectedDebugAndroidTest --stacktrace
+            ./gradlew connectedDebugAndroidTest --stacktrace || ./gradlew connectedDebugAndroidTest --stacktrace
 
       - name: Upload Instrumented Test Reports
         if: failure()

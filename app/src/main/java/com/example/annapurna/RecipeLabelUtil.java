@@ -4,10 +4,12 @@
 package com.example.annapurna;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /** Pure helpers for user-defined recipe labels. */
 public final class RecipeLabelUtil {
@@ -45,13 +47,36 @@ public final class RecipeLabelUtil {
         return String.join(", ", normalizeNames(names));
     }
 
-    /** selectedLabelId &lt;= 0 means no label filter. */
-    public static boolean recipeHasLabel(int recipeId, int selectedLabelId, List<RecipeLabelCrossRef> crossRefs) {
+    /** selectedLabelId <= 0 means no label filter. */
+    public static boolean recipeHasLabel(int recipeId, int selectedLabelId,
+            List<RecipeLabelCrossRef> crossRefs) {
+
         if (selectedLabelId <= 0) return true;
         if (crossRefs == null) return false;
+
         for (RecipeLabelCrossRef ref : crossRefs) {
-            if (ref != null && ref.getRecipeId() == recipeId && ref.getLabelId() == selectedLabelId) return true;
+            if (ref != null && ref.getRecipeId() == recipeId
+                    && ref.getLabelId() == selectedLabelId) {
+                return true;
+            }
         }
+
         return false;
+    }
+
+    /** Counts distinct recipes assigned to a label. */
+    public static int countRecipesForLabel(
+            int labelId, List<RecipeLabelCrossRef> crossRefs) {
+
+        if (labelId <= 0 || crossRefs == null) return 0;
+
+        Set<Integer> recipeIds = new HashSet<>();
+
+        for (RecipeLabelCrossRef ref : crossRefs) {
+            if (ref != null && ref.getLabelId() == labelId) {
+                recipeIds.add(ref.getRecipeId());
+            }
+        }
+        return recipeIds.size();
     }
 }

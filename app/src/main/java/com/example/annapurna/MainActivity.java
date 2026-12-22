@@ -164,6 +164,7 @@ public class MainActivity extends BaseActivity {
         recipeViewModel.getAllRecipes().observe(this, recipes -> {
             fullRecipeList = recipes != null ? recipes : new ArrayList<>();
             updateCategoryChipCounts();
+            rebuildLabelChips();
             filterRecipes(binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "");
             refreshDetailPane();
         });
@@ -192,6 +193,7 @@ public class MainActivity extends BaseActivity {
         });
         recipeViewModel.getAllLabelCrossRefs().observe(this, refs -> {
             labelCrossRefs = refs != null ? refs : new ArrayList<>();
+            rebuildLabelChips();
             filterRecipes(currentSearchQuery());
         });
 
@@ -545,9 +547,20 @@ public class MainActivity extends BaseActivity {
 
     private void rebuildLabelChips() {
         binding.chipGroupLabels.removeAllViews();
-        addLabelChip(0, getString(R.string.cat_all_labels));
+
+        // Show total recipe count for All Labels.
+        addLabelChip(0, getString(R.string.cat_with_count,
+                getString(R.string.cat_all_labels), fullRecipeList.size()));
+
+        // Show recipe count for each individual label.
         for (RecipeLabelEntity label : allLabels) {
-            addLabelChip(label.getId(), label.getName() != null ? label.getName() : "");
+            String name = label.getName() != null ? label.getName() : "";
+
+            int count = RecipeLabelUtil.countRecipesForLabel(
+                    label.getId(), labelCrossRefs);
+
+            addLabelChip(label.getId(),
+                    getString(R.string.cat_with_count, name, count));
         }
     }
 

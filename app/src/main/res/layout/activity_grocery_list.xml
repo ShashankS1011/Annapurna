@@ -13,26 +13,27 @@
         android:background="?attr/kitchenBg"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="14dp"
-        android:paddingBottom="10dp">
+        android:paddingStart="12dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="8dp">
 
         <ImageView
             android:id="@+id/btnGroceryBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:contentDescription="@string/desc_back"
             android:focusable="true"
-            android:padding="8dp"
+            android:padding="12dp"
             android:src="@drawable/ic_back"
             app:tint="?attr/kitchenTextMain" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:fontFamily="sans-serif-bold"
             android:text="@string/title_grocery_list"
@@ -41,41 +42,41 @@
 
         <ImageButton
             android:id="@+id/btnSortGrocery"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_sort_grocery"
-            android:padding="10dp"
+            android:padding="12dp"
             android:src="@drawable/ic_sort"
             app:tint="?attr/kitchenTextMain" />
 
         <ImageButton
             android:id="@+id/btnCopyGrocery"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_copy_grocery"
-            android:padding="10dp"
+            android:padding="12dp"
             android:src="@drawable/ic_content_copy"
             app:tint="?attr/kitchenTextMain" />
 
         <ImageButton
             android:id="@+id/btnShareGrocery"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_share_grocery"
-            android:padding="10dp"
+            android:padding="12dp"
             android:src="@drawable/ic_share"
             app:tint="?attr/kitchenTextMain" />
 
         <ImageButton
             android:id="@+id/btnClearPurchased"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_clear_purchased"
-            android:padding="10dp"
+            android:padding="12dp"
             android:src="@drawable/ic_delete"
             app:tint="?attr/kitchenTextMain" />
 
@@ -89,7 +90,7 @@
         android:layout_marginTop="4dp"
         android:layout_marginBottom="12dp"
         app:cardBackgroundColor="?attr/kitchenSurface"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="18dp"
         app:cardElevation="0dp"
         app:strokeColor="?attr/kitchenOutline"
         app:strokeWidth="1dp">
@@ -116,10 +117,10 @@
                     android:textSize="14sp" />
 
                 <TextView
-                    android:accessibilityLiveRegion="polite"
                     android:id="@+id/tvProgressCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
                     android:fontFamily="sans-serif-bold"
                     android:textColor="?attr/kitchenAccent"
                     android:textSize="14sp"
@@ -131,10 +132,10 @@
                  the bar itself out of the accessibility tree. -->
             <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/pbGroceryProgress"
-                android:importantForAccessibility="no"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
+                android:importantForAccessibility="no"
                 app:indicatorColor="?attr/kitchenPrimary"
                 app:trackColor="?attr/kitchenSurfaceTonal"
                 app:trackCornerRadius="6dp"
@@ -142,83 +143,116 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Quick Add Item Input -->
+    <!-- Material 3 Quick Add Item Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="10dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <EditText
-            android:id="@+id/etAddGroceryItem"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="8dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_search"
-            android:hint="@string/hint_add_grocery_item"
-            android:imeOptions="actionDone"
-            android:importantForAutofill="no"
-            android:inputType="textCapWords"
-            android:paddingHorizontal="16dp"
-            android:textColor="?attr/kitchenTextMain"
-            android:textColorHint="?attr/kitchenTextSecondary"
-            android:textSize="14sp" />
+            app:cardBackgroundColor="?attr/kitchenSurfaceTonal"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/kitchenOutline"
+            app:strokeWidth="1dp">
+
+            <EditText
+                android:id="@+id/etAddGroceryItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:drawableStart="@drawable/ic_add"
+                android:drawablePadding="10dp"
+                android:drawableTint="?attr/kitchenTextSecondary"
+                android:hint="@string/hint_add_grocery_item"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="textCapWords"
+                android:minHeight="48dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="10dp"
+                android:textColor="?attr/kitchenTextMain"
+                android:textColorHint="?attr/kitchenTextSecondary"
+                android:textSize="14sp" />
+        </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.button.MaterialButton
-            android:contentDescription="@string/desc_add_grocery_item"
             android:id="@+id/btnAddGroceryItem"
             style="@style/Widget.Material3.Button"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/desc_add_grocery_item"
+            android:minHeight="48dp"
             android:text="@string/action_add"
             android:textColor="@color/white"
             app:backgroundTint="?attr/kitchenPrimary"
-            app:cornerRadius="14dp" />
+            app:cornerRadius="24dp" />
     </LinearLayout>
 
-    <LinearLayout
+    <!-- Horizontally scrollable action pills so long localized labels never wrap tightly -->
+    <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="8dp"
-        android:orientation="horizontal">
+        android:layout_marginBottom="10dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:scrollbars="none">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnManagePantry"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:paddingHorizontal="4dp"
-            android:text="@string/action_manage_pantry"
-            android:textColor="?attr/kitchenAccent"
-            android:textSize="12sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnCheckPantry"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:paddingHorizontal="4dp"
-            android:text="@string/action_check_pantry"
-            android:textColor="?attr/kitchenAccent"
-            android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnManagePantry"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:minHeight="40dp"
+                android:paddingHorizontal="14dp"
+                android:text="@string/action_manage_pantry"
+                android:textColor="?attr/kitchenOnPrimaryContainer"
+                android:textSize="12sp"
+                app:backgroundTint="?attr/kitchenPrimaryContainer"
+                app:cornerRadius="12dp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnClearAll"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.9"
-            android:paddingHorizontal="4dp"
-            android:text="@string/action_clear_all"
-            android:textColor="@color/error"
-            android:textSize="12sp" />
-    </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCheckPantry"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:minHeight="40dp"
+                android:paddingHorizontal="14dp"
+                android:text="@string/action_check_pantry"
+                android:textColor="?attr/kitchenAccent"
+                android:textSize="12sp"
+                app:cornerRadius="12dp"
+                app:strokeColor="?attr/kitchenOutline" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnClearAll"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:paddingHorizontal="14dp"
+                android:text="@string/action_clear_all"
+                android:textColor="@color/error"
+                android:textSize="12sp"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/error" />
+        </LinearLayout>
+    </HorizontalScrollView>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvGroceryList"
@@ -246,23 +280,23 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-bold"
-            android:gravity="center"
-            android:text="@string/empty_grocery_title"
-            android:textColor="?attr/kitchenTextMain"
-            android:textSize="18sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-bold"
+                android:gravity="center"
+                android:text="@string/empty_grocery_title"
+                android:textColor="?attr/kitchenTextMain"
+                android:textSize="18sp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:text="@string/empty_grocery_subtitle"
-            android:textColor="?attr/kitchenTextSecondary"
-            android:textSize="14sp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="@string/empty_grocery_subtitle"
+                android:textColor="?attr/kitchenTextSecondary"
+                android:textSize="14sp" />
         </LinearLayout>
     </ScrollView>
 

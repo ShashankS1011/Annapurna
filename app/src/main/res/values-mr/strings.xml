@@ -602,4 +602,12 @@
     <string name="update_available_dialog_msg">अन्नपूर्णा ची नवीन आवृत्ती (%1$s) GitHub वर उपलब्ध आहे.</string>
     <string name="action_download_update">डाउनलोड करा</string>
     <string name="update_available_format">नवीन अपडेट उपलब्ध आहे (%1$s)</string>
+
+    <string name="nav_recipes">पाककृती</string>
+
+    <string name="nav_planner">नियोजक</string>
+
+    <string name="settings_theme_preview">सक्रिय रंगछटा पूर्वावलोकन</string>
+
+    <string name="desc_recipe_thumbnail">पाककृती पूर्वावलोकन प्रतिमा</string>
 </resources>

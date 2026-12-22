@@ -100,8 +100,27 @@ public class AppDatabaseMigrationTest {
     }
 
     @Test
-    public void migrate5To8FullChainPreservesAllData() throws IOException {
-        String dbName = TEST_DB + "-5-8";
+    public void migrate8To9AddsRecipeIndexes() throws IOException {
+        String dbName = TEST_DB + "-8-9";
+        try (SupportSQLiteDatabase db = helper.createDatabase(dbName, 8)) {
+            db.execSQL("INSERT INTO recipes (name, chef, category, videoPath, prepTimeMinutes, cookTimeMinutes, videoPlaybackPosition, isFavorite, servings) "
+                    + "VALUES ('Poha', 'Mom', 'Breakfast', '', 5, 10, 0, 1, 2)");
+        }
+        try (SupportSQLiteDatabase db = helper.runMigrationsAndValidate(
+                dbName, 9, true, AppDatabase.MIGRATION_8_9)) {
+            try (android.database.Cursor cursor = db.query(
+                    "SELECT name, category, isFavorite FROM recipes WHERE name = 'Poha'")) {
+                assertTrue(cursor.moveToFirst());
+                assertEquals("Poha", cursor.getString(0));
+                assertEquals("Breakfast", cursor.getString(1));
+                assertEquals(1, cursor.getInt(2));
+            }
+        }
+    }
+
+    @Test
+    public void migrate5To9FullChainPreservesAllData() throws IOException {
+        String dbName = TEST_DB + "-5-9";
         try (SupportSQLiteDatabase db = helper.createDatabase(dbName, 5)) {
             db.execSQL("INSERT INTO recipes (name, chef, category, videoPath, prepTimeMinutes, cookTimeMinutes, isFavorite, videoPlaybackPosition) "
                     + "VALUES ('Khichdi', 'Mom', 'Main Course', '', 10, 20, 1, 0)");
@@ -114,9 +133,10 @@ public class AppDatabaseMigrationTest {
         }
 
         // The same migration chain AppDatabase.getInstance registers,
-        // validated against the exported v8 schema.
-        try (SupportSQLiteDatabase db = helper.runMigrationsAndValidate(dbName, 8, true,
-                AppDatabase.MIGRATION_5_6, AppDatabase.MIGRATION_6_7, AppDatabase.MIGRATION_7_8)) {
+        // validated against the exported v9 schema.
+        try (SupportSQLiteDatabase db = helper.runMigrationsAndValidate(dbName, 9, true,
+                AppDatabase.MIGRATION_5_6, AppDatabase.MIGRATION_6_7,
+                AppDatabase.MIGRATION_7_8, AppDatabase.MIGRATION_8_9)) {
             try (android.database.Cursor cursor = db.query(
                     "SELECT name, chef, isFavorite, servings FROM recipes")) {
                 assertTrue(cursor.moveToFirst());

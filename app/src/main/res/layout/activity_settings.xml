@@ -23,11 +23,13 @@
 
             <ImageView
                 android:id="@+id/btnBack"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
                 android:contentDescription="@string/desc_back"
-                android:padding="8dp"
+                android:focusable="true"
+                android:padding="12dp"
                 android:src="@drawable/ic_back"
                 app:tint="?attr/kitchenTextMain" />
 
@@ -189,63 +191,126 @@
             app:strokeColor="?attr/kitchenOutline"
             app:strokeWidth="1dp">
 
-            <RadioGroup
-                android:id="@+id/rgThemes"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:orientation="vertical"
                 android:padding="16dp">
 
-                <RadioButton
-                    android:id="@+id/rbKesar"
+                <!-- Active Kitchen Theme Live Palette Preview -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:paddingVertical="8dp"
-                    android:text="@string/theme_kesar"
-                    android:textColor="?attr/kitchenTextMain"
-                    android:textSize="15sp" />
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_search"
+                    android:backgroundTint="?attr/kitchenSurfaceTonal"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp">
 
-                <RadioButton
-                    android:id="@+id/rbTulsi"
+                    <View
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/bg_pill"
+                        android:backgroundTint="?attr/kitchenPrimary" />
+
+                    <View
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_pill"
+                        android:backgroundTint="?attr/kitchenAccent" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/settings_theme_preview"
+                        android:textColor="?attr/kitchenTextMain"
+                        android:textSize="13sp" />
+
+                    <View
+                        android:layout_width="28dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/bg_pill"
+                        android:backgroundTint="?attr/kitchenPrimaryContainer" />
+                </LinearLayout>
+
+                <RadioGroup
+                    android:id="@+id/rgThemes"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:paddingVertical="8dp"
-                    android:text="@string/theme_tulsi"
-                    android:textColor="?attr/kitchenTextMain"
-                    android:textSize="15sp" />
+                    android:layout_height="wrap_content">
 
-                <RadioButton
-                    android:id="@+id/rbMitti"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:paddingVertical="8dp"
-                    android:text="@string/theme_mitti"
-                    android:textColor="?attr/kitchenTextMain"
-                    android:textSize="15sp" />
+                    <RadioButton
+                        android:id="@+id/rbKesar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/bg_swatch_kesar"
+                        android:drawablePadding="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:minHeight="48dp"
+                        android:paddingVertical="8dp"
+                        android:text="@string/theme_kesar"
+                        android:textColor="?attr/kitchenTextMain"
+                        android:textSize="15sp" />
 
-                <RadioButton
-                    android:id="@+id/rbMasala"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:paddingVertical="8dp"
-                    android:text="@string/theme_masala"
-                    android:textColor="?attr/kitchenTextMain"
-                    android:textSize="15sp" />
+                    <RadioButton
+                        android:id="@+id/rbTulsi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/bg_swatch_tulsi"
+                        android:drawablePadding="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:minHeight="48dp"
+                        android:paddingVertical="8dp"
+                        android:text="@string/theme_tulsi"
+                        android:textColor="?attr/kitchenTextMain"
+                        android:textSize="15sp" />
 
-                <RadioButton
-                    android:id="@+id/rbHaldi"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:paddingVertical="8dp"
-                    android:text="@string/theme_haldi"
-                    android:textColor="?attr/kitchenTextMain"
-                    android:textSize="15sp" />
+                    <RadioButton
+                        android:id="@+id/rbMitti"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/bg_swatch_mitti"
+                        android:drawablePadding="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:minHeight="48dp"
+                        android:paddingVertical="8dp"
+                        android:text="@string/theme_mitti"
+                        android:textColor="?attr/kitchenTextMain"
+                        android:textSize="15sp" />
 
-            </RadioGroup>
+                    <RadioButton
+                        android:id="@+id/rbMasala"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/bg_swatch_masala"
+                        android:drawablePadding="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:minHeight="48dp"
+                        android:paddingVertical="8dp"
+                        android:text="@string/theme_masala"
+                        android:textColor="?attr/kitchenTextMain"
+                        android:textSize="15sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbHaldi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/bg_swatch_haldi"
+                        android:drawablePadding="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:minHeight="48dp"
+                        android:paddingVertical="8dp"
+                        android:text="@string/theme_haldi"
+                        android:textColor="?attr/kitchenTextMain"
+                        android:textSize="15sp" />
+
+                </RadioGroup>
+            </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <!-- SECTION 3: Cooking Assistance -->

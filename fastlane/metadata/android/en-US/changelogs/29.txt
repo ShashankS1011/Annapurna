@@ -1,0 +1,6 @@
+v2.13.0 Release:
+- Moved primary home navigation into a bottom Material 3 bar and decluttered the header.
+- Raised icon button touch targets to 48dp and converted grocery actions into a scrollable pill bar.
+- Redesigned recipe cards with tonal category pills, separate metadata text, and rounded ripple feedback.
+- Upgraded the tablet two pane detail preview into a rounded card with thumbnail preview and header labels.
+- Added visual Kitchen Theme color swatches in Settings, rounded Recipe Detail hero framing, and Room schema v9 index migration.

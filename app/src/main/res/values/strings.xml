@@ -602,4 +602,12 @@
     <string name="welcome_line_4">A recipe is a memory you can taste.</string>
 
     <string name="welcome_line_5">Every dish has a story.</string>
+
+    <string name="nav_recipes">Recipes</string>
+
+    <string name="nav_planner">Planner</string>
+
+    <string name="settings_theme_preview">Active Palette Preview</string>
+
+    <string name="desc_recipe_thumbnail">Recipe preview image</string>
 </resources>

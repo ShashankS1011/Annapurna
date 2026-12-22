@@ -1,0 +1,20 @@
+ui/ux:
+  - "app/src/main/res/layout/**/*"
+  - "app/src/main/res/values*/**/*"
+  - "app/src/main/res/drawable/**/*"
+
+database:
+  - "app/src/main/java/com/example/annapurna/*Dao.java"
+  - "app/src/main/java/com/example/annapurna/*Entity.java"
+  - "app/src/main/java/com/example/annapurna/AppDatabase.java"
+  - "app/schemas/**/*"
+
+automation:
+  - "scripts/**/*"
+  - ".github/workflows/**/*"
+  - "fastlane/**/*"
+
+documentation:
+  - "docs/**/*"
+  - "*.md"
+  - "CITATION.cff"

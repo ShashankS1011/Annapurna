@@ -530,7 +530,7 @@ public class BackupHelper {
      * such as recipe_photos/sub/photo.jpg, are not traversal and keep
      * their existing handling (skipped via isSafeSingleFilename).
      */
-    private static boolean isTraversalOrAbsoluteEntryName(String entryName) {
+    static boolean isTraversalOrAbsoluteEntryName(String entryName) {
         if (entryName == null || entryName.isEmpty()) return false;
         if (entryName.startsWith("/")) return true;
         // Windows absolute path, e.g. C:/evil after backslash normalization.

@@ -1,0 +1,28 @@
+default_platform(:android)
+
+platform :android do
+  desc "Run unit tests and JaCoCo coverage"
+  lane :test do
+    gradle(task: "testDebugUnitTestCoverage", project_dir: ".")
+  end
+
+  desc "Capture automated UI screenshots across phone & tablet layouts"
+  lane :screenshots do
+    screengrab(
+      locales: ["en-US"],
+      clear_previous_screenshots: true,
+      output_directory: "fastlane/metadata/android/en-US/images/phoneScreenshots"
+    )
+  end
+
+  desc "Build release AAB and publish to Google Play Store internal track"
+  lane :deploy_internal do
+    gradle(task: "bundleRelease", project_dir: ".")
+    upload_to_play_store(
+      track: "internal",
+      aab: "app/build/outputs/bundle/release/app-release.aab",
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

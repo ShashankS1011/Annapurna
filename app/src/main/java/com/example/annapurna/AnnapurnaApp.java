@@ -32,6 +32,7 @@ public class AnnapurnaApp extends Application {
         // one check now; de-duplication stops repeat notifications.
         PantryExpiryNotifier.schedulePeriodicCheck(this);
         diskIOExecutor.execute(() -> PantryExpiryNotifier.checkAndNotify(this));
+        diskIOExecutor.execute(() -> MediaStorageCleanupUtil.cleanupOrphanedLocalMedia(this));
     }
 
     public ExecutorService getDiskIOExecutor() {

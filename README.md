@@ -9,7 +9,7 @@
 [![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
 [![Good First Issues](https://img.shields.io/github/issues/ShashankS1011/Annapurna/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
-**Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v8), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
+**Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v9), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
 
 ![Annapurna Showcase Banner](docs/social-preview-m3.png)
 
@@ -25,10 +25,10 @@
 
 ## Download & Install
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v2.12.3-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.12.3)
+[![Download APK](https://img.shields.io/badge/Download_APK-v2.13.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.13.0)
 [![Obtainium Ready](https://img.shields.io/badge/Track_Updates-Obtainium-6750A4?style=for-the-badge&logo=android&logoColor=white)](https://obtainium.imranr.dev/)
 
-* **Direct APK:** [Download v2.12.3 APK](https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.3/Annapurna-v2.12.3.apk) | [Latest Release](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+* **Direct APK:** [Download v2.13.0 APK](https://github.com/ShashankS1011/Annapurna/releases/download/v2.13.0/Annapurna-v2.13.0.apk) | [Latest Release](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
 * **Auto-Update with [Obtainium](https://obtainium.imranr.dev/):** Tap **Add App** in Obtainium and paste `https://github.com/ShashankS1011/Annapurna` to receive automatic GitHub release updates directly on your phone.
 
 ---
@@ -147,7 +147,7 @@ graph TD
 ```
 Annapurna/
 ├── app/
-│   ├── schemas/com.example.annapurna.AppDatabase/   # Exported Room schemas (v5-v8)
+│   ├── schemas/com.example.annapurna.AppDatabase/   # Exported Room schemas (v5-v9)
 │   └── src/
 │       ├── main/
 │       │   ├── java/com/example/annapurna/

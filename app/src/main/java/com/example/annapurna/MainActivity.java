@@ -10,7 +10,6 @@ import android.text.TextWatcher;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
@@ -30,6 +29,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.example.annapurna.databinding.ActivityMainBinding;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
@@ -211,6 +211,7 @@ public class MainActivity extends BaseActivity {
         });
         binding.btnSettings
                 .setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        binding.navRecipes.setOnClickListener(v -> binding.rvRecipes.smoothScrollToPosition(0));
         binding.btnGrocery.setOnClickListener(v -> {
             ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_GROCERY_LIST);
             startActivity(new Intent(MainActivity.this, GroceryListActivity.class));
@@ -299,25 +300,17 @@ public class MainActivity extends BaseActivity {
             super.applyWindowInsetsToRoot();
             return;
         }
-        final int rvInitialBottom = binding.rvRecipes.getPaddingBottom();
-        final ViewGroup.MarginLayoutParams fabLp = (ViewGroup.MarginLayoutParams) binding.fabAddRecipe
-                .getLayoutParams();
-        final int fabInitialBottomMargin = fabLp.bottomMargin;
-        final int fabInitialEndMargin = fabLp.getMarginEnd();
+        final int navInitialBottomPadding = binding.bottomNavContainer.getPaddingBottom();
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, windowInsets) -> {
             Insets bars = windowInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             v.setPadding(bars.left, bars.top, bars.right, 0);
-            binding.rvRecipes.setPadding(
-                    binding.rvRecipes.getPaddingLeft(),
-                    binding.rvRecipes.getPaddingTop(),
-                    binding.rvRecipes.getPaddingRight(),
-                    rvInitialBottom + bars.bottom);
-            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) binding.fabAddRecipe.getLayoutParams();
-            params.bottomMargin = fabInitialBottomMargin + bars.bottom;
-            params.setMarginEnd(fabInitialEndMargin);
-            binding.fabAddRecipe.setLayoutParams(params);
+            binding.bottomNavContainer.setPadding(
+                    binding.bottomNavContainer.getPaddingLeft(),
+                    binding.bottomNavContainer.getPaddingTop(),
+                    binding.bottomNavContainer.getPaddingRight(),
+                    navInitialBottomPadding + bars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
     }
@@ -412,17 +405,47 @@ public class MainActivity extends BaseActivity {
             return;
         }
         selectedRecipeId = -1;
+        binding.cardDetailPaneThumb.setVisibility(View.GONE);
+        Glide.with(this).clear(binding.imgDetailPaneThumb);
+        binding.txtDetailPaneCategory.setVisibility(View.GONE);
         binding.txtDetailPaneName.setText(R.string.detail_pane_placeholder);
         binding.txtDetailPaneMeta.setText("");
+        binding.tvDetailPaneIngredientsLabel.setVisibility(View.GONE);
         binding.txtDetailPaneIngredients.setText("");
         binding.btnOpenFullRecipe.setVisibility(View.GONE);
     }
 
     private void showDetailPane(RecipeEntity recipe) {
+        String thumbUrl = recipe.getThumbnailUrl();
+        String videoPath = recipe.getVideoPath();
+        boolean isLocalVideo = videoPath != null && !videoPath.trim().isEmpty()
+                && LinkParserUtil.SOURCE_LOCAL.equalsIgnoreCase(recipe.getVideoSource())
+                && !videoPath.startsWith("http");
+        if (thumbUrl != null && !thumbUrl.trim().isEmpty()) {
+            binding.cardDetailPaneThumb.setVisibility(View.VISIBLE);
+            Glide.with(this).load(thumbUrl.trim()).into(binding.imgDetailPaneThumb);
+        } else if (isLocalVideo) {
+            binding.cardDetailPaneThumb.setVisibility(View.VISIBLE);
+            Glide.with(this).load(android.net.Uri.parse(videoPath)).into(binding.imgDetailPaneThumb);
+        } else {
+            binding.cardDetailPaneThumb.setVisibility(View.GONE);
+            Glide.with(this).clear(binding.imgDetailPaneThumb);
+        }
+
+        String category = recipe.getCategory() != null
+                ? RecipeAdapter.localizeCategory(this, recipe.getCategory()).trim()
+                : "";
+        if (!category.isEmpty()) {
+            binding.txtDetailPaneCategory.setText(category);
+            binding.txtDetailPaneCategory.setVisibility(View.VISIBLE);
+        } else {
+            binding.txtDetailPaneCategory.setVisibility(View.GONE);
+        }
+
         binding.txtDetailPaneName.setText(recipe.getName());
         List<String> meta = new ArrayList<>();
-        if (recipe.getCategory() != null && !recipe.getCategory().trim().isEmpty()) {
-            meta.add(recipe.getCategory().trim());
+        if (recipe.getChef() != null && !recipe.getChef().trim().isEmpty()) {
+            meta.add(getString(R.string.label_by_chef, recipe.getChef().trim()));
         }
         if (recipe.getPrepTimeMinutes() > 0) {
             meta.add(getString(R.string.meta_prep_mins, recipe.getPrepTimeMinutes()));
@@ -435,6 +458,7 @@ public class MainActivity extends BaseActivity {
         }
         binding.txtDetailPaneMeta.setText(String.join(" \u2022 ", meta));
         String ingredients = recipe.getIngredients();
+        binding.tvDetailPaneIngredientsLabel.setVisibility(View.VISIBLE);
         binding.txtDetailPaneIngredients.setText(
                 ingredients != null && !ingredients.trim().isEmpty()
                         ? ingredients.trim()

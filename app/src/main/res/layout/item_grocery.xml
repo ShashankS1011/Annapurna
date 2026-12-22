@@ -6,8 +6,9 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
     app:cardBackgroundColor="?attr/kitchenSurface"
-    app:cardCornerRadius="14dp"
+    app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
+    app:rippleColor="?attr/kitchenPrimaryContainer"
     app:strokeColor="?attr/kitchenOutline"
     app:strokeWidth="1dp">
 
@@ -23,6 +24,8 @@
             android:id="@+id/cbGroceryItem"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
             android:buttonTint="?attr/kitchenPrimary" />
 
         <LinearLayout
@@ -30,15 +33,15 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:paddingStart="8dp"
+            android:paddingStart="6dp"
             android:paddingEnd="8dp">
 
             <TextView
                 android:id="@+id/tvGroceryName"
                 android:layout_width="wrap_content"
-                android:importantForAccessibility="no"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
+                android:importantForAccessibility="no"
                 android:textColor="?attr/kitchenTextMain"
                 android:textSize="15sp"
                 tools:text="Ingredient Item" />
@@ -46,10 +49,10 @@
             <TextView
                 android:id="@+id/tvGrocerySource"
                 android:layout_width="wrap_content"
-                android:importantForAccessibility="no"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:fontFamily="sans-serif"
+                android:importantForAccessibility="no"
                 android:textColor="?attr/kitchenTextSecondary"
                 android:textSize="12sp"
                 tools:text="Source: Recipe Name" />
@@ -57,11 +60,11 @@
 
         <ImageButton
             android:id="@+id/btnDeleteGrocery"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_delete_item"
-            android:padding="8dp"
+            android:padding="12dp"
             android:src="@drawable/ic_delete"
             app:tint="?attr/kitchenTextSecondary" />
 

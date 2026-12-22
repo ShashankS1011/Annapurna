@@ -108,6 +108,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
         private final TextView txtName;
         private final TextView txtChef;
         private final TextView txtCategory;
+        private final TextView txtMeta;
         private final ImageButton btnFavorite;
         private final ImageView imgVideoBadge;
 
@@ -120,6 +121,7 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
             txtName = itemView.findViewById(R.id.txtItemName);
             txtChef = itemView.findViewById(R.id.txtItemChef);
             txtCategory = itemView.findViewById(R.id.txtItemCategory);
+            txtMeta = itemView.findViewById(R.id.txtItemMeta);
             btnFavorite = itemView.findViewById(R.id.btnItemFavorite);
             imgVideoBadge = itemView.findViewById(R.id.imgItemVideoBadge);
         }
@@ -129,23 +131,30 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
             if (txtName != null) txtName.setText(recipe.getName());
             if (txtChef != null) {
                 String chef = recipe.getChef();
-                txtChef.setText(chef != null && !chef.trim().isEmpty()
-                        ? ctx.getString(R.string.label_by_chef, chef)
-                        : "");
+                boolean hasChef = chef != null && !chef.trim().isEmpty();
+                txtChef.setVisibility(hasChef ? View.VISIBLE : View.GONE);
+                txtChef.setText(hasChef ? ctx.getString(R.string.label_by_chef, chef.trim()) : "");
             }
             if (txtCategory != null) {
+                String catLabel = recipe.getCategory() != null
+                        ? localizeCategory(ctx, recipe.getCategory()).trim()
+                        : "";
+                txtCategory.setVisibility(!catLabel.isEmpty() ? View.VISIBLE : View.GONE);
+                txtCategory.setText(catLabel);
+            }
+            if (txtMeta != null) {
                 StringBuilder meta = new StringBuilder();
-                if (recipe.getCategory() != null) {
-                    meta.append(localizeCategory(ctx, recipe.getCategory()));
-                }
                 int totalTime = recipe.getPrepTimeMinutes() + recipe.getCookTimeMinutes();
                 if (totalTime > 0) {
-                    meta.append(" • ").append(totalTime).append("m");
+                    meta.append(totalTime).append("m");
                 }
                 if (recipe.getDifficulty() != null && !recipe.getDifficulty().trim().isEmpty()) {
-                    meta.append(" • ").append(localizeDifficulty(ctx, recipe.getDifficulty()));
+                    if (meta.length() > 0) meta.append(" • ");
+                    meta.append(localizeDifficulty(ctx, recipe.getDifficulty()));
                 }
-                txtCategory.setText(meta.toString());
+                String metaText = meta.toString();
+                txtMeta.setVisibility(!metaText.isEmpty() ? View.VISIBLE : View.GONE);
+                txtMeta.setText(metaText);
             }
 
             if (cardItemThumb != null && imgItemThumbnail != null) {
@@ -213,6 +222,10 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
             if (txtCategory != null && txtCategory.getText().length() > 0) {
                 if (details.length() > 0) details.append(". ");
                 details.append(txtCategory.getText());
+            }
+            if (txtMeta != null && txtMeta.getText().length() > 0) {
+                if (details.length() > 0) details.append(". ");
+                details.append(txtMeta.getText());
             }
             if (details.length() > 0) details.append(". ");
             details.append(ctx.getString(

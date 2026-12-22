@@ -146,6 +146,8 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
+            adb wait-for-device
+            adb devices
             adb shell settings put global window_animation_scale 0
             adb shell settings put global transition_animation_scale 0
             adb shell settings put global animator_duration_scale 0
@@ -156,8 +158,8 @@ jobs:
             adb shell input keyevent KEYCODE_MENU || true
             adb shell input keyevent KEYCODE_HOME || true
             adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
-            sleep 3
-            ./gradlew connectedDebugAndroidTest --no-configuration-cache --stacktrace || ./gradlew connectedDebugAndroidTest --no-configuration-cache --stacktrace
+            sleep 5
+            ./gradlew connectedDebugAndroidTest --no-daemon --no-configuration-cache --stacktrace || ./gradlew connectedDebugAndroidTest --no-daemon --no-configuration-cache --stacktrace
 
       - name: Upload Instrumented Test Reports
         if: failure()

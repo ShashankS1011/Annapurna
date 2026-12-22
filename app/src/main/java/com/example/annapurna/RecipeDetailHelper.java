@@ -101,6 +101,24 @@ public final class RecipeDetailHelper {
     }
 
     /**
+     * Calculates proportional calorie percentage distribution for Protein (4 kcal/g),
+     * Carbs (4 kcal/g), and Fats (9 kcal/g). Returns int array [proteinPct, carbsPct, fatsPct].
+     */
+    public static int[] calculateMacroPercentages(float proteinGrams, float carbsGrams, float fatsGrams) {
+        float pCal = Math.max(0, proteinGrams) * 4.0f;
+        float cCal = Math.max(0, carbsGrams) * 4.0f;
+        float fCal = Math.max(0, fatsGrams) * 9.0f;
+        float totalCal = pCal + cCal + fCal;
+        if (totalCal <= 0) {
+            return new int[]{0, 0, 0};
+        }
+        int pPct = Math.round((pCal / totalCal) * 100.0f);
+        int cPct = Math.round((cCal / totalCal) * 100.0f);
+        int fPct = Math.max(0, 100 - (pPct + cPct));
+        return new int[]{pPct, cPct, fPct};
+    }
+
+    /**
      * Field-by-field copy for the duplicate action. The copy is a new row:
      * no id, not a favourite, playback position reset, and label assignments
      * are not carried over, matching the previous inline copy exactly.

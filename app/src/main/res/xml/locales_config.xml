@@ -3,4 +3,6 @@
     <locale android:name="en" />
     <locale android:name="hi" />
     <locale android:name="mr" />
+    <locale android:name="gu" />
+    <locale android:name="ta" />
 </locale-config>

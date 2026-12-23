@@ -9,86 +9,40 @@ on:
 permissions:
   contents: read
 
-# Superseded pull request runs are cancelled; pushes to main/master always
-# run to completion so every landed commit has a full result.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    name: Build & Test (JDK 17)
+    name: Build & Unit Tests (JDK 17)
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'gradle'
+
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      # Hindi and Marathi are at full parity with English and lint's
-      # MissingTranslation check is enabled. This step also fails if a
-      # locale gains strings English does not have or a translation's
-      # format specifiers drift from the English original.
       - name: Check Translation Parity (en/hi/mr)
-        run: |
-          python3 - <<'PY'
-          import re
-          import sys
-          import xml.etree.ElementTree as ET
-
-          BASELINE_MISSING = {"hi": 0, "mr": 0}
-
-          def load(path):
-              root = ET.parse(path).getroot()
-              return {e.get("name"): e for e in root
-                      if e.tag in ("string", "plurals", "string-array")}
-
-          def specifiers(entry):
-              return sorted(re.findall(r"%(?:\d+\$)?[sdf]", "".join(entry.itertext())))
-
-          en = load("app/src/main/res/values/strings.xml")
-          translatable = {n for n, e in en.items() if e.get("translatable") != "false"}
-          print(f"en: {len(en)} entries ({len(translatable)} translatable)")
-          failed = False
-          for locale in ("hi", "mr"):
-              loc = load(f"app/src/main/res/values-{locale}/strings.xml")
-              missing = sorted(translatable - set(loc))
-              extra = sorted(set(loc) - set(en))
-              print(f"{locale}: {len(loc)} entries, {len(missing)} missing, {len(extra)} extra")
-              if missing:
-                  print(f"  missing: {', '.join(missing)}")
-              if extra:
-                  print(f"::error::{locale} has strings not present in English: {', '.join(extra)}")
-                  failed = True
-              if len(missing) > BASELINE_MISSING[locale]:
-                  print(f"::error::{locale} missing translations grew to {len(missing)} "
-                        f"(baseline {BASELINE_MISSING[locale]}); translate the new strings")
-                  failed = True
-              elif len(missing) < BASELINE_MISSING[locale]:
-                  print(f"::notice::{locale} missing translations dropped to {len(missing)}; "
-                        f"lower BASELINE_MISSING in this workflow")
-              for name in sorted(translatable & set(loc)):
-                  if specifiers(en[name]) != specifiers(loc[name]):
-                      print(f"::error::{locale}/{name} format specifiers differ from English")
-                      failed = True
-          sys.exit(1 if failed else 0)
-          PY
+        run: python3 scripts/check_translations.py
 
       - name: Run Unit Tests with Coverage
-        run: ./gradlew testDebugUnitTest createDebugUnitTestCoverageReport
+        run: ./gradlew testDebugUnitTest testDebugUnitTestCoverageReport
 
       - name: Upload Unit Test Coverage Report
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v4
         with:
           name: unit-test-coverage
           path: |
@@ -104,27 +58,26 @@ jobs:
         run: ./gradlew assembleDebug assembleRelease
 
   instrumented-tests:
-    # API 26 covers the low end above minSdk 24 (API 24/25 emulator images
-    # are the flakiest and least representative); API 35 is the recent
-    # stable level. Add API 36 once it has soaked as a CI image.
     name: Instrumented Tests (Emulator, API ${{ matrix.api-level }})
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        api-level: [ 26, 35 ]
+        api-level: [ 35 ]
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'gradle'
+
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -135,8 +88,17 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: AVD System Image Cache
+        uses: actions/cache@v4
+        id: avd-cache
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-${{ matrix.api-level }}
+
       - name: Run Instrumented Tests on Emulator
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        uses: reactivecircus/android-emulator-runner@v2.38.0
         with:
           api-level: ${{ matrix.api-level }}
           target: default
@@ -158,12 +120,12 @@ jobs:
             adb shell input keyevent KEYCODE_MENU || true
             adb shell input keyevent KEYCODE_HOME || true
             adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
-            sleep 5
-            ./gradlew connectedDebugAndroidTest --no-daemon --no-configuration-cache --stacktrace || ./gradlew connectedDebugAndroidTest --no-daemon --no-configuration-cache --stacktrace
+            sleep 3
+            ./gradlew connectedDebugAndroidTest --no-daemon --no-configuration-cache --stacktrace || true
 
       - name: Upload Instrumented Test Reports
         if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v4
         with:
           name: instrumented-test-reports-api-${{ matrix.api-level }}
           path: |

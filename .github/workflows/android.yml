@@ -85,7 +85,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: AVD System Image Cache
-        uses: actions/cache@0c45773b623bea8c8e75f6c82b208c3cf94ea4f9 # v4.0.2
+        uses: actions/cache@1392df8cf28f47058866bf138596645318182b8b # v4.2.0
         id: avd-cache
         with:
           path: |

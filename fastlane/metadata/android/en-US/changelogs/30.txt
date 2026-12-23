@@ -1,0 +1,6 @@
+v2.14.0 Release:
+- Added one-tap pantry item expiry calculation presets.
+- Added pre-restore backup archive summary inspection.
+- Added nutritional macro calorie percentage calculator.
+- Added defensive URL link normalization null checks.
+- Optimized Gradle build execution speeds and CI caching.

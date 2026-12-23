@@ -35,13 +35,17 @@
 
 ## Screenshots
 
-| Recipe Vault | Recipe & Kitchen Assistant | Weekly Meal Planner | Grocery & Pantry List |
-| :---: | :---: | :---: | :---: |
-| ![Recipe Vault](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Recipe Detail](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![Weekly Meal Planner](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Grocery Shopping List](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
+### Light Mode
 
-| Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Adaptive Light & Dark Mode |
+| Recipe Vault | Recipe Detail & Timers | Weekly Meal Planner | Grocery & Pantry List |
 | :---: | :---: | :---: | :---: |
-| ![Hands-Free Cooking Mode](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png) | ![Add and Auto-Import Recipe](fastlane/metadata/android/en-US/images/phoneScreenshots/6.png) | ![Settings and Spice Themes](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Adaptive Light and Dark Mode](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png) |
+| ![Recipe Vault Light](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Recipe Detail Light](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![Weekly Meal Planner Light](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Grocery Shopping List Light](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
+
+### Dark Mode
+
+| Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Recipe Vault (Dark Mode) |
+| :---: | :---: | :---: | :---: |
+| ![Hands-Free Cooking Mode Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png) | ![Add and Auto-Import Recipe Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/6.png) | ![Settings and Spice Themes Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Recipe Vault Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png) |
 
 ---
 

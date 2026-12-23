@@ -35,13 +35,13 @@
 
 ## Screenshots
 
-### ☀️ Light Mode
+### Light Mode
 
 | Recipe Vault | Recipe Detail & Timers | Weekly Meal Planner | Grocery & Pantry List |
 | :---: | :---: | :---: | :---: |
 | ![Recipe Vault Light](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Recipe Detail Light](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![Weekly Meal Planner Light](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Grocery Shopping List Light](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
 
-### 🌙 Dark Mode
+### Dark Mode
 
 | Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Recipe Vault (Dark Mode) |
 | :---: | :---: | :---: | :---: |

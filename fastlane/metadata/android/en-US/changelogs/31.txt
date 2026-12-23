@@ -1,0 +1,5 @@
+v2.15.0 Release:
+- Added full Gujarati and Tamil localizations at 100% string parity (517 keys).
+- Added in-app Gujarati and Tamil language selection options in Settings.
+- Added Material 3 color contrast and LiveData lifecycle observer auditors.
+- Added Room schema version file continuity auditor and step timer unit test generators.

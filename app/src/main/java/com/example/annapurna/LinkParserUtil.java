@@ -181,6 +181,7 @@ public class LinkParserUtil {
      * </ul>
      */
     public static String normalizeWebUrl(String rawUrl) {
+        if (rawUrl == null || rawUrl.trim().isEmpty()) return "";
         String extracted = extractUrl(rawUrl);
         if (extracted.isEmpty()) return "";
         String lower = extracted.toLowerCase(Locale.ROOT);
@@ -736,6 +737,7 @@ public class LinkParserUtil {
     }
 
     private static String hostOf(URI uri) {
+        if (uri == null || uri.getHost() == null) return "";
         String host = uri.getHost().toLowerCase(Locale.ROOT);
         return host.endsWith(".") ? host.substring(0, host.length() - 1) : host;
     }
@@ -766,6 +768,7 @@ public class LinkParserUtil {
     }
 
     private static String rebuildWithoutTrackingParams(URI uri, String host) {
+        if (uri == null || uri.getScheme() == null || host == null || host.isEmpty()) return "";
         StringBuilder rebuilt = new StringBuilder();
         rebuilt.append(uri.getScheme().toLowerCase(Locale.ROOT)).append("://");
         if (host.contains(":")) {

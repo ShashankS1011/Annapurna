@@ -569,10 +569,12 @@
     <string name="backup_reminder_notification_title">अपनी रेसिपी का बैकअप लेने का समय</string>
     <string name="backup_reminder_notification_body">आपके अंतिम बैकअप को काफी समय हो गया है। सेटिंग्स से बैकअप निर्यात करने के लिए टैप करें।</string>
     <string name="settings_language_header">भाषा</string>
-    <string name="language_system">सिस्टम की भाषा</string>
-    <string name="language_english">English (अंग्रेज़ी)</string>
-    <string name="language_hindi">हिंदी</string>
-    <string name="language_marathi">मराठी</string>
+    <string name="language_system">સિસ્ટમ ભાષા</string>
+    <string name="language_english">English (અંગ્રેજી)</string>
+    <string name="language_hindi">हिंदी (હિન્દી)</string>
+    <string name="language_marathi">મરાઠી</string>
+    <string name="language_gujarati">ગુજરાતી</string>
+    <string name="language_tamil">தமிழ் (તમિલ)</string>
     <string name="toast_tts_hindi_voice_missing">इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। कृपया डिवाइस सेटिंग में हिंदी टेक्स्ट टू स्पीच डेटा इंस्टॉल करें।</string>
     <string name="toast_tts_marathi_voice_missing">इस डिवाइस पर मराठी आवाज़ उपलब्ध नहीं है। कृपया डिवाइस सेटिंग में मराठी टेक्स्ट टू स्पीच डेटा इंस्टॉल करें।</string>
 

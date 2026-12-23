@@ -582,6 +582,8 @@
     <string name="language_english">English</string>
     <string name="language_hindi">हिंदी (Hindi)</string>
     <string name="language_marathi">मराठी (Marathi)</string>
+    <string name="language_gujarati">ગુજરાતી (Gujarati)</string>
+    <string name="language_tamil">தமிழ் (Tamil)</string>
     <string name="toast_tts_hindi_voice_missing">Hindi voice is not available on this device. Please install Hindi text to speech data in your device settings.</string>
     <string name="toast_tts_marathi_voice_missing">Marathi voice is not available on this device. Please install Marathi text to speech data in your device settings.</string>
 

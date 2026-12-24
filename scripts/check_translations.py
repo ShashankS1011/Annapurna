@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RES_DIR = ROOT / "app" / "src" / "main" / "res"
 BASE_STRINGS = RES_DIR / "values" / "strings.xml"
-TARGET_LOCALES = ["values-hi", "values-mr", "values-gu", "values-ta"]
+TARGET_LOCALES = ["values-hi", "values-mr", "values-gu", "values-ta", "values-bn"]
 
 def parse_string_keys(xml_path: Path) -> set[str]:
     if not xml_path.is_file():

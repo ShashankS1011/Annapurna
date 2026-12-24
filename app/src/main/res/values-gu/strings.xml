@@ -576,6 +576,7 @@
     <string name="language_marathi">મરાઠી</string>
     <string name="language_gujarati">ગુજરાતી</string>
     <string name="language_tamil">தமிழ் (તમિલ)</string>
+    <string name="language_bengali">বাংলা (બંગાળી)</string>
     <string name="toast_tts_hindi_voice_missing">इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। कृपया डिवाइस सेटिंग में हिंदी टेक्स्ट टू स्पीच डेटा इंस्टॉल करें।</string>
     <string name="toast_tts_marathi_voice_missing">इस डिवाइस पर मराठी आवाज़ उपलब्ध नहीं है। कृपया डिवाइस सेटिंग में मराठी टेक्स्ट टू स्पीच डेटा इंस्टॉल करें।</string>
 

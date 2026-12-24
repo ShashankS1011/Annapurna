@@ -23,6 +23,8 @@ AUDIT_SCRIPTS = [
     "check_exoplayer_cleanup.py",
     "audit_accessibility_targets.py",
     "audit_apk_size_breakdown.py",
+    "generate_license_attribution.py",
+    "test_import_parsers.py",
 ]
 
 def main():

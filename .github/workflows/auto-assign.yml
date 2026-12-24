@@ -1,0 +1,25 @@
+name: Issue & PR Auto Assigner
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  auto-assign:
+    name: Auto Assign Maintainer to New Issues
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Assign Maintainer
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              assignees: ['ShashankS1011']
+            })

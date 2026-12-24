@@ -8,9 +8,13 @@ permissions:
 
 jobs:
   screenshots:
-    name: Capture Automated App Screenshots
+    name: Capture Automated App Screenshots (API ${{ matrix.api-level }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [26, 35]
 
     steps:
       - name: Checkout Repository
@@ -35,22 +39,29 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run Fastlane Screengrab
+      - name: Run Fastlane Screengrab on Emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
-          api-level: 35
-          target: default
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
           arch: x86_64
           profile: pixel_6
-          ram-size: 2048M
+          ram-size: 4096M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: |
-            bundle exec fastlane screenshots || true
+          script: bundle exec fastlane screenshots
+
+      - name: Verify screenshots were captured
+        shell: bash
+        run: |
+          count="$(find fastlane/metadata/android -type f -name '*.png' | wc -l)"
+          echo "Captured ${count} screenshots on API ${{ matrix.api-level }}"
+          test "${count}" -gt 0
 
       - name: Upload Screenshots Artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
         with:
-          name: fastlane-screenshots
-          path: fastlane/metadata/android/en-US/images/
-          if-no-files-found: ignore
+          name: fastlane-screenshots-api-${{ matrix.api-level }}
+          path: fastlane/metadata/android/**/images/*.png
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,5 @@
+382d3128fbc9d6888cb4f7409b0605ca52fe1476a28c5b59ea9c50d079a07ceb  Annapurna-v2.15.0-arm64-v8a-release.apk
+1fd5095c5b1774955fb0148db9cde7d58bbebc8f3cfce77abb0d45999e6d47a8  Annapurna-v2.15.0-armeabi-v7a-release.apk
+c395484ce6c91d2d4f855202e79335a093d9771694051436dbbca5b13beb70ee  Annapurna-v2.15.0.apk
+e207ee28c171380393928b22542e309452896d29425f88cd723466c0dc3191f1  Annapurna-v2.15.0-x86-release.apk
+acb4486b8a5c140accee88e2befe1fb97248c1c8e5ab07b4ef84f121df944991  Annapurna-v2.15.0-x86_64-release.apk

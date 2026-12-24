@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Master Test & Audit Suite Orchestrator for Annapurna. Runs all repository audit scripts sequentially."""
+
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS_DIR = ROOT / "scripts"
+
+AUDIT_SCRIPTS = [
+    "check_translations.py",
+    "validate_format_specifiers.py",
+    "validate_vector_tints.py",
+    "verify_room_migration_diff.py",
+    "test_backup_roundtrip.py",
+    "check_intent_action_export.py",
+    "check_livedata_observer_memory.py",
+    "check_unit_test_duration.py",
+    "check_vault_search_index.py",
+    "check_target_sdk_version.py",
+    "check_exoplayer_cleanup.py",
+    "audit_accessibility_targets.py",
+    "audit_apk_size_breakdown.py",
+]
+
+def main():
+    print("==================================================")
+    print("🚀 Starting Annapurna Master Audit Suite")
+    print("==================================================\n")
+
+    start_total = time.time()
+    passed = 0
+    failed = 0
+
+    for script_name in AUDIT_SCRIPTS:
+        script_path = SCRIPTS_DIR / script_name
+        if not script_path.is_file():
+            print(f"⚠️  Skipping {script_name} (File not found)")
+            continue
+
+        print(f"▶ Running {script_name}...")
+        t0 = time.time()
+        res = subprocess.run([sys.executable, str(script_path)], cwd=ROOT)
+        t_elapsed = time.time() - t0
+
+        if res.returncode == 0:
+            print(f"✅ {script_name} PASSED ({t_elapsed:.2f}s)\n")
+            passed += 1
+        else:
+            print(f"❌ {script_name} FAILED ({t_elapsed:.2f}s)\n")
+            failed += 1
+
+    total_time = time.time() - start_total
+    print("==================================================")
+    print(f"📊 MASTER AUDIT SUMMARY: {passed} PASSED, {failed} FAILED in {total_time:.2f}s")
+    print("==================================================")
+
+    if failed > 0:
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()

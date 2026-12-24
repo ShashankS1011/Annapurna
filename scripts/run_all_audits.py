@@ -44,6 +44,21 @@ AUDIT_SCRIPTS = [
     "check_macro_balance_thresholds.py",
     "check_grocery_auto_purge.py",
     "check_uncaught_exception_handler.py",
+    "check_vector_asset_size.py",
+    "check_dark_mode_token_parity.py",
+    "profile_adapter_viewholders.py",
+    "check_manifest_permissions.py",
+    "check_activity_intent_safety.py",
+    "install_git_hooks.py",
+    "profile_room_dao_queries.py",
+    "check_shared_pref_keys.py",
+    "check_glide_cache_caps.py",
+    "check_backup_compression.py",
+    "check_string_encoding.py",
+    "check_accessibility_focus_order.py",
+    "check_wear_companion_sync.py",
+    "check_fastlane_metadata.py",
+    "bump_version_code.py",
 ]
 
 def main():

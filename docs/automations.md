@@ -12,6 +12,7 @@ This document summarizes all automated auditing, quality verification, and relea
 | `scripts/build_and_checksum_release_apks.py` | Compiles release APKs, calculates SHA-256 digests, and generates `SHA256SUMS.txt`. |
 | `scripts/publish_play_store_track.py` | Deploys release app bundle (`.aab`) to Play Store internal testing tracks using Fastlane supply. |
 | `.github/workflows/pages.yml` | Automatically deploys a single-page HTML landing site (`docs/index.html`) with direct download buttons and scannable QR code on tag release. |
+| `.github/workflows/release-tag-guard.yml` | Verifies pushed `v*` release tags match `versionName` in `app/build.gradle.kts` and `CITATION.cff`. |
 
 ---
 
@@ -31,6 +32,12 @@ This document summarizes all automated auditing, quality verification, and relea
 | `scripts/check_vault_search_index.py` | Verifies SQL LIKE search query indexing on recipe titles, chefs, ingredients, and custom labels. |
 | `scripts/check_target_sdk_version.py` | Audits `compileSdk = 37`, `targetSdk = 37`, and `minSdk = 24` configuration. |
 | `scripts/check_exoplayer_cleanup.py` | Audits `RecipeMediaController.java` for Jetpack Media3 ExoPlayer lifecycle release cleanup. |
+| `scripts/generate_license_attribution.py` | Scans Gradle dependencies and updates `NOTICE` file with third-party license attributions. |
+| `scripts/test_import_parsers.py` | Audits `WebRecipeParserUtil` and `LinkParserUtil` across 5 video import platforms and Schema.org JSON-LD parsing. |
+| `scripts/check_dependency_updates.py` | Audits `gradle/libs.versions.toml` catalog and Gradle dependency declarations. |
+| `scripts/generate_sample_recipe_vault.py` | Generates synthetic test recipe vaults (50+ recipes) for Room DAO performance benchmarking. |
+| `scripts/run_fastlane_screengrab.py` | Audits Fastlane Screengrab configuration and screenshot output directories. |
+| `scripts/check_markdown_links.py` | Audits relative Markdown links across all documentation files for broken references. |
 | `scripts/check_translations.py` | Audits string resource key parity across all 6 supported locales. |
 | `scripts/generate_hd_banners.py` | Renders 2x HD showcase banners and spice themes palette graphics. |
 | `scripts/generate_download_qr.py` | Generates a high-res scannable QR code PNG for direct release APK download. |

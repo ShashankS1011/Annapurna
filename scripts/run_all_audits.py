@@ -25,6 +25,10 @@ AUDIT_SCRIPTS = [
     "audit_apk_size_breakdown.py",
     "generate_license_attribution.py",
     "test_import_parsers.py",
+    "check_dependency_updates.py",
+    "generate_sample_recipe_vault.py",
+    "run_fastlane_screengrab.py",
+    "check_markdown_links.py",
 ]
 
 def main():

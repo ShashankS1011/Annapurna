@@ -32,6 +32,11 @@ jobs:
           ruby-version: '3.2'
           bundler-cache: true
 
+      - name: Build app and screenshot test APK files
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug assembleDebugAndroidTest
+
       - name: Enable KVM group permissions
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

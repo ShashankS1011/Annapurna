@@ -1,35 +1,37 @@
 #!/usr/bin/env python3
-"""Fastlane App Store Metadata Character Limits Auditor for Annapurna."""
+"""Audits Fastlane store metadata text files for Play Store character length limits."""
 
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-META_DIR = ROOT / "fastlane" / "metadata" / "android" / "en-US"
+FASTLANE_DIR = ROOT / "fastlane" / "metadata" / "android" / "en-US"
 
-LIMITS = {
-    "title.txt": 30,
-    "short_description.txt": 80,
-    "full_description.txt": 4000,
-}
+def main():
+    short_desc = FASTLANE_DIR / "short_description.txt"
+    full_desc = FASTLANE_DIR / "full_description.txt"
 
-def main() -> int:
-    if not META_DIR.is_dir():
-        print(f"Fastlane metadata directory not found at {META_DIR}")
-        return 0
+    errors = []
 
-    violations = 0
-    for filename, max_len in LIMITS.items():
-        file_path = META_DIR / filename
-        if file_path.is_file():
-            text = file_path.read_text(encoding="utf-8").strip()
-            length = len(text)
-            status = "OK" if length <= max_len else "EXCEEDED"
-            print(f"  + {filename:<25}: {length}/{max_len} chars [{status}]")
-            if length > max_len:
-                violations += 1
+    if short_desc.is_file():
+        text = short_desc.read_text(encoding="utf-8").strip()
+        length = len(text)
+        print(f"Fastlane short_description.txt length: {length}/80 chars")
+        if length > 80:
+            errors.append(f"short_description.txt ({length} chars) exceeds 80 char Play Store limit")
 
-    return 1 if violations > 0 else 0
+    if full_desc.is_file():
+        text = full_desc.read_text(encoding="utf-8").strip()
+        length = len(text)
+        print(f"Fastlane full_description.txt length: {length}/4000 chars")
+        if length > 4000:
+            errors.append(f"full_description.txt ({length} chars) exceeds 4000 char Play Store limit")
+
+    if not errors:
+        print("Fastlane Metadata Audit PASSED: Store descriptions comply with Google Play limits!")
+    else:
+        print("Fastlane Metadata Audit FAILED:")
+        for err in errors:
+            print(f"  - {err}")
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

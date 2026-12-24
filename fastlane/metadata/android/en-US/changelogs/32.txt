@@ -1,0 +1,27 @@
+What's new in v2.16.0 (Build 32):
+
+• Features:
+  - feat(ui): add in-app Share Annapurna App action button in Settings for easy 1-tap sharing with family
+  - feat(automation): implement 15 new engineering automation tools for vector size, dark mode tokens, room DAO profiling, manifest permissions, and git hooks
+  - feat(automation): implement 15 new advanced engineering automation tools for ProGuard, Material 3, SQLite, TTS, deep links, and navigation guards
+  - feat(automation): implement dependency updates, sample vault generator, screengrab runner, and markdown link auditor
+• Fixes:
+  - fix(docs): optimize video demo media to 3.6MB and format Mermaid architecture flowchart to graph TD for mobile responsiveness
+  - fix(ci): remove auto-assign workflow to ensure issues remain unassigned by default
+  - fix: scope lint rules for the legacy launcher logo
+  - fix: make the artwork script fail when an input is missing
+• Localization:
+  - Merge pull request #295 from ShashankS1011/feat/annapurna-add-bengali-locale
+  - feat(i18n): add Bengali localized string resources at 100% parity and wire Settings UI
+  - feat(i18n): wire Gujarati and Tamil language selection options in Settings UI
+  - Merge pull request #288 from ShashankS1011/feat/annapurna-add-gujarati-and-tamil-locales
+• Documentation:
+  - docs: explain the automation checks
+  - docs: note that the uploaded logo sits centered
+  - docs: point README artwork at the uploaded PNG files
+  - docs(assets): update app launcher mipmaps, Play Store icon, showcase banners, and README to use user uploaded WebP graphics
+• Maintenance:
+  - Merge pull request #337 from ShashankS1011/feat/share-app-with-family-action
+  - Merge pull request #336 from ShashankS1011/feat/15-new-engineering-automation-tools
+  - Merge pull request #335 from ShashankS1011/feat/15-new-advanced-automations
+  - Merge pull request #331 from ShashankS1011/fix/mobile-responsive-media-and-mermaid-flowchart

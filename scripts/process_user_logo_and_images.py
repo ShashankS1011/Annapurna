@@ -43,7 +43,7 @@ def main():
         logo = source.convert("RGBA")
 
     save_icon(logo, DOCS_DIR / "annapurna-logo.png", 512)
-    save_icon(logo, FASTLANE_DIR / "icon.png", 512)
+    save_icon(logo, FASTLANE_DIR / "icon.png", 512); save_icon(logo, RES_DIR / "drawable-nodpi" / "annapurna_logo.png", 512)
     for folder, size in MIPMAP_SIZES.items():
         save_icon(logo, RES_DIR / folder / "ic_launcher.png", size)
         save_icon(logo, RES_DIR / folder / "ic_launcher_round.png", size)

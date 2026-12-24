@@ -63,7 +63,7 @@
 ## App Video Walkthrough
 
 <div align="center">
-  <img src="docs/annapurna-demo.png" alt="Annapurna App Video Walkthrough" width="380" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+  <img src="docs/annapurna-demo.webp" alt="Annapurna App Video Walkthrough" width="360" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
   <br />
   <br />
   <sub>30-second Annapurna app video walkthrough created and contributed by <strong>Vishaal S</strong> (<a href="https://github.com/Butteryjam">@Butteryjam</a>). (<a href="https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/annapurna-demo.mp4">Download HD MP4 Video</a>)</sub>
@@ -82,7 +82,7 @@ Annapurna ships with 5 adaptive Spice Themes (`Kesar`, `Tulsi`, `Mitti`, `Masala
 ## Application Architecture
 
 ```mermaid
-graph LR
+graph TD
     subgraph User["Annapurna App Features"]
         A["Recipe Vault & OCR Extractor"]
         B["7-Day Meal Planner"]

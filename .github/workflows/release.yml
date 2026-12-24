@@ -91,7 +91,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Run Unit Tests
-        run: ./gradlew testDebugUnitTest
+        run: python3 scripts/check_translations.py && ./gradlew testDebugUnitTest testDebugUnitTestCoverage testDebugUnitTestCoverageVerification
 
       # lintDebug alone does not gate the release because the app module
       # sets lint abortOnError = false, so also fail on any Error/Fatal

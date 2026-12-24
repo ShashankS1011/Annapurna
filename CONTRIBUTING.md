@@ -4,6 +4,15 @@ Thank you for your interest in improving Annapurna. Contributions of bug fixes, 
 
 ---
 
+## Supporting & Starring the Project
+
+If you find Annapurna useful, please consider:
+- **Starring the Repository**: Tap the **Star** button at the top right of this GitHub page to help others discover the project.
+- **Sharing with Friends & Community**: Share the app link with home chefs and open-source Android communities.
+- **Reporting Issues & Feedback**: Open an issue or join GitHub Discussions to share ideas.
+
+---
+
 ## Development Setup
 
 ### Prerequisites

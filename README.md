@@ -1,6 +1,6 @@
 # Annapurna - Family Cookbook, Meal Planner & Kitchen Assistant
 
-[![Download Direct APK](https://img.shields.io/badge/⚡_Download_Direct_APK-v2.16.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk)
+[![Download Direct APK](https://img.shields.io/badge/Download_Direct_APK-v2.16.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk)
 [![Android CI](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml)
 [![PR Quality & Hygiene](https://github.com/ShashankS1011/Annapurna/actions/workflows/pr-quality.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/pr-quality.yml)
 [![Release Verification](https://github.com/ShashankS1011/Annapurna/actions/workflows/release-verification.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/release-verification.yml)

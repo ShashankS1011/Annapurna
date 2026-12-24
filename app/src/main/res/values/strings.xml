@@ -614,4 +614,7 @@
     <string name="settings_theme_preview">Active Palette Preview</string>
 
     <string name="desc_recipe_thumbnail">Recipe preview image</string>
+    <string name="btn_share_app">Share Annapurna App</string>
+    <string name="share_app_title">Share Annapurna with Family &amp; Friends</string>
+    <string name="share_app_text">Check out Annapurna - an offline family recipe cookbook &amp; 7-day meal planner: %1$s</string>
 </resources>

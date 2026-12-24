@@ -55,7 +55,7 @@
                 android:layout_width="100dp"
                 android:layout_height="100dp"
                 android:contentDescription="@string/app_name"
-                android:src="@drawable/ic_handi_logo" />
+                android:scaleType="centerInside"            android:src="@drawable/ic_handi_logo" />
 
             <TextView
                 android:id="@+id/txtAboutAppName"

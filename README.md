@@ -11,7 +11,7 @@
 
 **Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v9), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
 
-![Annapurna Showcase Banner](docs/social-preview-m3.webp)
+![Annapurna Showcase Banner](docs/social-preview-m3.png)
 
 ---
 
@@ -52,7 +52,7 @@
 ## App Video Walkthrough
 
 <div align="center">
-  <img src="docs/annapurna-demo.webp" alt="Annapurna App Video Walkthrough" width="380" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+  <img src="docs/annapurna-demo.png" alt="Annapurna App Video Walkthrough" width="380" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
   <br />
   <br />
   <sub>30-second Annapurna app video walkthrough created and contributed by <strong>Vishaal S</strong> (<a href="https://github.com/Butteryjam">@Butteryjam</a>). (<a href="https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/annapurna-demo.mp4">Download HD MP4 Video</a>)</sub>
@@ -64,7 +64,7 @@
 
 Annapurna ships with 5 adaptive Spice Themes (`Kesar`, `Tulsi`, `Mitti`, `Masala`, and `Haldi`) supporting System Default, Light, and Dark appearance modes across activities and the home screen widget.
 
-![Annapurna Spice Themes Palette](docs/spice-themes-palette-m3.webp)
+![Annapurna Spice Themes Palette](docs/spice-themes-palette-m3.png)
 
 ---
 

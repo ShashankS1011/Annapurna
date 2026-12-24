@@ -614,4 +614,7 @@
     <string name="settings_theme_preview">सक्रिय पैलेट पूर्वावलोकन</string>
 
     <string name="desc_recipe_thumbnail">रेसिपी पूर्वावलोकन छवि</string>
+    <string name="btn_share_app">अन्नपूर्णा ऐप शेयर करें</string>
+    <string name="share_app_title">परिवार और दोस्तों के साथ अन्नपूर्णा शेयर करें</string>
+    <string name="share_app_text">अन्नपूर्णा देखें - एक ऑफ़लाइन पारिवारिक रेसिपी कुकबुक और 7-दिवसीय भोजन योजनाकार: %1$s</string>
 </resources>

@@ -613,5 +613,8 @@
 
     <string name="settings_theme_preview">सक्रिय पैलेट पूर्वावलोकन</string>
 
-    <string name="desc_recipe_thumbnail">रेसिपी पूर्वावलोकन छवि</string>
+    <string name="desc_recipe_thumbnail">રેસિપી પૂર્વાવલોકન છબી</string>
+    <string name="btn_share_app">અન્નપૂર્ણા એપ શેર કરો</string>
+    <string name="share_app_title">પરિવાર અને મિત્રો સાથે અન્નપૂર્ણા શેર કરો</string>
+    <string name="share_app_text">અન્નપૂર્ણા જુઓ - એક ઑફલાઇન કૌટુંબિક રેસિપી કુકબુક અને 7-દિવસીય ભોજન આયોજક: %1$s</string>
 </resources>

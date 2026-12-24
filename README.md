@@ -1,6 +1,5 @@
 # Annapurna - Family Cookbook, Meal Planner & Kitchen Assistant
 
-[![Download Direct APK](https://img.shields.io/badge/Download_Direct_APK-v2.16.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk)
 [![Android CI](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml)
 [![PR Quality & Hygiene](https://github.com/ShashankS1011/Annapurna/actions/workflows/pr-quality.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/pr-quality.yml)
 [![Release Verification](https://github.com/ShashankS1011/Annapurna/actions/workflows/release-verification.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/release-verification.yml)
@@ -26,26 +25,23 @@
 
 ## Download & Install
 
-[![Download Universal APK](https://img.shields.io/badge/Download_APK-v2.16.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk)
-[![Obtainium 1-Tap](https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white)](obtainium://app?r=https://github.com/ShashankS1011/Annapurna)
-[![F-Droid RFP](https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/fdroid/rfp/-/work_items/5117)
+[![Download Universal APK](https://img.shields.io/badge/Download_APK-v2.16.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk) [![Obtainium 1-Tap](https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white)](obtainium://app?r=https://github.com/ShashankS1011/Annapurna) [![F-Droid RFP](https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/fdroid/rfp/-/work_items/5117) [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Issue_%2343-2E7D32?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/IzzyOnDroid/applists/-/work_items/43)
 
 ### How to Install on Android in 3 Easy Steps:
 1. **Tap Download**: Tap [Download Direct APK (v2.16.0)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk) on your phone.
 2. **Open Downloaded File**: Tap **Open** in your browser's download notification when complete.
 3. **Allow & Install**: If Android prompts *"For your security, your phone is not allowed to install unknown apps"*, tap **Settings → Allow from this source**, then tap **Install**.
-[![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Issue_%2343-2E7D32?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/IzzyOnDroid/applists/-/work_items/43)
 
 <div align="center">
   <br />
   <img src="docs/download-qr.png" alt="Scan QR Code to Download Annapurna APK" width="220" style="border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.25);" />
   <br />
-  <sub>Scan with your phone camera to download <strong>Annapurna v2.15.0 APK</strong> directly</sub>
+  <sub>Scan with your phone camera to download <strong>Annapurna v2.16.0 APK</strong> directly</sub>
 </div>
 
 <br />
 
-* **Direct Universal APK:** [Download Latest APK (v2.15.0)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.15.0.apk) | [Latest Release Notes](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+* **Direct Universal APK:** [Download Latest APK (v2.16.0)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk) | [Latest Release Notes](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
 * **1-Tap Auto-Update with [Obtainium](https://obtainium.imranr.dev/):** Tap [Add to Obtainium](obtainium://app?r=https://github.com/ShashankS1011/Annapurna) on your phone or paste `https://github.com/ShashankS1011/Annapurna` to receive automatic release updates directly.
 
 ---

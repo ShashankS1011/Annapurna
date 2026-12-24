@@ -525,6 +525,7 @@
     <string name="desc_grocery_progress">खरेदी प्रगती: %1$s</string>
     <string name="desc_add_grocery_item">किराणा वस्तू जोडा</string>
     <string name="desc_remove_pantry_item">पँट्रीमधून %1$s काढा</string>
+    <string name="pantry_item_removed">पँट्रीमधून %1$s काढले</string>
     <string name="announce_cooking_mode_closed">स्वयंपाक मोड बंद झाला</string>
     <string name="desc_cooking_step">%1$s. %2$s</string>
     <string name="desc_share_recipe">%1$s शेअर करा</string>

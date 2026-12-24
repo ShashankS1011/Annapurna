@@ -57,6 +57,20 @@ public final class GroceryGroupingHelper {
         return copy;
     }
 
+    /** Detached copy of a pantry item (id, name, quantity, availability, expiry), so removing it can be undone. */
+    public static PantryItemEntity copyPantryItem(PantryItemEntity item) {
+        if (item == null) {
+            return null;
+        }
+        PantryItemEntity copy = new PantryItemEntity();
+        copy.setId(item.getId());
+        copy.setName(item.getName());
+        copy.setQuantity(item.getQuantity());
+        copy.setAvailable(item.isAvailable());
+        copy.setExpiryDateMillis(item.getExpiryDateMillis());
+        return copy;
+    }
+
     /** Detached copies of the purchased items, so clearing them can be undone. */
     public static List<GroceryItemEntity> snapshotPurchasedItems(List<GroceryItemEntity> items) {
         List<GroceryItemEntity> snapshot = new ArrayList<>();

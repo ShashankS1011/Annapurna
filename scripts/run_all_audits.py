@@ -29,6 +29,21 @@ AUDIT_SCRIPTS = [
     "generate_sample_recipe_vault.py",
     "run_fastlane_screengrab.py",
     "check_markdown_links.py",
+    "verify_dependency_lockfile.py",
+    "audit_proguard_keep_rules.py",
+    "check_app_startup_latency.py",
+    "profile_ui_rendering_jank.py",
+    "check_material3_color_contrast.py",
+    "check_media_storage_quota.py",
+    "check_tts_voice_parameters.py",
+    "check_widget_refresh_cycle.py",
+    "check_sqlite_vacuum_fragmentation.py",
+    "check_unsaved_changes_dialogs.py",
+    "check_deep_link_routes.py",
+    "test_web_importer_user_agent.py",
+    "check_macro_balance_thresholds.py",
+    "check_grocery_auto_purge.py",
+    "check_uncaught_exception_handler.py",
 ]
 
 def main():

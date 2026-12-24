@@ -38,6 +38,21 @@ This document summarizes all automated auditing, quality verification, and relea
 | `scripts/generate_sample_recipe_vault.py` | Generates synthetic test recipe vaults (50+ recipes) for Room DAO performance benchmarking. |
 | `scripts/run_fastlane_screengrab.py` | Audits Fastlane Screengrab configuration and screenshot output directories. |
 | `scripts/check_markdown_links.py` | Audits relative Markdown links across all documentation files for broken references. |
+| `scripts/verify_dependency_lockfile.py` | Audits Version Catalog toml structure and dependency locking. |
+| `scripts/audit_proguard_keep_rules.py` | Audits ProGuard keep rules for Room, Gson, and Media3 ExoPlayer. |
+| `scripts/check_app_startup_latency.py` | Audits `AnnapurnaApp.java` and Android 12+ SplashScreen API setup. |
+| `scripts/profile_ui_rendering_jank.py` | Audits layout XML view hierarchy depth (max 10 levels). |
+| `scripts/check_material3_color_contrast.py` | Audits `values/colors.xml` and `values-night/colors.xml` across all 5 Spice Themes. |
+| `scripts/check_media_storage_quota.py` | Audits `LocalMediaStorageHelper.java` and `MediaStorageCleanupUtil.java` for photo/video size bounds & cleanup. |
+| `scripts/check_tts_voice_parameters.py` | Audits `TtsLanguageHelper.java` for TTS locale routing across all 6 supported languages. |
+| `scripts/check_widget_refresh_cycle.py` | Audits `TodayMealWidgetProvider.java` and `GlanceWidgetHelper.java` for AppWidget update handling. |
+| `scripts/check_sqlite_vacuum_fragmentation.py` | Audits `AppDatabase.java` for Room versioning and WAL mode settings. |
+| `scripts/check_unsaved_changes_dialogs.py` | Audits `AddRecipeActivity.java` for unsaved changes navigation guards. |
+| `scripts/check_deep_link_routes.py` | Audits `AndroidManifest.xml` and `LinkParserUtil.java` for deep link parsing & URL routing safety. |
+| `scripts/test_web_importer_user_agent.py` | Audits `AddRecipeImportHelper.java` and `WebRecipeParserUtil.java` for HTTP User-Agent headers & timeout limits. |
+| `scripts/check_macro_balance_thresholds.py` | Audits `RecipeDetailHelper.java` and `MacroNutritionalChartHelper.java` for daily macro percentage bounds. |
+| `scripts/check_grocery_auto_purge.py` | Audits `GroceryListActivity.java` and `GroceryDao.java` for purchased item clear actions & Undo recovery. |
+| `scripts/check_uncaught_exception_handler.py` | Audits `AnnapurnaApp.java` and `BaseActivity.java` for exception handling & crash resilience. |
 | `scripts/check_translations.py` | Audits string resource key parity across all 6 supported locales. |
 | `scripts/generate_hd_banners.py` | Renders 2x HD showcase banners and spice themes palette graphics. |
 | `scripts/generate_download_qr.py` | Generates a high-res scannable QR code PNG for direct release APK download. |

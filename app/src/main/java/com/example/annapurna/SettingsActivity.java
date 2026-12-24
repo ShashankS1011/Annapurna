@@ -261,6 +261,7 @@ public class SettingsActivity extends BaseActivity {
         else if (checkedId == R.id.rbLanguageMarathi) selected = LanguageHelper.LANGUAGE_MARATHI;
         else if (checkedId == R.id.rbLanguageGujarati) selected = LanguageHelper.LANGUAGE_GUJARATI;
         else if (checkedId == R.id.rbLanguageTamil) selected = LanguageHelper.LANGUAGE_TAMIL;
+        else if (checkedId == R.id.rbLanguageBengali) selected = LanguageHelper.LANGUAGE_BENGALI;
         else if (checkedId == R.id.rbLanguageEnglish) selected = LanguageHelper.LANGUAGE_ENGLISH;
         if (!selected.equals(LanguageHelper.getSavedLanguage(this))) {
             saveCurrentScrollPosition();
@@ -291,6 +292,7 @@ public class SettingsActivity extends BaseActivity {
         else if (LanguageHelper.LANGUAGE_MARATHI.equals(savedLanguage)) activeId = R.id.rbLanguageMarathi;
         else if (LanguageHelper.LANGUAGE_GUJARATI.equals(savedLanguage)) activeId = R.id.rbLanguageGujarati;
         else if (LanguageHelper.LANGUAGE_TAMIL.equals(savedLanguage)) activeId = R.id.rbLanguageTamil;
+        else if (LanguageHelper.LANGUAGE_BENGALI.equals(savedLanguage)) activeId = R.id.rbLanguageBengali;
         else if (LanguageHelper.LANGUAGE_ENGLISH.equals(savedLanguage)) activeId = R.id.rbLanguageEnglish;
         setRadioCheckedNoAnim(binding.rgLanguage, activeId);
         binding.rgLanguage.setOnCheckedChangeListener(languageChangeListener);

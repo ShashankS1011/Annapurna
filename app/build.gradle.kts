@@ -259,3 +259,10 @@ tasks.named<JacocoCoverageVerification>("testDebugUnitTestCoverageVerification")
     sourceDirectories.from(files("$projectDir/src/main/kotlin"))
     classDirectories.from(files(kotlinCoverageClasses))
 }
+
+dependencies {
+    androidTestImplementation("tools.fastlane:screengrab:2.1.1")
+}
+
+
+

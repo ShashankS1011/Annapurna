@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The uploaded logo, centered in whatever bounds the caller gives it. -->
+<!-- The uploaded logo sits centered in whatever bounds the caller gives it. -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/annapurna_logo"
     android:insetLeft="0dp"

@@ -25,6 +25,12 @@ This document summarizes all automated auditing, quality verification, and relea
 | `scripts/test_backup_roundtrip.py` | Audits `BackupHelper` ZIP/JSON structure, portable versioning, and Zip-Slip path security validation. |
 | `scripts/audit_accessibility_targets.py` | Audits layout XMLs for WCAG 48dp touch targets, TalkBack announcements (`AccessibilityUtils`), and content descriptions. |
 | `scripts/audit_apk_size_breakdown.py` | Analyzes release APK sizes and enforces a 40 MB size ceiling for per-ABI split APKs. |
+| `scripts/check_livedata_observer_memory.py` | Audits activities for LiveData observer lifecycle binding and BroadcastReceiver unregistration. |
+| `scripts/check_intent_action_export.py` | Audits `AndroidManifest.xml` components for explicit `android:exported` flags and intent redirection safety. |
+| `scripts/check_unit_test_duration.py` | Audits JVM unit test methods and profiles execution time. |
+| `scripts/check_vault_search_index.py` | Verifies SQL LIKE search query indexing on recipe titles, chefs, ingredients, and custom labels. |
+| `scripts/check_target_sdk_version.py` | Audits `compileSdk = 37`, `targetSdk = 37`, and `minSdk = 24` configuration. |
+| `scripts/check_exoplayer_cleanup.py` | Audits `RecipeMediaController.java` for Jetpack Media3 ExoPlayer lifecycle release cleanup. |
 | `scripts/check_translations.py` | Audits string resource key parity across all 6 supported locales. |
 | `scripts/generate_hd_banners.py` | Renders 2x HD showcase banners and spice themes palette graphics. |
 | `scripts/generate_download_qr.py` | Generates a high-res scannable QR code PNG for direct release APK download. |

@@ -534,6 +534,7 @@
     <string name="desc_grocery_progress">Shopping progress: %1$s</string>
     <string name="desc_add_grocery_item">Add grocery item</string>
     <string name="desc_remove_pantry_item">Remove %1$s from pantry</string>
+    <string name="pantry_item_removed">Removed %1$s from pantry</string>
     <string name="announce_cooking_mode_closed">Cooking mode closed</string>
     <string name="desc_cooking_step">%1$s. %2$s</string>
     <string name="desc_share_recipe">Share %1$s</string>

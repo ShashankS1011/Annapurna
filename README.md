@@ -262,7 +262,7 @@ This project is deeply inspired by my own mother, whose care, resilience, and un
 
 ## Developer & Creator
 
-Created and maintained by **Shashank Singh** ([GitHub](https://github.com/ShashankS1011)).
+Created and maintained by **Shashank Singh** ([GitHub Repository](https://github.com/ShashankS1011/Annapurna)).
 
 ---
 

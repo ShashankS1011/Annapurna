@@ -25,11 +25,22 @@
 
 ## Download & Install
 
-[![Download APK](https://img.shields.io/badge/Download_APK-v2.15.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/tag/v2.15.0)
-[![Obtainium Ready](https://img.shields.io/badge/Track_Updates-Obtainium-6750A4?style=for-the-badge&logo=android&logoColor=white)](https://obtainium.imranr.dev/)
+[![Download Universal APK](https://img.shields.io/badge/Download_APK-v2.15.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.15.0.apk)
+[![Obtainium 1-Tap](https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white)](obtainium://app?r=https://github.com/ShashankS1011/Annapurna)
+[![F-Droid RFP](https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/fdroid/rfp/-/work_items/5117)
+[![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Issue_%2343-2E7D32?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/IzzyOnDroid/applists/-/work_items/43)
 
-* **Direct APK:** [Download v2.15.0 APK](https://github.com/ShashankS1011/Annapurna/releases/download/v2.15.0/Annapurna-v2.15.0.apk) | [Latest Release](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
-* **Auto-Update with [Obtainium](https://obtainium.imranr.dev/):** Tap **Add App** in Obtainium and paste `https://github.com/ShashankS1011/Annapurna` to receive automatic GitHub release updates directly on your phone.
+<div align="center">
+  <br />
+  <img src="docs/download-qr.png" alt="Scan QR Code to Download Annapurna APK" width="220" style="border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.25);" />
+  <br />
+  <sub>Scan with your phone camera to download <strong>Annapurna v2.15.0 APK</strong> directly</sub>
+</div>
+
+<br />
+
+* **Direct Universal APK:** [Download Latest APK (v2.15.0)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.15.0.apk) | [Latest Release Notes](https://github.com/ShashankS1011/Annapurna/releases/latest) | [All Releases](https://github.com/ShashankS1011/Annapurna/releases)
+* **1-Tap Auto-Update with [Obtainium](https://obtainium.imranr.dev/):** Tap [Add to Obtainium](obtainium://app?r=https://github.com/ShashankS1011/Annapurna) on your phone or paste `https://github.com/ShashankS1011/Annapurna` to receive automatic release updates directly.
 
 ---
 

@@ -46,7 +46,6 @@ public class MealPlannerViewModel extends AndroidViewModel {
 
     @Override
     protected void onCleared() {
-        super.onCleared();
         executor.shutdown();
     }
 }

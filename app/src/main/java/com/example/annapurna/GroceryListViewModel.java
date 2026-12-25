@@ -63,7 +63,6 @@ public class GroceryListViewModel extends AndroidViewModel {
 
     @Override
     protected void onCleared() {
-        super.onCleared();
         executor.shutdown();
     }
 }

@@ -585,6 +585,29 @@ public class BackupHelper {
                 && !".".equals(name);
     }
 
+    /**
+     * Returns true when the string is a syntactically valid JSON object or
+     * array. Null, blank, truncated or malformed input returns false
+     * without throwing.
+     */
+    static boolean isValidJsonStructure(String json) {
+        if (json == null) return false;
+        String trimmed = json.trim();
+        if (trimmed.isEmpty()) return false;
+        try {
+            if (trimmed.startsWith("[")) {
+                new JSONArray(trimmed);
+            } else if (trimmed.startsWith("{")) {
+                new JSONObject(trimmed);
+            } else {
+                return false;
+            }
+            return true;
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
     private static String readUtf8Bounded(InputStream in) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buf = new byte[8192];

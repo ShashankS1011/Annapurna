@@ -3,11 +3,6 @@
 
 package com.example.annapurna;
 
-import java.util.Locale;
-
-/**
- * Utility for computing macro nutritional chart angles and pie chart arc sweeps for ComposeView.
- */
 public final class MacroNutritionalChartHelper {
 
     private MacroNutritionalChartHelper() {
@@ -38,19 +33,24 @@ public final class MacroNutritionalChartHelper {
     }
 
     public static ChartAngles calculateSweepAngles(double proteinGrams, double carbsGrams, double fatsGrams) {
-        double proteinCals = Math.max(0.0, proteinGrams) * 4.0;
-        double carbsCals = Math.max(0.0, carbsGrams) * 4.0;
-        double fatsCals = Math.max(0.0, fatsGrams) * 9.0;
-        double totalCals = proteinCals + carbsCals + fatsCals;
+        double pCal = Math.max(0, proteinGrams) * 4.0;
+        double cCal = Math.max(0, carbsGrams) * 4.0;
+        double fCal = Math.max(0, fatsGrams) * 9.0;
+        double totalCal = pCal + cCal + fCal;
 
-        if (totalCals <= 0.0) {
+        if (totalCal <= 0) {
             return new ChartAngles(0f, 0f, 0f);
         }
 
-        float proteinAngle = (float) ((proteinCals / totalCals) * 360.0);
-        float carbsAngle = (float) ((carbsCals / totalCals) * 360.0);
-        float fatsAngle = (float) ((fatsCals / totalCals) * 360.0);
+        float pAngle = (float) ((pCal / totalCal) * 360.0);
+        float cAngle = (float) ((cCal / totalCal) * 360.0);
+        float fAngle = Math.max(0f, 360.0f - (pAngle + cAngle));
 
-        return new ChartAngles(proteinAngle, carbsAngle, fatsAngle);
+        return new ChartAngles(pAngle, cAngle, fAngle);
+    }
+
+    public static float[] calculatePieSweepAngles(int proteinPct, int carbsPct, int fatsPct) {
+        ChartAngles angles = calculateSweepAngles(proteinPct, carbsPct, fatsPct);
+        return new float[]{angles.getProteinSweepAngle(), angles.getCarbsSweepAngle(), angles.getFatsSweepAngle()};
     }
 }

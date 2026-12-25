@@ -166,4 +166,12 @@ public final class TtsLanguageHelper {
         if (stepIndicator == null || stepIndicator.trim().isEmpty()) return body;
         return stepIndicator.trim() + ". " + body;
     }
+
+    /** Spoken announcement for completing a cooking step. */
+    public static String formatStepCompletionAnnouncement(int stepNumber, int totalSteps, Locale locale) {
+        if (locale != null && "hi".equals(locale.getLanguage())) {
+            return "कदम " + stepNumber + " पूर्ण हुआ।";
+        }
+        return "Step " + stepNumber + " completed.";
+    }
 }

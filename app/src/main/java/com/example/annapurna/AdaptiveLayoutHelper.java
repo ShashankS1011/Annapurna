@@ -36,4 +36,17 @@ public final class AdaptiveLayoutHelper {
         }
         return sizeClass == WindowSizeClass.MEDIUM || sizeClass == WindowSizeClass.EXPANDED;
     }
+
+    /**
+     * Calculates adaptive recipe grid column count based on window size class.
+     */
+    public static int calculateGridSpanCount(WindowSizeClass sizeClass) {
+        if (sizeClass == WindowSizeClass.EXPANDED) {
+            return 3;
+        } else if (sizeClass == WindowSizeClass.MEDIUM) {
+            return 2;
+        } else {
+            return 1;
+        }
+    }
 }

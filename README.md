@@ -65,10 +65,12 @@
 ## App Video Walkthrough
 
 <div align="center">
-  <img src="docs/annapurna-demo.webp" alt="Annapurna App Video Walkthrough" width="360" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+  <a href="https://github.com/ShashankS1011/Annapurna/raw/master/docs/annapurna-demo.mp4">
+    <img src="docs/annapurna-demo.webp" alt="Annapurna App Video Walkthrough (Click to Watch Full HD 1080p 60 FPS Video)" width="360" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+  </a>
   <br />
   <br />
-  <sub>30-second Annapurna app video walkthrough created and contributed by <strong>Vishaal S</strong> (<a href="https://github.com/Butteryjam">@Butteryjam</a>). (<a href="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/annapurna-demo.mp4">Watch / Download HD 1080p Video</a>)</sub>
+  <sub>30-second Annapurna app video walkthrough created and contributed by <strong>Vishaal S</strong> (<a href="https://github.com/Butteryjam">@Butteryjam</a>). (<a href="https://github.com/ShashankS1011/Annapurna/raw/master/docs/annapurna-demo.mp4">Watch / Download Native 1080p 60 FPS MP4 Video</a>)</sub>
 </div>
 
 ---

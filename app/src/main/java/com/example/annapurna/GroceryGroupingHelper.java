@@ -221,11 +221,11 @@ public final class GroceryGroupingHelper {
      * Formats unpurchased grocery list items into a clean text checklist for sharing.
      */
     public static String formatBatchGroceryShareText(List<GroceryItemEntity> items) {
-        StringBuilder sb = new StringBuilder("🛒 *Shopping List*\n\n");
+        StringBuilder sb = new StringBuilder("*Shopping List*\n\n");
         if (items != null) {
             for (GroceryItemEntity item : items) {
                 if (item != null && !item.isPurchased() && item.getName() != null) {
-                    sb.append("☐ ").append(item.getName().trim()).append("\n");
+                    sb.append("[ ] ").append(item.getName().trim()).append("\n");
                 }
             }
         }

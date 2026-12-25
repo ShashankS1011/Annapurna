@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@a2541b9d50772ebb8b2b730704043b2d1891901c # v5.3.0
+        uses: actions/setup-python@423742b6164538a735099b925f378b2344793f77 # v5.4.0
         with:
           python-version: '3.11'
 

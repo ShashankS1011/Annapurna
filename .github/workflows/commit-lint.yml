@@ -27,6 +27,12 @@ jobs:
             ci
             chore
             revert
+          scopes: |
+            deps
+            app
+            ci
+            docs
+            release
           requireScope: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

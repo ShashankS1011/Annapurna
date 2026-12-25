@@ -285,6 +285,24 @@ public class BackupHelperRestoreLimitsTest {
         assertThrows(IOException.class, () -> BackupHelper.readPlainJsonBounded(oversized));
     }
 
+    @Test
+    public void isValidJsonStructure_acceptsWellFormedAndRejectsBroken() {
+        assertTrue(BackupHelper.isValidJsonStructure(RECIPE_JSON));
+        assertTrue(BackupHelper.isValidJsonStructure("{\"version\":3,\"recipes\":[]}"));
+        assertTrue(BackupHelper.isValidJsonStructure("[]"));
+        assertTrue(BackupHelper.isValidJsonStructure("[{\"name\":\"Poha\"}]"));
+
+        assertFalse(BackupHelper.isValidJsonStructure(null));
+        assertFalse(BackupHelper.isValidJsonStructure(""));
+        assertFalse(BackupHelper.isValidJsonStructure("   \n"));
+        assertFalse(BackupHelper.isValidJsonStructure("plain text"));
+        assertFalse(BackupHelper.isValidJsonStructure(
+                "{\"version\":3,\"recipes\":[{\"name\":\"Po"));
+        assertFalse(BackupHelper.isValidJsonStructure("[1,2"));
+        assertFalse(BackupHelper.isValidJsonStructure(
+                RECIPE_JSON.substring(0, RECIPE_JSON.length() / 2)));
+    }
+
     private static void putEntry(ZipOutputStream zos, String name, byte[] content)
             throws IOException {
         zos.putNextEntry(new ZipEntry(name));

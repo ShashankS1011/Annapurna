@@ -173,6 +173,18 @@ public final class RecipeFilterHelper {
     }
 
     /**
+     * Evaluates if a recipe is diabetic-friendly based on low sugar and carbs.
+     */
+    public static boolean isDiabeticFriendly(RecipeEntity recipe) {
+        if (recipe == null) return false;
+        String ingredients = recipe.getIngredients() != null ? recipe.getIngredients().toLowerCase(Locale.ROOT) : "";
+        if (ingredients.contains("sugar") || ingredients.contains("jaggery") || ingredients.contains("maida")) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
      * Calculates similar recipes using ingredient and category token similarity.
      */
     public static List<RecipeEntity> calculateSimilarRecipes(

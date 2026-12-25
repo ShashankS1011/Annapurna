@@ -243,6 +243,23 @@ public class BackupHelper {
         return deltas;
     }
 
+    /**
+     * Serializes a single recipe entity to JSON string for individual export.
+     */
+    public static String exportSingleRecipeToJson(RecipeEntity recipe) {
+        if (recipe == null) return "{}";
+        JSONObject obj = new JSONObject();
+        try {
+            obj.put("name", recipe.getName());
+            obj.put("chef", recipe.getChef());
+            obj.put("category", recipe.getCategory());
+            obj.put("ingredients", recipe.getIngredients());
+            obj.put("instructions", recipe.getInstructions());
+        } catch (JSONException ignored) {
+        }
+        return obj.toString();
+    }
+
     public static class BackupSummary {
         public final int recipeCount;
         public final int mealPlanCount;

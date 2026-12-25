@@ -338,4 +338,19 @@ public final class RecipeDetailHelper {
         }
         return "Low GI";
     }
+
+    /**
+     * Predicts adjusted cooking duration in minutes when scaling recipe servings.
+     */
+    public static int predictAdjustedCookTime(RecipeEntity recipe, int scaledServings) {
+        if (recipe == null) return 15;
+        int baseTotal = displayTotalMinutes(recipe);
+        int baseServings = Math.max(1, recipe.getServings());
+        if (scaledServings <= 0 || scaledServings == baseServings) {
+            return baseTotal;
+        }
+        float ratio = scaledServings / (float) baseServings;
+        int adjusted = Math.round(baseTotal * (float) Math.sqrt(ratio));
+        return Math.max(5, adjusted);
+    }
 }

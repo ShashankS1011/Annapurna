@@ -52,13 +52,13 @@
 
 | Recipe Vault | Recipe Detail & Timers | Weekly Meal Planner | Grocery & Pantry List |
 | :---: | :---: | :---: | :---: |
-| ![Recipe Vault Light](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Recipe Detail Light](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![Weekly Meal Planner Light](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Grocery Shopping List Light](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
+| <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/1.png" alt="Recipe Vault Light" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/2.png" alt="Recipe Detail Light" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/3.png" alt="Weekly Meal Planner Light" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/4.png" alt="Grocery Shopping List Light" width="220" /> |
 
 ### Dark Mode
 
 | Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Recipe Vault (Dark Mode) |
 | :---: | :---: | :---: | :---: |
-| ![Hands-Free Cooking Mode Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png) | ![Add and Auto-Import Recipe Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/6.png) | ![Settings and Spice Themes Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Recipe Vault Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png) |
+| <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/5.png" alt="Hands-Free Cooking Mode Dark" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/6.png" alt="Add and Auto-Import Recipe Dark" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/7.png" alt="Settings and Spice Themes Dark" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/8.png" alt="Recipe Vault Dark" width="220" /> |
 
 ---
 

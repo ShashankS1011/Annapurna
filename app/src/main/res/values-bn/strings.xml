@@ -614,7 +614,8 @@
     <string name="settings_theme_preview">सक्रिय पैलेट पूर्वावलोकन</string>
 
     <string name="desc_recipe_thumbnail">রেসিপি প্রিভিউ চিত্র</string>
-    <string name="btn_share_app">অন্নপূর্ণা অ্যাপ শেয়ার করুন</string>
-    <string name="share_app_title">পরিবার ও বন্ধুদের সাথে অন্নপূর্ণা শেয়ার করুন</string>
-    <string name="share_app_text">অন্নপূর্ণা দেখুন - একটি অফলাইন পারিবারিক রেসিপি কুকবুক এবং ৭-দিনের খাবার পরিকল্পনাকারী: %1$s</string>
+    <string name="share_qr_dialog_title">ডাউনলোড করতে QR কোড স্ক্যান করুন</string>
+    <string name="share_qr_dialog_message">অন্নপূর্ণা সরাসরি ডাউনলোড করতে যেকোনো ফোন ক্যামেরা দিয়ে এই QR কোডটি স্ক্যান করুন।</string>
+    <string name="btn_close">বন্ধ করুন</string>
+    <string name="btn_export_apk">ইনস্টল করা APK রপ্তানি ও শেয়ার করুন</string>
 </resources>

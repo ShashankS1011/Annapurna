@@ -614,7 +614,8 @@
     <string name="settings_theme_preview">Active Palette Preview</string>
 
     <string name="desc_recipe_thumbnail">Recipe preview image</string>
-    <string name="btn_share_app">Share Annapurna App</string>
-    <string name="share_app_title">Share Annapurna with Family &amp; Friends</string>
-    <string name="share_app_text">Check out Annapurna - an offline family recipe cookbook &amp; 7-day meal planner: %1$s</string>
+    <string name="share_qr_dialog_title">Scan QR Code to Download</string>
+    <string name="share_qr_dialog_message">Scan this QR code with any phone camera to download Annapurna directly.</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_export_apk">Export &amp; Share Installed APK</string>
 </resources>

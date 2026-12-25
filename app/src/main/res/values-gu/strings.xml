@@ -614,7 +614,8 @@
     <string name="settings_theme_preview">सक्रिय पैलेट पूर्वावलोकन</string>
 
     <string name="desc_recipe_thumbnail">રેસિપી પૂર્વાવલોકન છબી</string>
-    <string name="btn_share_app">અન્નપૂર્ણા એપ શેર કરો</string>
-    <string name="share_app_title">પરિવાર અને મિત્રો સાથે અન્નપૂર્ણા શેર કરો</string>
-    <string name="share_app_text">અન્નપૂર્ણા જુઓ - એક ઑફલાઇન કૌટુંબિક રેસિપી કુકબુક અને 7-દિવસીય ભોજન આયોજક: %1$s</string>
+    <string name="share_qr_dialog_title">ડાઉનલોડ કરવા માટે QR કોડ સ્કેન કરો</string>
+    <string name="share_qr_dialog_message">અન્નપૂર્ણા સીધા ડાઉનલોડ કરવા માટે કોઈપણ ફોન કેમેરાથી આ QR કોડ સ્કેન કરો.</string>
+    <string name="btn_close">બંધ કરો</string>
+    <string name="btn_export_apk">ઇન્સ્ટોલ કરેલ APK નિકાસ અને શેર કરો</string>
 </resources>

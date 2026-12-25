@@ -128,20 +128,12 @@ public class SettingsActivity extends BaseActivity {
                 "application/octet-stream"
         }));
         binding.btnLoadSamples.setOnClickListener(v -> confirmLoadSampleRecipes());
-        binding.btnShareApp.setOnClickListener(v -> shareAppWithFamily());
+        binding.btnShareQr.setOnClickListener(v -> QrCodeDialogHelper.showShareQrDialog(this));
+        binding.btnExportApk.setOnClickListener(v -> ApkExporterUtil.shareInstalledApk(this));
         binding.btnClearData.setOnClickListener(v -> showSelectiveDeleteDialog());
         binding.btnAboutUs.setOnClickListener(v -> startActivity(new Intent(SettingsActivity.this, AboutActivity.class)));
         binding.btnCheckUpdates.setOnClickListener(v -> performUpdateCheck());
         binding.txtAppVersion.setText(getString(R.string.version_label, BuildConfig.VERSION_NAME));
-    }
-
-    private void shareAppWithFamily() {
-        Intent shareIntent = new Intent(Intent.ACTION_SEND);
-        shareIntent.setType("text/plain");
-        String shareBody = getString(R.string.share_app_text, "https://github.com/ShashankS1011/Annapurna");
-        shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name));
-        shareIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
-        startActivity(Intent.createChooser(shareIntent, getString(R.string.share_app_title)));
     }
 
     private void performUpdateCheck() {

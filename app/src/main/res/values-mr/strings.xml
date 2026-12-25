@@ -614,7 +614,8 @@
     <string name="settings_theme_preview">सक्रिय रंगछटा पूर्वावलोकन</string>
 
     <string name="desc_recipe_thumbnail">पाककृती पूर्वावलोकन प्रतिमा</string>
-    <string name="btn_share_app">अन्नपूर्णा ॲप शेअर करा</string>
-    <string name="share_app_title">कुटुंब आणि मित्रांसह अन्नपूर्णा शेअर करा</string>
-    <string name="share_app_text">अन्नपूर्णा पहा - एक ऑफलाइन कौटुंबिक रेसिपी कुकबुक आणि 7-दिवसीय जेवण नियोजक: %1$s</string>
+    <string name="share_qr_dialog_title">डाउनलोड करण्यासाठी QR कोड स्कॅन करा</string>
+    <string name="share_qr_dialog_message">अन्नपूर्णा थेट डाउनलोड करण्यासाठी कोणत्याही फोन कॅमेऱ्याने हा QR कोड स्कॅन करा.</string>
+    <string name="btn_close">बंद करा</string>
+    <string name="btn_export_apk">इन्स्टॉल केलेले APK एक्सपोर्ट आणि शेअर करा</string>
 </resources>

@@ -1,0 +1,9 @@
+{
+  "id": "io.github.shashanks1011.annapurna",
+  "url": "https://github.com/ShashankS1011/Annapurna",
+  "name": "Annapurna",
+  "author": "Shashank Singh",
+  "description": "Family Cookbook, Meal Planner & Kitchen Assistant",
+  "provider": "GitHub",
+  "apkFilter": "Annapurna-v.*\\.apk"
+}

@@ -6,4 +6,10 @@
     <cache-path
         name="shared_bundles"
         path="shared_bundles/" />
+    <cache-path
+        name="apk_updates"
+        path="apk_updates/" />
+    <external-files-path
+        name="exported_apks"
+        path="exported_apks/" />
 </paths>

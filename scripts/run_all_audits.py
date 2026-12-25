@@ -58,6 +58,7 @@ AUDIT_SCRIPTS = [
     "check_accessibility_focus_order.py",
     "check_wear_companion_sync.py",
     "check_fastlane_metadata.py",
+    "sideload_to_connected_device.py",
     "bump_version_code.py",
 ]
 

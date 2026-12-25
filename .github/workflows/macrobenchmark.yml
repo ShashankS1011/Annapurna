@@ -1,0 +1,24 @@
+name: Cold Startup Latency Macrobenchmark
+
+on:
+  pull_request:
+    branches: [ "main", "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  macrobenchmark:
+    name: Measure Cold App Startup Initialization
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@a2541b9d50772ebb8b2b730704043b2d1891901c # v5.3.0
+        with:
+          python-version: '3.11'
+
+      - name: Verify App Cold Startup Latency Configuration
+        run: python scripts/check_app_startup_latency.py

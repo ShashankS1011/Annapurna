@@ -171,4 +171,61 @@ public final class RecipeFilterHelper {
         }
         return null;
     }
+
+    /**
+     * Calculates similar recipes using ingredient and category token similarity.
+     */
+    public static List<RecipeEntity> calculateSimilarRecipes(
+            RecipeEntity target, List<RecipeEntity> allRecipes, int limit) {
+        List<RecipeEntity> results = new ArrayList<>();
+        if (target == null || allRecipes == null || allRecipes.isEmpty()) {
+            return results;
+        }
+
+        String targetIngredients = target.getIngredients() != null ? target.getIngredients().toLowerCase(Locale.ROOT) : "";
+        String targetCategory = target.getCategory() != null ? target.getCategory().toLowerCase(Locale.ROOT) : "";
+
+        List<RecipeEntity> candidates = new ArrayList<>();
+        for (RecipeEntity recipe : allRecipes) {
+            if (recipe != null && recipe.getId() != target.getId()) {
+                candidates.add(recipe);
+            }
+        }
+
+        candidates.sort((a, b) -> {
+            double scoreA = computeSimilarityScore(targetIngredients, targetCategory, a);
+            double scoreB = computeSimilarityScore(targetIngredients, targetCategory, b);
+            return Double.compare(scoreB, scoreA);
+        });
+
+        for (int i = 0; i < Math.min(limit, candidates.size()); i++) {
+            results.add(candidates.get(i));
+        }
+        return results;
+    }
+
+    private static double computeSimilarityScore(String targetIngredients, String targetCategory, RecipeEntity candidate) {
+        if (candidate == null) return 0.0;
+        double score = 0.0;
+
+        if (targetCategory != null && !targetCategory.isEmpty()
+                && candidate.getCategory() != null
+                && targetCategory.equalsIgnoreCase(candidate.getCategory())) {
+            score += 0.4;
+        }
+
+        String candIngredients = candidate.getIngredients() != null ? candidate.getIngredients().toLowerCase(Locale.ROOT) : "";
+        if (!targetIngredients.isEmpty() && !candIngredients.isEmpty()) {
+            String[] targetTokens = targetIngredients.split("\\s+");
+            String[] candTokens = candIngredients.split("\\s+");
+            int matches = 0;
+            for (String t : targetTokens) {
+                if (t.length() > 3 && candIngredients.contains(t)) {
+                    matches++;
+                }
+            }
+            score += (matches * 0.1);
+        }
+        return score;
+    }
 }

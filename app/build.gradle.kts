@@ -196,6 +196,9 @@ dependencies {
     implementation(libs.glide)
     annotationProcessor(libs.glide.compiler)
 
+    // LeakCanary memory leak detection (debug builds only)
+    debugImplementation(libs.leakcanary)
+
     // Testing
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)

@@ -168,4 +168,26 @@ public final class GroceryGroupingHelper {
                 && Objects.equals(oldItem.getSource(), newItem.getSource())
                 && oldItem.isPurchased() == newItem.isPurchased();
     }
+
+    /**
+     * Classifies a grocery item into a supermarket aisle category.
+     */
+    public static String classifyAisleCategory(String itemName) {
+        if (itemName == null || itemName.trim().isEmpty()) return "General";
+        String lower = itemName.toLowerCase(java.util.Locale.ROOT);
+
+        if (lower.contains("milk") || lower.contains("paneer") || lower.contains("curd") || lower.contains("ghee") || lower.contains("butter") || lower.contains("cheese")) {
+            return "Dairy";
+        }
+        if (lower.contains("onion") || lower.contains("tomato") || lower.contains("potato") || lower.contains("chili") || lower.contains("coriander") || lower.contains("garlic") || lower.contains("ginger")) {
+            return "Produce";
+        }
+        if (lower.contains("turmeric") || lower.contains("salt") || lower.contains("hing") || lower.contains("cumin") || lower.contains("masala") || lower.contains("pepper") || lower.contains("cardamom")) {
+            return "Spices";
+        }
+        if (lower.contains("rice") || lower.contains("dal") || lower.contains("flour") || lower.contains("atta") || lower.contains("poha") || lower.contains("sooji")) {
+            return "Grains & Pulses";
+        }
+        return "General";
+    }
 }

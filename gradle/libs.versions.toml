@@ -21,6 +21,7 @@ room = "2.8.5"
 kotlinxSerialization = "1.11.0"
 media3 = "1.11.2"
 glide = "5.0.10"
+leakcanary = "2.14"
 robolectric = "4.18.1"
 mlkitTranslate = "17.0.3"
 mlkitLanguageId = "17.0.6"
@@ -47,6 +48,7 @@ media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", versi
 media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3" }
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 glide-compiler = { group = "com.github.bumptech.glide", name = "compiler", version.ref = "glide" }
+leakcanary = { group = "com.squareup.leakcanary", name = "leakcanary-android", version.ref = "leakcanary" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 mlkit-translate = { group = "com.google.mlkit", name = "translate", version.ref = "mlkitTranslate" }
 mlkit-language-id = { group = "com.google.mlkit", name = "language-id", version.ref = "mlkitLanguageId" }

@@ -140,4 +140,29 @@ public final class PantryExpiryUtil {
         }
         return calendar.getTimeInMillis();
     }
+
+    /**
+     * Identifies pantry items that are low or unavailable for upcoming meal plans.
+     */
+    public static List<String> calculateLowPantryReplenishments(
+            List<MealPlanEntity> upcomingPlans, List<PantryItemEntity> pantryItems) {
+        List<String> replenishments = new ArrayList<>();
+        if (upcomingPlans == null || pantryItems == null) return replenishments;
+
+        List<String> availablePantryNames = new ArrayList<>();
+        for (PantryItemEntity p : pantryItems) {
+            if (p != null && p.isAvailable() && p.getName() != null) {
+                availablePantryNames.add(p.getName().toLowerCase(java.util.Locale.ROOT));
+            }
+        }
+
+        for (MealPlanEntity plan : upcomingPlans) {
+            if (plan == null || plan.getRecipeName() == null) continue;
+            String recipeName = plan.getRecipeName().toLowerCase(java.util.Locale.ROOT);
+            if (!availablePantryNames.contains(recipeName) && !replenishments.contains(plan.getRecipeName())) {
+                replenishments.add(plan.getRecipeName());
+            }
+        }
+        return replenishments;
+    }
 }

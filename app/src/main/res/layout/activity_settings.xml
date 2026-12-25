@@ -605,6 +605,21 @@
                     app:strokeWidth="1dp" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnShareApp"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/btn_share_app"
+                    android:textColor="?attr/kitchenOnPrimaryContainer"
+                    app:backgroundTint="?attr/kitchenPrimaryContainer"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_share"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnClearData"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"

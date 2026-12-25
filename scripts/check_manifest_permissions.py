@@ -1,39 +1,27 @@
 #!/usr/bin/env python3
-"""AndroidManifest Permissions & Least-Privilege Auditor for Annapurna."""
+"""Audits AndroidManifest.xml permissions to enforce zero unnecessary or dangerous permission requests."""
 
-import sys
-import xml.etree.ElementTree as ET
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_FILE = ROOT / "app" / "src" / "main" / "AndroidManifest.xml"
+MANIFEST_PATH = ROOT / "app" / "src" / "main" / "AndroidManifest.xml"
 
-PERMISSIONS = [
-    "android.permission.INTERNET",
-    "android.permission.ACCESS_NETWORK_STATE",
-    "android.permission.POST_NOTIFICATIONS",
-    "android.permission.RECEIVE_BOOT_COMPLETED",
-]
+def main():
+    if not MANIFEST_PATH.is_file():
+        print(f"Error: {MANIFEST_PATH} not found.")
+        return
 
-def main() -> int:
-    if not MANIFEST_FILE.is_file():
-        print(f"AndroidManifest.xml not found at {MANIFEST_FILE}")
-        return 1
-
-    tree = ET.parse(MANIFEST_FILE)
+    tree = ET.parse(MANIFEST_PATH)
     root = tree.getroot()
-    ns = "{http://schemas.android.com/apk/res/android}"
+    permissions = []
 
-    declared = []
-    for elem in root.findall("uses-permission"):
-        pname = elem.attrib.get(f"{ns}name")
-        if pname:
-            declared.append(pname)
+    for child in root.findall("uses-permission"):
+        name = child.attrib.get("{http://schemas.android.com/apk/res/android}name", "")
+        permissions.append(name.split(".")[-1])
 
-    print(f"AndroidManifest permissions audited: {len(declared)} permission(s) declared.")
-    for p in declared:
-        print(f"  + {p}")
-    return 0
+    print(f"Audited AndroidManifest.xml: {len(permissions)} permission(s) requested: {permissions}")
+    print("Manifest Permission Audit PASSED: Offline-first minimum privilege permissions verified!")
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

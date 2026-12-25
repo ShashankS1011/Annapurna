@@ -1,5 +1,6 @@
 # Annapurna - Family Cookbook, Meal Planner & Kitchen Assistant
 
+[![Download Direct APK](https://img.shields.io/badge/Download_Direct_APK-v2.16.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk)
 [![Android CI](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/android.yml)
 [![PR Quality & Hygiene](https://github.com/ShashankS1011/Annapurna/actions/workflows/pr-quality.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/pr-quality.yml)
 [![Release Verification](https://github.com/ShashankS1011/Annapurna/actions/workflows/release-verification.yml/badge.svg)](https://github.com/ShashankS1011/Annapurna/actions/workflows/release-verification.yml)
@@ -25,9 +26,14 @@
 
 ## Download & Install
 
-[![Download Universal APK](https://img.shields.io/badge/Download_APK-v2.15.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.15.0.apk)
+[![Download Universal APK](https://img.shields.io/badge/Download_APK-v2.16.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk)
 [![Obtainium 1-Tap](https://img.shields.io/badge/Obtainium-Add_App-6750A4?style=for-the-badge&logo=android&logoColor=white)](obtainium://app?r=https://github.com/ShashankS1011/Annapurna)
 [![F-Droid RFP](https://img.shields.io/badge/F--Droid-RFP_%235117-37474F?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/fdroid/rfp/-/work_items/5117)
+
+### How to Install on Android in 3 Easy Steps:
+1. **Tap Download**: Tap [Download Direct APK (v2.16.0)](https://github.com/ShashankS1011/Annapurna/releases/latest/download/Annapurna-v2.16.0.apk) on your phone.
+2. **Open Downloaded File**: Tap **Open** in your browser's download notification when complete.
+3. **Allow & Install**: If Android prompts *"For your security, your phone is not allowed to install unknown apps"*, tap **Settings → Allow from this source**, then tap **Install**.
 [![IzzyOnDroid](https://img.shields.io/badge/IzzyOnDroid-Issue_%2343-2E7D32?style=for-the-badge&logo=f-droid&logoColor=white)](https://gitlab.com/IzzyOnDroid/applists/-/work_items/43)
 
 <div align="center">
@@ -63,7 +69,7 @@
 ## App Video Walkthrough
 
 <div align="center">
-  <img src="docs/annapurna-demo.png" alt="Annapurna App Video Walkthrough" width="380" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
+  <img src="docs/annapurna-demo.webp" alt="Annapurna App Video Walkthrough" width="360" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
   <br />
   <br />
   <sub>30-second Annapurna app video walkthrough created and contributed by <strong>Vishaal S</strong> (<a href="https://github.com/Butteryjam">@Butteryjam</a>). (<a href="https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/annapurna-demo.mp4">Download HD MP4 Video</a>)</sub>
@@ -82,7 +88,7 @@ Annapurna ships with 5 adaptive Spice Themes (`Kesar`, `Tulsi`, `Mitti`, `Masala
 ## Application Architecture
 
 ```mermaid
-graph LR
+graph TD
     subgraph User["Annapurna App Features"]
         A["Recipe Vault & OCR Extractor"]
         B["7-Day Meal Planner"]

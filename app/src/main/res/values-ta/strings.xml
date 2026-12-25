@@ -613,5 +613,8 @@
 
     <string name="settings_theme_preview">सक्रिय पैलेट पूर्वावलोकन</string>
 
-    <string name="desc_recipe_thumbnail">रेसिपी पूर्वावलोकन छवि</string>
+    <string name="desc_recipe_thumbnail">சமையல் முன்னோட்ட படம்</string>
+    <string name="btn_share_app">அன்னபூர்ணா செயலியைப் பகிரவும்</string>
+    <string name="share_app_title">குடும்பத்தினர் மற்றும் நண்பர்களுடன் அன்னபூர்ணாவைப் பகிரவும்</string>
+    <string name="share_app_text">அன்னபூர்ணாவைப் பாருங்கள் - ஆஃப்லைன் குடும்ப சமையல் புத்தகம் &amp; 7 நாட்கள் உணவுத் திட்டம்: %1$s</string>
 </resources>

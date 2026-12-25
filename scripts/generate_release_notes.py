@@ -9,11 +9,14 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CHANGELOG_DIR = ROOT / "fastlane" / "metadata" / "android" / "en-US" / "changelogs"
 
-def get_current_version_code():
+def get_current_version():
     gradle_file = ROOT / "app" / "build.gradle.kts"
     text = gradle_file.read_text(encoding="utf-8")
-    match = re.search(r'versionCode\s*=\s*(\d+)', text)
-    return int(match.group(1)) if match else 31
+    code_match = re.search(r'versionCode\s*=\s*(\d+)', text)
+    name_match = re.search(r'versionName\s*=\s*"([^"]+)"', text)
+    code = int(code_match.group(1)) if code_match else 32
+    name = name_match.group(1) if name_match else "2.16.0"
+    return code, name
 
 def get_recent_commits():
     try:
@@ -52,11 +55,11 @@ def categorize_commits(commits):
     return categories
 
 def main():
-    version_code = get_current_version_code()
+    version_code, version_name = get_current_version()
     commits = get_recent_commits()
     cat = categorize_commits(commits)
 
-    lines = [f"What's new in v2.15.0 (Build {version_code}):\n"]
+    lines = [f"What's new in v{version_name} (Build {version_code}):\n"]
     for category, items in cat.items():
         if items:
             lines.append(f"• {category}:")

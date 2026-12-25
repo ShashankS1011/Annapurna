@@ -28,6 +28,7 @@ import androidx.media3.common.MediaItem;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.util.UnstableApi;
+import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
 
 import com.bumptech.glide.Glide;
@@ -109,6 +110,7 @@ public class RecipeMediaController {
                 ViewGroup.LayoutParams.MATCH_PARENT
         ));
 
+        webViewPlayer.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         WebSettings settings = webViewPlayer.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -117,6 +119,8 @@ public class RecipeMediaController {
         settings.setAllowContentAccess(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
+        settings.setRenderPriority(WebSettings.RenderPriority.HIGH);
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         webViewPlayer.setWebViewClient(new WebViewClient() {
             @Override
@@ -518,7 +522,15 @@ public class RecipeMediaController {
             } catch (Exception ignored) {
             }
 
-            player = new ExoPlayer.Builder(activity).build();
+            Glide.with(activity).clear(binding.imgRecipeHero);
+
+            DefaultLoadControl loadControl = new DefaultLoadControl.Builder()
+                    .setBufferDurationsMs(1500, 5000, 1000, 1500)
+                    .build();
+
+            player = new ExoPlayer.Builder(activity)
+                    .setLoadControl(loadControl)
+                    .build();
             binding.playerView.setPlayer(player);
 
             player.addListener(new Player.Listener() {

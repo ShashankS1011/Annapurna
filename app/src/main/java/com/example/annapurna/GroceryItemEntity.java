@@ -5,9 +5,10 @@ package com.example.annapurna;
 
 import androidx.room.Entity;
 import androidx.room.Ignore;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "grocery_items")
+@Entity(tableName = "grocery_items", indices = {@Index(value = {"isPurchased"})})
 public class GroceryItemEntity {
 
     @PrimaryKey(autoGenerate = true)

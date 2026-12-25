@@ -11,7 +11,12 @@ import androidx.room.PrimaryKey;
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity(tableName = "recipes", indices = {@Index(value = {"category"}), @Index(value = {"isFavorite"})})
+@Entity(tableName = "recipes", indices = {
+        @Index(value = {"category"}),
+        @Index(value = {"isFavorite"}),
+        @Index(value = {"name"}),
+        @Index(value = {"chef"})
+})
 public class RecipeEntity {
 
     @PrimaryKey(autoGenerate = true)

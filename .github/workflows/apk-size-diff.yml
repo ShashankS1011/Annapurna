@@ -21,4 +21,4 @@ jobs:
           python-version: '3.11'
 
       - name: Run APK Size Breakdown Audit
-        run: python scripts/audit_apk_size_breakdown.py
+        run: python3 scripts/audit_apk_size_breakdown.py

@@ -21,4 +21,4 @@ jobs:
           python-version: '3.11'
 
       - name: Verify App Cold Startup Latency Configuration
-        run: python scripts/check_app_startup_latency.py
+        run: python3 scripts/check_app_startup_latency.py

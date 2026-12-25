@@ -21,4 +21,4 @@ jobs:
           python-version: '3.11'
 
       - name: Profile UI Rendering Jank & Layout Depth
-        run: python scripts/profile_ui_rendering_jank.py
+        run: python3 scripts/profile_ui_rendering_jank.py

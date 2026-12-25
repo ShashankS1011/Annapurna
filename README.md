@@ -52,13 +52,13 @@
 
 | Recipe Vault | Recipe Detail & Timers | Weekly Meal Planner | Grocery & Pantry List |
 | :---: | :---: | :---: | :---: |
-| ![Recipe Vault Light](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Recipe Detail Light](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) | ![Weekly Meal Planner Light](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Grocery Shopping List Light](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
+| ![Recipe Vault Light](docs/screenshots/1.png) | ![Recipe Detail Light](docs/screenshots/2.png) | ![Weekly Meal Planner Light](docs/screenshots/3.png) | ![Grocery Shopping List Light](docs/screenshots/4.png) |
 
 ### Dark Mode
 
 | Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Recipe Vault (Dark Mode) |
 | :---: | :---: | :---: | :---: |
-| ![Hands-Free Cooking Mode Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/5.png) | ![Add and Auto-Import Recipe Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/6.png) | ![Settings and Spice Themes Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Recipe Vault Dark](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png) |
+| ![Hands-Free Cooking Mode Dark](docs/screenshots/5.png) | ![Add and Auto-Import Recipe Dark](docs/screenshots/6.png) | ![Settings and Spice Themes Dark](docs/screenshots/7.png) | ![Recipe Vault Dark](docs/screenshots/8.png) |
 
 ---
 
@@ -68,7 +68,7 @@
   <img src="docs/annapurna-demo.webp" alt="Annapurna App Video Walkthrough" width="360" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
   <br />
   <br />
-  <sub>30-second Annapurna app video walkthrough created and contributed by <strong>Vishaal S</strong> (<a href="https://github.com/Butteryjam">@Butteryjam</a>). (<a href="https://github.com/ShashankS1011/Annapurna/releases/download/v2.12.2/annapurna-demo.mp4">Download HD MP4 Video</a>)</sub>
+  <sub>30-second Annapurna app video walkthrough created and contributed by <strong>Vishaal S</strong> (<a href="https://github.com/Butteryjam">@Butteryjam</a>). (<a href="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/annapurna-demo.mp4">Watch / Download HD 1080p Video</a>)</sub>
 </div>
 
 ---

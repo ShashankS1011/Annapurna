@@ -87,4 +87,14 @@ public abstract class AppDatabase extends RoomDatabase {
         }
         return INSTANCE;
     }
+
+    /**
+     * Executes periodic SQLite WAL checkpointing to compact the database file.
+     */
+    public void performDatabaseMaintenance() {
+        try {
+            getOpenHelper().getWritableDatabase().execSQL("PRAGMA wal_checkpoint(FULL);");
+        } catch (Exception ignored) {
+        }
+    }
 }

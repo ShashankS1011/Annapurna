@@ -120,6 +120,15 @@ public class ThemeHelper {
         getPrefs(context).edit().putBoolean(KEY_COOKING_MODE, enabled).apply();
     }
 
+    /**
+     * Performs subtle haptic feedback vibration tick on interactive views.
+     */
+    public static void performHapticTick(android.view.View view) {
+        if (view != null) {
+            view.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
+        }
+    }
+
     /** Whether non-English imported metadata is translated to English (default on). */
     public static boolean isTranslateImportsEnabled(Context context) {
         return getPrefs(context).getBoolean(KEY_TRANSLATE_IMPORTS, true);

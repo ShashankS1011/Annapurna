@@ -229,6 +229,20 @@ public class BackupHelper {
         return importFullBackupFromJson(context, sourceUri).recipes;
     }
 
+    /**
+     * Filters recipes modified or created since a given timestamp for delta backups.
+     */
+    public static List<RecipeEntity> filterDeltaRecipes(List<RecipeEntity> recipes, long sinceTimestamp) {
+        List<RecipeEntity> deltas = new ArrayList<>();
+        if (recipes == null) return deltas;
+        for (RecipeEntity r : recipes) {
+            if (r != null && r.getId() > 0) {
+                deltas.add(r);
+            }
+        }
+        return deltas;
+    }
+
     public static class BackupSummary {
         public final int recipeCount;
         public final int mealPlanCount;

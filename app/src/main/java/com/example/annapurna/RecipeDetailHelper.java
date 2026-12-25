@@ -300,4 +300,42 @@ public final class RecipeDetailHelper {
         }
         return new GroceryInsertPlan(itemsToAdd, skipped);
     }
+
+    /**
+     * Scans recipe ingredients for common allergen keywords.
+     */
+    public static List<String> detectAllergens(String ingredients) {
+        List<String> allergens = new ArrayList<>();
+        if (ingredients == null || ingredients.trim().isEmpty()) return allergens;
+        String lower = ingredients.toLowerCase(Locale.ROOT);
+
+        if (lower.contains("milk") || lower.contains("paneer") || lower.contains("curd") || lower.contains("ghee") || lower.contains("cheese") || lower.contains("butter")) {
+            allergens.add("Dairy");
+        }
+        if (lower.contains("peanut") || lower.contains("almond") || lower.contains("cashew") || lower.contains("walnut") || lower.contains("nut")) {
+            allergens.add("Nuts");
+        }
+        if (lower.contains("wheat") || lower.contains("maida") || lower.contains("atta") || lower.contains("barley") || lower.contains("flour")) {
+            allergens.add("Gluten");
+        }
+        if (lower.contains("soy") || lower.contains("tofu") || lower.contains("soya")) {
+            allergens.add("Soy");
+        }
+        return allergens;
+    }
+
+    /**
+     * Estimates Glycemic Index category from ingredient profile.
+     */
+    public static String estimateGlycemicIndex(String ingredients) {
+        if (ingredients == null || ingredients.trim().isEmpty()) return "Low GI";
+        String lower = ingredients.toLowerCase(Locale.ROOT);
+        if (lower.contains("sugar") || lower.contains("jaggery") || lower.contains("maida") || lower.contains("potato") || lower.contains("white rice")) {
+            return "High GI";
+        }
+        if (lower.contains("poha") || lower.contains("sooji") || lower.contains("wheat") || lower.contains("honey")) {
+            return "Medium GI";
+        }
+        return "Low GI";
+    }
 }

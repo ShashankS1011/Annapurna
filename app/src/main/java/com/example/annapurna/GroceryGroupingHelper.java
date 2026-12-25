@@ -190,4 +190,30 @@ public final class GroceryGroupingHelper {
         }
         return "General";
     }
+
+    /**
+     * Sorts grocery items according to standard supermarket aisle route order.
+     */
+    public static List<GroceryItemEntity> sortItemsByAisleRoute(List<GroceryItemEntity> items) {
+        List<GroceryItemEntity> sorted = items != null ? new ArrayList<>(items) : new ArrayList<>();
+        sorted.sort((a, b) -> {
+            if (a == null && b == null) return 0;
+            if (a == null) return 1;
+            if (b == null) return -1;
+            int orderA = getAisleOrderPriority(classifyAisleCategory(a.getName()));
+            int orderB = getAisleOrderPriority(classifyAisleCategory(b.getName()));
+            return Integer.compare(orderA, orderB);
+        });
+        return sorted;
+    }
+
+    private static int getAisleOrderPriority(String category) {
+        switch (category) {
+            case "Produce": return 1;
+            case "Dairy": return 2;
+            case "Spices": return 3;
+            case "Grains & Pulses": return 4;
+            default: return 5;
+        }
+    }
 }

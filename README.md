@@ -52,22 +52,20 @@
 
 | Recipe Vault | Recipe Detail & Timers | Weekly Meal Planner | Grocery & Pantry List |
 | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/1.png" alt="Recipe Vault Light" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/2.png" alt="Recipe Detail Light" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/3.png" alt="Weekly Meal Planner Light" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/4.png" alt="Grocery Shopping List Light" width="220" /> |
+| ![Recipe Vault Light](docs/screenshots/1.png) | ![Recipe Detail Light](docs/screenshots/2.png) | ![Weekly Meal Planner Light](docs/screenshots/3.png) | ![Grocery Shopping List Light](docs/screenshots/4.png) |
 
 ### Dark Mode
 
 | Hands-Free Cooking Mode | Add & Auto-Import Recipe | Settings & Spice Themes | Recipe Vault (Dark Mode) |
 | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/5.png" alt="Hands-Free Cooking Mode Dark" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/6.png" alt="Add and Auto-Import Recipe Dark" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/7.png" alt="Settings and Spice Themes Dark" width="220" /> | <img src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/screenshots/8.png" alt="Recipe Vault Dark" width="220" /> |
+| ![Hands-Free Cooking Mode Dark](docs/screenshots/5.png) | ![Add and Auto-Import Recipe Dark](docs/screenshots/6.png) | ![Settings and Spice Themes Dark](docs/screenshots/7.png) | ![Recipe Vault Dark](docs/screenshots/8.png) |
 
 ---
 
 ## App Video Walkthrough
 
 <div align="center">
-  <video src="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/annapurna-demo.mp4" width="360" controls autoplay loop muted playsinline style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
-    <img src="docs/annapurna-demo.webp" alt="Annapurna App Video Walkthrough" width="360" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
-  </video>
+  <img src="docs/annapurna-demo.webp" alt="Annapurna App Video Walkthrough" width="360" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
   <br />
   <br />
   <sub>30-second Annapurna app video walkthrough created and contributed by <strong>Vishaal S</strong> (<a href="https://github.com/Butteryjam">@Butteryjam</a>). (<a href="https://raw.githubusercontent.com/ShashankS1011/Annapurna/master/docs/annapurna-demo.mp4">Watch / Download HD 1080p Video</a>)</sub>

@@ -16,6 +16,20 @@ import static org.junit.Assert.assertTrue;
 public class RecipeScalerUtilTest {
 
     @Test
+    public void testScaleIngredientWithInvalidBaseServings() {
+        assertEquals("2 cups Rice",
+                RecipeScalerUtil.scaleIngredientLine("2 cups Rice", 0, 4));
+        assertEquals("2 cups Rice",
+                RecipeScalerUtil.scaleIngredientLine("2 cups Rice", -2, 4));
+    }
+    @Test
+    public void testScaleNutritionWithInvalidBaseServings() {
+        assertEquals("250 kcal",
+                RecipeScalerUtil.scaleNutritionValue("250 kcal", 0, 4));
+        assertEquals("250 kcal",
+                RecipeScalerUtil.scaleNutritionValue("250 kcal", -2, 4));
+    }
+    @Test
     public void testScaleIngredientRangesPreservesSeparatorAndSpacing() {
         assertEquals("4-6 cloves garlic", RecipeScalerUtil.scaleIngredientLine("2-3 cloves garlic", 2, 4));
         assertEquals("1 to 2 cup milk", RecipeScalerUtil.scaleIngredientLine("1/2 to 1 cup milk", 2, 4));

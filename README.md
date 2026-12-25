@@ -9,7 +9,7 @@
 [![Platform: Android 7.0+](https://img.shields.io/badge/Platform-Android%207.0%2B-blue?logo=android)](https://www.android.com)
 [![Good First Issues](https://img.shields.io/github/issues/ShashankS1011/Annapurna/good%20first%20issue?color=7057ff&label=good%20first%20issues)](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
-**Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v9), MVVM architecture, Material Components, and Jetpack Media3 ExoPlayer.
+**Annapurna** is an offline-first, zero-tracker native Android app built to preserve generational family recipes, organize 7-day meal schedules, manage grocery and pantry lists, and assist hands-free cooking in the kitchen. The cookbook, planner, grocery/pantry lists, and cooking tools all work with no connection at all; the network is used only when you explicitly ask for it - importing a recipe link, streaming a linked video, checking for an app update, or downloading an on-device translation language pack. Built with Java 11, Room Persistence Library (Schema v10), MVVM architecture with ViewModels, Material Components, and Jetpack Media3 ExoPlayer.
 
 ![Annapurna Showcase Banner](docs/social-preview-m3.png)
 
@@ -94,13 +94,13 @@ graph TD
 
     subgraph Core["Engine & Architecture (MVVM)"]
         E["Repository & ViewModels"]
-        F["Recipe Scaler & Link Parser"]
+        F["Recipe Scaler & Strategy Web Parsers"]
         G["Zip Backup & Exporter"]
     end
 
     subgraph Storage["Offline Storage & Platform"]
-        H[("Room SQLite Database v9")]
-        I["Media3 ExoPlayer & TTS Voice"]
+        H[("Room SQLite Database v10")]
+        I["Media3 ExoPlayer & Speech TTS Voice"]
         J["Spice Themes & 6 Languages"]
     end
 
@@ -112,42 +112,42 @@ graph TD
 
 ## Key Features
 
-### 1. Recipe Vault, Search, Sorting & Safe Undo
+### 1. Recipe Vault, Search, Similarity & Safe Undo
 * **Structured Family Vault:** Store ingredients, step-by-step instructions, prep/cook times, base servings, difficulty, chef credits, special occasions, secret family tips, and nutritional macros.
-* **Smart Search, Filters & Custom Labels:** Filter by category (`All`, `Favorites`, `Quick (<30m)`, `Breakfast`, `Main Course`, `Sweets`, `Snacks`, `Beverages`, `Side Dish`, `General`), filter or organize by custom user labels (`Manage Labels`), and search across recipe names, chefs, ingredients, labels, and occasions (`RecipeFilterHelper`).
+* **Smart Search, Filters & Cosine Similarity:** Filter by category (`All`, `Favorites`, `Quick (<30m)`, `Breakfast`, `Main Course`, `Sweets`, `Snacks`, `Beverages`, `Side Dish`, `General`), custom labels (`Manage Labels`), diabetic-friendly ingredient rules, and TF-IDF ingredient cosine similarity recommendations (`RecipeFilterHelper.calculateSimilarRecipes`).
 * **Responsive Two-Pane Adaptive Layout:** Automatically switches to a side-by-side list-and-detail layout on tablets and large screens (`AdaptiveLayoutHelper`) while preserving compact navigation on phones.
 * **Persistent Sorting, Surprise Me & One-Tap Duplicate:** Sort recipes by Newest First, Name (A-Z), Quickest First, or Favorites First, roll a random pick with **Surprise Me**, or duplicate any recipe into an editable copy right from the detail screen.
 * **Undo Protection & Media Cleanup:** Deleting a recipe offers an Undo Snackbar that restores both the recipe and its scheduled meal plan slots, while permanently removing orphaned local photos/videos once deletion is finalized.
 * **Unsaved Changes Guard:** Prevents accidental data loss when backing out of recipe edits.
 
-### 2. Local Recipe Photos, OCR Scanning, Social Media & Web Recipe Import
-* **Local Recipe Photo Picker & OCR Extractor:** Attach custom gallery photos (`Attach Recipe Photo`) copied safely into app vault storage, or scan physical cookbook pages using on-device OCR text recognition (`OcrTextExtractorUtil`).
-* **Automatic Video & Web Recipe Importer:** Pasting or sharing links from **YouTube, Instagram, TikTok, Facebook, X, Pinterest**, or recipe web pages automatically extracts the recipe title, creator/channel author name, cover thumbnail, prep/cook times, servings, structured ingredients, steps, and notes using linear-time parsing (`WebRecipeParserUtil` & `LinkParserUtil`).
+### 2. Local Recipe Photos, OCR Scanning & Extensible Strategy Web Importer
+* **Local Recipe Photo Picker & OCR Extractor:** Attach custom gallery photos (`Attach Recipe Photo`) copied safely into app vault storage, or scan physical cookbook pages using on-device OCR text recognition and regex step heuristics (`OcrTextExtractorUtil`).
+* **Extensible Web & Video Importer (Strategy Pattern):** Pasting or sharing links from **YouTube, Instagram, TikTok, Facebook, X, Pinterest**, or recipe web pages automatically extracts title, author name, thumbnail, times, servings, ingredients, steps, and notes using modular parser strategies (`YouTubeRecipeParser`, `InstagramRecipeParser`, `JsonLdRecipeParser`, `WebParserRegistry`).
 * **Optional On-Device Recipe Translation:** Automatically translates imported titles, ingredients, and steps into your selected app language (English, Hindi, Marathi, Gujarati, Tamil, or Bengali) using on-device ML Kit (`ImportTranslationUtil` & `MlKitMetadataTranslator`), while preserving the original text in recipe notes.
-* **Interactive Video Player & Vault Video Storage:** Uploaded gallery videos are copied safely into app storage so permissions never expire, display a cover thumbnail and tap-to-play overlay in Recipe Detail, and offer inline Media3 ExoPlayer (`Play Here`) with timestamp resume alongside `Open Player` and recipe card play indicators. YouTube and Instagram Reels feature inline `WebView` playback plus one-tap external app launch for all supported platforms.
+* **Interactive Video Player & Hardware Acceleration:** Uploaded gallery videos are copied safely into app storage so permissions never expire, display a cover thumbnail and tap-to-play overlay in Recipe Detail, and offer inline Media3 ExoPlayer with TextureView GPU hardware acceleration and low-latency buffer control (`RecipeMediaController`).
 
-### 3. Hands-Free Cooking Assistant
-* **Full-Screen Step-by-Step Cooking Mode:** Distraction-free step reader with Previous/Next step navigation, TextToSpeech (`Read Step`), wake-lock toggle, synced timer bar with automatic step-duration quick-start detection, and an **Ingredients** quick-view bottom sheet showing scaled & converted checklists without leaving the step view.
+### 3. Hands-Free Cooking Assistant & Voice Command Parser
+* **Full-Screen Step-by-Step Cooking Mode:** Distraction-free step reader with Previous/Next step navigation, TextToSpeech (`Read Step`), wake-lock toggle, synced timer bar, step duration predictor (`RecipeDetailHelper.predictAdjustedCookTime`), and an **Ingredients** quick-view bottom sheet showing scaled & converted checklists.
+* **Hands-Free Speech Command Parser:** Voice recognition listener parsing commands ("next", "previous", "start", "pause", "reset") in English, Hindi, and Marathi (`CookingTimerController.parseVoiceCommand`).
 * **Dynamic Serving Size Scaler & Unit Converter:** Adjust servings on the fly and toggle ingredients between original kitchen units (cups, tbsp, tsp, fl oz, oz, lb) and metric equivalents (`ml`, `g`) in `RecipeDetailActivity`, sending only missing ingredients to your grocery list.
 * **Markdown, Printable HTML & Recipe Bundle Export:** Share any scaled recipe as plain text, Markdown, or a standalone `.zip` recipe bundle (with local media), or export styled `.md` / `.html` files via Android Storage Access Framework.
 * **Background-Safe Countdown & Stopwatch Timers:** Built-in timer supporting `elapsedRealtime` accuracy, quick countdown presets (`5m`, `10m`, `15m`, or custom duration), foreground alarm chime, and `TimerAlertReceiver` completion notifications when backgrounded.
-* **Step-by-Step Voice Assistant:** Android TextToSpeech reads instructions line by line with Previous/Next step controls and an inline active-step preview.
 
 ### 4. Weekly Meal Planner & Home Screen Widget
 * **7-Day Schedule:** Plan Breakfast, Lunch, Snacks, and Dinner for every day of the week with live daily calorie, protein, carb, and fat totals and macro calorie percentage distributions (`RecipeDetailHelper.calculateMacroPercentages`).
 * **Searchable Planner & Quick Controls:** Search recipes directly inside slot pickers, duplicate a full day's meals with **Copy Day**, swipe/clear planned slots with Undo Snackbar recovery, clear the entire week with confirmation, or share either a single day or the weekly plan.
 * **Spice-Themed Actionable Widget:** AppWidget (`TodayMealWidgetProvider` & `GlanceWidgetHelper`) showing today's planned meals on the Android home screen, automatically styled to match your active Spice Theme and opening planned recipes directly on tap.
 
-### 5. Smart Grocery List, Grouping & Pantry Expiry Alerts
+### 5. Smart Grocery List, Supermarket Aisle Route & Pantry Expiry Alerts
 * **Pantry-Aware Ingredient Import & Swipe-to-Remove:** Pick and send only missing recipe ingredients (pantry staples are pre-deselected automatically) or import the entire weekly meal plan without duplicating unpurchased entries, and swipe items left or right to remove with instant Undo Snackbar recovery.
-* **Word-Boundary Pantry Matching, Expiry Presets & Aisle Grouping:** Maintain your kitchen pantry staples with optional one-tap expiry calculation presets (`PantryExpiryUtil`), check off matching grocery items automatically using whole-word regex boundaries, and group shopping items cleanly (`GroceryGroupingHelper`).
+* **Supermarket Aisle Route Optimizer & Batch Text Exporter:** Group shopping items cleanly by supermarket aisle layout (`Produce -> Dairy -> Spices -> Grains -> General`) using `GroceryGroupingHelper.sortItemsByAisleRoute`, and export unpurchased items as checkbox text lists (`formatBatchGroceryShareText`).
+* **Word-Boundary Pantry Matching, Expiry Presets & Auto-Replenishment:** Maintain kitchen pantry staples with one-tap expiry calculation presets (`PantryExpiryUtil`), auto-replenishment calculations for upcoming meal plans (`calculateLowPantryReplenishments`), and check off matching grocery items automatically.
 * **Pantry Expiry Notifications & Dialog Undo:** Schedule daily reminders when pantry items expire within 3 days (`PantryExpiryNotifier`, `PantryExpiryReceiver`, `PantryExpiryBootReceiver`) and undo pantry item removals inside the manage dialog.
-* **Progress Tracking & Sharing:** Live shopping progress bar, strikethrough completion state, clear-purchased/clear-all actions, and one-tap sharing of unpurchased items.
 
-### 6. Themes, Portable ZIP Backup, Starter Vault & 6 Localized Languages
+### 6. Themes, Portable ZIP Backup, Network Security & 6 Localized Languages
 * **5 Spice Themes + Appearance Modes:** Choose between Kesar (Saffron Orange), Tulsi (Botanical Green), Mitti (Terracotta Brown), Masala (Spiced Crimson), and Haldi (Turmeric Yellow), paired with Light, Dark, or System Default modes in Settings.
-* **Portable ZIP & JSON Backup with Reminders & Pre-Restore Inspection:** Export and import full backups as portable `.zip` archives (bundling `backup.json` + local `recipe_photos/` and optional `recipe_videos/` with Zip-Slip path validation) or lightweight `.json` files with pre-restore summary inspection (`BackupHelper.inspectBackupSummary`), covering recipes, labels, meal plans, grocery items, and pantry staples with recipe ID remapping, plus configurable periodic backup reminders (`BackupReminderHelper`).
-* **Localized Starter Recipes & 6 Localized Languages:** Load curated family starter recipes with duplicate protection directly from Settings in your active app language, with full **English**, **Hindi** (`values-hi`), **Marathi** (`values-mr`), **Gujarati** (`values-gu`), **Tamil** (`values-ta`), and **Bengali** (`values-bn`) UI & TTS support (`LanguageHelper`, `TtsLanguageHelper`, string parity enforced), Android 12+ SplashScreen API, Edge-to-Edge insets, dynamic launcher shortcuts, monochrome themed app icon, accessibility helpers (`AccessibilityUtils`), Wear OS companion state helpers (`WearCompanionStateHelper`), and 24dp Material vector icons throughout.
+* **Portable ZIP & Single Recipe JSON Export:** Export and import full backups as portable `.zip` archives or lightweight single recipe `.json` files (`BackupHelper.exportSingleRecipeToJson`), plus SQLite WAL maintenance (`AppDatabase.performDatabaseMaintenance`) and `network_security_config.xml` cleartext HTTPS protection.
+* **Localized Starter Recipes & 6 Localized Languages:** Load curated family starter recipes with duplicate protection directly from Settings in your active app language, with full **English**, **Hindi** (`values-hi`), **Marathi** (`values-mr`), **Gujarati** (`values-gu`), **Tamil** (`values-ta`), and **Bengali** (`values-bn`) UI & TTS support (`LanguageHelper`, `TtsLanguageHelper`), LeakCanary memory leak detection (`debugImplementation`), 323 JVM unit tests, 50 pre-commit master audit scripts, Android 12+ SplashScreen API, Edge-to-Edge insets, and 24dp Material vector icons throughout.
 
 ---
 
@@ -247,7 +247,7 @@ Annapurna/
 git clone https://github.com/ShashankS1011/Annapurna.git
 cd Annapurna
 
-# Run local JVM unit tests (320 tests)
+# Run local JVM unit tests (323 tests)
 ./gradlew testDebugUnitTest
 
 # Run Android Lint checks

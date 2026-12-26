@@ -218,6 +218,28 @@ public final class GroceryGroupingHelper {
     }
 
     /**
+     * Sorts grocery items dynamically according to custom store aisle walk order.
+     */
+    public static List<GroceryItemEntity> sortItemsByCustomAisleOrder(
+            List<GroceryItemEntity> items, List<String> customAisleSequence) {
+        if (items == null || items.isEmpty()) return new ArrayList<>();
+        if (customAisleSequence == null || customAisleSequence.isEmpty()) return sortItemsByAisleRoute(items);
+
+        List<GroceryItemEntity> sorted = new ArrayList<>(items);
+        sorted.sort((a, b) -> {
+            if (a == null && b == null) return 0;
+            if (a == null) return 1;
+            if (b == null) return -1;
+            String catA = classifyAisleCategory(a.getName());
+            String catB = classifyAisleCategory(b.getName());
+            int idxA = customAisleSequence.contains(catA) ? customAisleSequence.indexOf(catA) : 99;
+            int idxB = customAisleSequence.contains(catB) ? customAisleSequence.indexOf(catB) : 99;
+            return Integer.compare(idxA, idxB);
+        });
+        return sorted;
+    }
+
+    /**
      * Formats unpurchased grocery list items into a clean text checklist for sharing.
      */
     public static String formatBatchGroceryShareText(List<GroceryItemEntity> items) {

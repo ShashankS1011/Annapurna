@@ -163,4 +163,13 @@ public class ThemeHelper {
         }
         return 0;
     }
+
+    /**
+     * Formats local peer-to-peer Wi-Fi Direct handshake payload for offline recipe transfer.
+     */
+    public static String formatPeerToPeerTransferPayload(String deviceName, String deviceAddress, int recipeCount) {
+        String name = deviceName != null ? deviceName : "Annapurna Device";
+        String addr = deviceAddress != null ? deviceAddress : "02:00:00:00:00:00";
+        return "ANNAPURNA_P2P_HANDSHAKE|name=" + name + "|addr=" + addr + "|count=" + Math.max(0, recipeCount);
+    }
 }

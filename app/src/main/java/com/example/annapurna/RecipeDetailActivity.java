@@ -325,6 +325,15 @@ public class RecipeDetailActivity extends BaseActivity {
         updateCookingMode(keepOn);
     }
 
+    /**
+     * Calculates dynamic serving multiplier for continuous serving slider adjustments.
+     */
+    public static float calculateDynamicServingMultiplier(int baseServings, float sliderValue) {
+        int base = Math.max(1, baseServings);
+        float target = Math.max(0.5f, sliderValue);
+        return target / (float) base;
+    }
+
     private void updateCookingMode(boolean enabled) {
         if (enabled) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

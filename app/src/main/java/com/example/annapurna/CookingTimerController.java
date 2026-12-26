@@ -247,6 +247,20 @@ public class CookingTimerController {
         return 0;
     }
 
+    /**
+     * Calculates combined multi-timer total duration for concurrent step cooking.
+     */
+    public static int calculateMultiTimerTotalMinutes(int[] durationMinutes) {
+        if (durationMinutes == null || durationMinutes.length == 0) return 0;
+        int maxDuration = 0;
+        for (int d : durationMinutes) {
+            if (d > maxDuration) {
+                maxDuration = d;
+            }
+        }
+        return maxDuration;
+    }
+
     private static int parseTrailingMinuteComponent(String lower, int startIdx) {
         int len = lower.length();
         int idx = startIdx;

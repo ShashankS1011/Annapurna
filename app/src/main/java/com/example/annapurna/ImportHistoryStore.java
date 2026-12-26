@@ -47,6 +47,23 @@ public final class ImportHistoryStore {
         return url != null && (url.startsWith("https://") || url.startsWith("http://"));
     }
 
+    /**
+     * Formats web import metadata entry into a rollback recovery JSON representation.
+     */
+    public static String createImportMetadataRollbackPayload(Entry entry) {
+        if (entry == null) return "{}";
+        org.json.JSONObject obj = new org.json.JSONObject();
+        try {
+            obj.put("recipeId", entry.recipeId);
+            obj.put("title", entry.title);
+            obj.put("url", entry.url);
+            obj.put("source", entry.source);
+            obj.put("timestamp", entry.importedAtMillis);
+        } catch (org.json.JSONException ignored) {
+        }
+        return obj.toString();
+    }
+
     public static synchronized void record(Context context, Entry entry) {
         if (context == null || entry == null || entry.recipeId <= 0 || !isImportUrl(entry.url)) return;
         List<Entry> entries = list(context);

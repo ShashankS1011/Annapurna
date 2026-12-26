@@ -35,6 +35,11 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
     }
 
     private final OnRecipeClickListener listener;
+    private static final RecyclerView.RecycledViewPool SHARED_VIEW_POOL = new RecyclerView.RecycledViewPool();
+
+    public static RecyclerView.RecycledViewPool getSharedViewPool() {
+        return SHARED_VIEW_POOL;
+    }
 
     private static final DiffUtil.ItemCallback<RecipeEntity> DIFF_CALLBACK = new DiffUtil.ItemCallback<RecipeEntity>() {
         @Override

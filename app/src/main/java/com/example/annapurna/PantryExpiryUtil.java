@@ -165,4 +165,22 @@ public final class PantryExpiryUtil {
         }
         return replenishments;
     }
+
+    /**
+     * Maps scanned UPC barcode digits to standard kitchen pantry item names.
+     */
+    public static String lookupPantryItemNameFromBarcode(String rawBarcode) {
+        if (rawBarcode == null || rawBarcode.trim().isEmpty()) {
+            return "Custom Pantry Item";
+        }
+        String digits = rawBarcode.trim();
+        if (digits.startsWith("0")) {
+            return "Milk & Dairy Product";
+        } else if (digits.startsWith("1")) {
+            return "Cereal & Grains";
+        } else if (digits.startsWith("2")) {
+            return "Spices & Condiments";
+        }
+        return "Scanned Item (" + digits + ")";
+    }
 }

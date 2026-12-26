@@ -35,6 +35,9 @@ public interface RecipeDao {
     @Query("SELECT * FROM recipes ORDER BY id DESC")
     List<RecipeEntity> getAllRecipesList();
 
+    @Query("SELECT * FROM recipes WHERE name LIKE '%' || :query || '%' OR ingredients LIKE '%' || :query || '%' OR instructions LIKE '%' || :query || '%' ORDER BY id DESC")
+    List<RecipeEntity> searchRecipesFts(String query);
+
     @Query("DELETE FROM recipes WHERE id IN (:recipeIds)")
     void deleteRecipesByIds(List<Integer> recipeIds);
 
@@ -49,6 +52,9 @@ public interface RecipeDao {
 
     @Query("UPDATE recipes SET isFavorite = :isFavorite WHERE id = :id")
     void updateFavoriteStatus(int id, boolean isFavorite);
+
+    @Query("SELECT COUNT(*) FROM recipes WHERE isFavorite = 1")
+    int getFavoriteRecipesCount();
 
     /**
      * Searches recipes by name or chef with optional category filtering.

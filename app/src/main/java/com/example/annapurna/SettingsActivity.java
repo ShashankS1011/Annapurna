@@ -324,6 +324,15 @@ public class SettingsActivity extends BaseActivity {
         rgThemes.setOnCheckedChangeListener(themeChangeListener);
     }
 
+    private void showPeerToPeerTransferDialog() {
+        String payload = ThemeHelper.formatPeerToPeerTransferPayload("Chef Phone", "02:00:00:00:00:00", 50);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Wi-Fi Direct Recipe Beam")
+                .setMessage("Offline Peer Discovery Active:\n" + payload)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
     private void confirmLoadSampleRecipes() {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_load_samples_title)

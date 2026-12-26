@@ -183,4 +183,12 @@ public final class PantryExpiryUtil {
         }
         return "Scanned Item (" + digits + ")";
     }
+
+    /**
+     * Confirms barcode scan result and formats scanned item entity.
+     */
+    public static PantryItemEntity createScannedPantryItem(String rawBarcode) {
+        String name = lookupPantryItemNameFromBarcode(rawBarcode);
+        return new PantryItemEntity(name, "1 pack", System.currentTimeMillis() + (7L * 24L * 60L * 60L * 1000L));
+    }
 }

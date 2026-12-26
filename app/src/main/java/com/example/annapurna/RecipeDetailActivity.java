@@ -334,6 +334,16 @@ public class RecipeDetailActivity extends BaseActivity {
         return target / (float) base;
     }
 
+    /**
+     * Formats on-device local LLM culinary assistant prompt context.
+     */
+    public static String generateOnDeviceCulinaryAiPrompt(RecipeEntity recipe, String userQuery) {
+        if (recipe == null) return "System: Offline Chef Assistant\nQuery: " + (userQuery != null ? userQuery : "");
+        String recipeName = recipe.getName() != null ? recipe.getName() : "Recipe";
+        String ingredients = recipe.getIngredients() != null ? recipe.getIngredients() : "";
+        return "Context: Recipe '" + recipeName + "' with ingredients [" + ingredients + "]\nUser Query: " + (userQuery != null ? userQuery : "Suggest ingredient substitution.");
+    }
+
     private void updateCookingMode(boolean enabled) {
         if (enabled) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

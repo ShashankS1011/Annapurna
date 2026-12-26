@@ -22,11 +22,13 @@
 
             <ImageView
                 android:id="@+id/btnAboutBack"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
                 android:contentDescription="@string/desc_back"
-                android:padding="8dp"
+                android:focusable="true"
+                android:padding="12dp"
                 android:src="@drawable/ic_back"
                 app:tint="?attr/kitchenTextMain" />
 
@@ -53,7 +55,7 @@
                 android:layout_width="100dp"
                 android:layout_height="100dp"
                 android:contentDescription="@string/app_name"
-                android:src="@drawable/ic_handi_logo" />
+                android:scaleType="centerInside"            android:src="@drawable/ic_handi_logo" />
 
             <TextView
                 android:id="@+id/txtAboutAppName"
@@ -73,7 +75,7 @@
                 android:fontFamily="sans-serif"
                 android:textColor="?attr/kitchenTextSecondary"
                 android:textSize="14sp"
-                tools:text="Version 2.11.4" />
+                tools:text="Version 2.12.2" />
 
             <TextView
                 android:id="@+id/txtAboutTagline"

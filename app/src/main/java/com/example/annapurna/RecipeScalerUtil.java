@@ -21,9 +21,22 @@ public class RecipeScalerUtil {
 
     public static final int DEFAULT_BASE_SERVINGS = 2;
 
-    // Matches leading mixed fraction ("1 1/2"), simple fraction ("1/2"), or decimal/integer ("2", "1.5")
-    private static final Pattern LEADING_QUANTITY_PATTERN =
-            Pattern.compile("^\\s*(\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:\\.\\d+)?)(.*)$");
+    // Unicode vulgar fractions and their ASCII equivalents, index-aligned.
+    private static final String VULGAR_FRACTION_CHARS =
+            "¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞";
+    private static final String[] VULGAR_FRACTION_ASCII = {
+            "1/4", "1/2", "3/4", "1/7", "1/9", "1/10", "1/3", "2/3", "1/5", "2/5",
+            "3/5", "4/5", "1/6", "5/6", "1/8", "3/8", "5/8", "7/8"
+    };
+
+    // Matches leading mixed fraction ("1 1/2", "1 ½"), simple fraction ("1/2", "½"), or decimal/integer ("2", "1.5")
+    private static final Pattern LEADING_QUANTITY_PATTERN = Pattern.compile(
+            "^\\s*(\\d+\\s*[" + VULGAR_FRACTION_CHARS + "]|\\d+\\s+\\d+/\\d+|\\d+/\\d+"
+                    + "|[" + VULGAR_FRACTION_CHARS + "]|\\d+(?:\\.\\d+)?)(.*)$");
+
+    // Matches a leading signed/unsigned integer or decimal number and optional trailing unit suffix
+    private static final Pattern NUTRITION_VALUE_PATTERN =
+            Pattern.compile("^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))(\\s*.*)$");
 
     private static final class MetricRule {
         final double factor;
@@ -68,6 +81,9 @@ public class RecipeScalerUtil {
         METRIC_RULES = Collections.unmodifiableMap(rules);
     }
 
+    private static final Pattern RANGE_SEPARATOR =
+            Pattern.compile("\\s*(?:[-–]|to)\\s*", Pattern.CASE_INSENSITIVE);
+
     public static String scaleIngredientLine(String line, int baseServings, int targetServings) {
         if (line == null) return "";
         String trimmed = line.trim();
@@ -87,8 +103,18 @@ public class RecipeScalerUtil {
             return trimmed;
         }
 
-        double scaled = parsed * ((double) targetServings / baseServings);
-        return formatQuantity(scaled) + remainder;
+        double factor = (double) targetServings / baseServings;
+        Matcher separator = RANGE_SEPARATOR.matcher(remainder);
+        if (separator.lookingAt()) {
+            Matcher end = LEADING_QUANTITY_PATTERN.matcher(remainder.substring(separator.end()));
+            if (end.matches()) {
+                Double upper = parseQuantity(end.group(1));
+                if (upper == null) return trimmed;
+                return formatQuantity(parsed * factor) + separator.group()
+                        + formatQuantity(upper * factor) + end.group(2);
+            }
+        }
+        return formatQuantity(parsed * factor) + remainder;
     }
 
     /**
@@ -148,10 +174,19 @@ public class RecipeScalerUtil {
         if (trimmed.isEmpty() || baseServings <= 0 || targetServings <= 0 || baseServings == targetServings) {
             return trimmed;
         }
+        Matcher matcher = NUTRITION_VALUE_PATTERN.matcher(trimmed);
+        if (!matcher.matches()) {
+            return trimmed;
+        }
+        String numericPrefix = matcher.group(1);
+        String suffix = matcher.group(2) != null ? matcher.group(2) : "";
         try {
-            double val = Double.parseDouble(trimmed);
+            double val = Double.parseDouble(numericPrefix);
             double scaled = val * ((double) targetServings / baseServings);
-            return formatQuantity(scaled);
+            if (!Double.isFinite(scaled)) {
+                return trimmed;
+            }
+            return formatQuantity(scaled) + suffix;
         } catch (NumberFormatException e) {
             return trimmed;
         }
@@ -159,7 +194,7 @@ public class RecipeScalerUtil {
 
     static Double parseQuantity(String token) {
         if (token == null) return null;
-        String clean = token.trim().replaceAll("\\s+", " ");
+        String clean = expandVulgarFractions(token).trim().replaceAll("\\s+", " ");
         try {
             if (clean.contains(" ") && clean.contains("/")) {
                 String[] parts = clean.split(" ");
@@ -179,6 +214,16 @@ public class RecipeScalerUtil {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    /** Replaces Unicode vulgar fractions with spaced ASCII fractions, e.g. "1½" becomes "1 1/2". */
+    static String expandVulgarFractions(String token) {
+        String out = token;
+        for (int i = 0; i < VULGAR_FRACTION_CHARS.length(); i++) {
+            String ch = String.valueOf(VULGAR_FRACTION_CHARS.charAt(i));
+            out = out.replace(ch, " " + VULGAR_FRACTION_ASCII[i] + " ");
+        }
+        return out;
     }
 
     static String formatQuantity(double value) {

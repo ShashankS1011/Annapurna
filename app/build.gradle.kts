@@ -2,6 +2,7 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
+    jacoco
 }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -36,8 +37,8 @@ android {
         applicationId = "io.github.shashanks1011.annapurna"
         minSdk = 24
         targetSdk = 37
-        versionCode = 24
-        versionName = "2.11.4"
+        versionCode = 32
+        versionName = "2.16.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -63,6 +64,11 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             isDebuggable = true
+            // JaCoCo coverage for unit tests; report via
+            // createDebugUnitTestCoverageReport (uploaded as a CI
+            // artifact). No coverage threshold gate yet: establish a
+            // baseline first, then ratchet.
+            enableUnitTestCoverage = true
         }
         release {
             isMinifyEnabled = true
@@ -82,14 +88,36 @@ android {
         buildConfig = true
     }
 
+    // Per-ABI release splits plus a universal APK. The universal APK bundles
+    // native libraries for every ABI (including ML Kit translation), so it is
+    // much larger; the splits let most users download only their ABI.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+            isUniversalApk = true
+        }
+    }
+
     lint {
-        disable += "MissingTranslation"
-        abortOnError = false
+        abortOnError = true
+    }
+
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    tasks.withType<JavaCompile>().configureEach {
+        options.isIncremental = true
+        options.isFork = true
     }
 
     sourceSets {
@@ -168,6 +196,9 @@ dependencies {
     implementation(libs.glide)
     annotationProcessor(libs.glide.compiler)
 
+    // LeakCanary memory leak detection (debug builds only)
+    debugImplementation(libs.leakcanary)
+
     // Testing
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
@@ -176,3 +207,65 @@ dependencies {
     androidTestImplementation(libs.test.runner)
     androidTestImplementation(libs.room.testing)
 }
+
+tasks.register<JacocoReport>("testDebugUnitTestCoverage") {
+    dependsOn("testDebugUnitTest")
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+    }
+    val fileFilter = listOf(
+        "**/R.class", "**/R$*.class", "**/BuildConfig.*", "**/Manifest*.*",
+        "**/*Test*.*", "android/**/*"
+    )
+    val javaClasses = fileTree(layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")) {
+        exclude(fileFilter)
+    }
+    sourceDirectories.setFrom(files("$projectDir/src/main/java"))
+    classDirectories.setFrom(files(javaClasses))
+    executionData.setFrom(files(layout.buildDirectory.file("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.ec")))
+}
+
+tasks.register<JacocoCoverageVerification>("testDebugUnitTestCoverageVerification") {
+    dependsOn("testDebugUnitTestCoverage")
+    val fileFilter = listOf(
+        "**/R.class", "**/R$*.class", "**/BuildConfig.*", "**/Manifest*.*",
+        "**/*Test*.*", "android/**/*"
+    )
+    val javaClasses = fileTree(layout.buildDirectory.dir("intermediates/javac/debug/compileDebugJavaWithJavac/classes")) {
+        exclude(fileFilter)
+    }
+    sourceDirectories.setFrom(files("$projectDir/src/main/java"))
+    classDirectories.setFrom(files(javaClasses))
+    executionData.setFrom(files(layout.buildDirectory.file("outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.ec")))
+
+    violationRules {
+        rule {
+            limit {
+                minimum = "0.75".toBigDecimal()
+            }
+        }
+    }
+}
+
+
+val kotlinCoverageClasses = fileTree(layout.buildDirectory.dir("tmp/kotlin-classes/debug")) {
+    exclude("**/R.class", "**/R$*.class", "**/BuildConfig.*", "**/Manifest*.*", "**/*Test*.*", "android/**/*")
+}
+
+tasks.named<JacocoReport>("testDebugUnitTestCoverage") {
+    sourceDirectories.from(files("$projectDir/src/main/kotlin"))
+    classDirectories.from(files(kotlinCoverageClasses))
+}
+
+tasks.named<JacocoCoverageVerification>("testDebugUnitTestCoverageVerification") {
+    sourceDirectories.from(files("$projectDir/src/main/kotlin"))
+    classDirectories.from(files(kotlinCoverageClasses))
+}
+
+dependencies {
+    androidTestImplementation("tools.fastlane:screengrab:2.1.1")
+}
+
+
+

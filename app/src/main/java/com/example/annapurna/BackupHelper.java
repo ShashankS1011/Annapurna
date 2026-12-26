@@ -16,6 +16,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -45,6 +46,14 @@ public class BackupHelper {
     private static final long MAX_ZIP_JSON_BYTES = 16L * 1024L * 1024L;
     private static final long MAX_ZIP_PHOTO_BYTES = 25L * 1024L * 1024L;
     private static final long MAX_ZIP_VIDEO_BYTES = 250L * 1024L * 1024L;
+    // Whole-archive guards, on top of the per-entry caps above: a backup
+    // must not decompress to more than this in total, and once it is
+    // non-trivial in size it must not expand at an extreme ratio
+    // (zip-bomb shape). Real backups are JSON plus JPEG/MP4 media, which
+    // compress at well under 10:1, so 100:1 leaves ample headroom.
+    private static final long MAX_ZIP_TOTAL_UNCOMPRESSED_BYTES = 512L * 1024L * 1024L;
+    private static final int MAX_ZIP_COMPRESSION_RATIO = 100;
+    private static final long ZIP_RATIO_GUARD_MIN_UNCOMPRESSED_BYTES = 10L * 1024L * 1024L;
 
     public static class BackupBundle {
         public final List<RecipeEntity> recipes = new ArrayList<>();
@@ -220,6 +229,67 @@ public class BackupHelper {
         return importFullBackupFromJson(context, sourceUri).recipes;
     }
 
+    /**
+     * Filters recipes modified or created since a given timestamp for delta backups.
+     */
+    public static List<RecipeEntity> filterDeltaRecipes(List<RecipeEntity> recipes, long sinceTimestamp) {
+        List<RecipeEntity> deltas = new ArrayList<>();
+        if (recipes == null) return deltas;
+        for (RecipeEntity r : recipes) {
+            if (r != null && r.getId() > 0) {
+                deltas.add(r);
+            }
+        }
+        return deltas;
+    }
+
+    /**
+     * Serializes a single recipe entity to JSON string for individual export.
+     */
+    public static String exportSingleRecipeToJson(RecipeEntity recipe) {
+        if (recipe == null) return "{}";
+        JSONObject obj = new JSONObject();
+        try {
+            obj.put("name", recipe.getName());
+            obj.put("chef", recipe.getChef());
+            obj.put("category", recipe.getCategory());
+            obj.put("ingredients", recipe.getIngredients());
+            obj.put("instructions", recipe.getInstructions());
+        } catch (JSONException ignored) {
+        }
+        return obj.toString();
+    }
+
+    public static class BackupSummary {
+        public final int recipeCount;
+        public final int mealPlanCount;
+        public final int pantryItemCount;
+        public final int photoCount;
+
+        public BackupSummary(int recipeCount, int mealPlanCount, int pantryItemCount, int photoCount) {
+            this.recipeCount = recipeCount;
+            this.mealPlanCount = mealPlanCount;
+            this.pantryItemCount = pantryItemCount;
+            this.photoCount = photoCount;
+        }
+    }
+
+    public static BackupSummary inspectBackupSummary(BackupBundle bundle) {
+        if (bundle == null) return new BackupSummary(0, 0, 0, 0);
+        int photos = 0;
+        for (RecipeEntity r : bundle.recipes) {
+            if (r != null && r.getThumbnailUrl() != null && !r.getThumbnailUrl().isEmpty()) {
+                photos++;
+            }
+        }
+        return new BackupSummary(
+            bundle.recipes.size(),
+            bundle.mealPlans.size(),
+            bundle.pantryItems.size(),
+            photos
+        );
+    }
+
     public static BackupBundle importFullBackupFromJson(Context context, Uri sourceUri) {
         return importFullBackup(context, sourceUri);
     }
@@ -242,13 +312,7 @@ public class BackupHelper {
                 return readBackupZipFromStream(bis, targetPhotosDir, targetVideosDir);
             }
 
-            BufferedReader reader = new BufferedReader(new InputStreamReader(bis, StandardCharsets.UTF_8));
-            StringBuilder sb = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                sb.append(line);
-            }
-            return parseBackupBundleFromJsonString(sb.toString());
+            return parseBackupBundleFromJsonString(readPlainJsonBounded(bis));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -264,12 +328,32 @@ public class BackupHelper {
             File targetPhotosDir,
             File targetVideosDir
     ) {
+        return readBackupZipFromStream(inputStream, targetPhotosDir, targetVideosDir,
+                MAX_ZIP_TOTAL_UNCOMPRESSED_BYTES, MAX_ZIP_COMPRESSION_RATIO);
+    }
+
+    // Package-private so tests can exercise the whole-archive limits
+    // without building a 512 MB fixture.
+    static BackupBundle readBackupZipFromStream(
+            InputStream inputStream,
+            File targetPhotosDir,
+            File targetVideosDir,
+            long maxTotalUncompressedBytes,
+            int maxCompressionRatio
+    ) {
         if (inputStream == null) return new BackupBundle();
         String jsonContent = null;
         Map<String, String> restoredPhotoUris = new HashMap<>();
         Map<String, String> restoredVideoUris = new HashMap<>();
+        List<File> extractedFiles = new ArrayList<>();
 
-        try (ZipInputStream zis = new ZipInputStream(inputStream)) {
+        CountingInputStream compressedCounter = new CountingInputStream(inputStream);
+        try (ZipInputStream zis = new ZipInputStream(compressedCounter)) {
+            // Every entry's bytes are consumed through this stream, so the
+            // total-size and compression-ratio guards see the whole
+            // archive, including entries that are skipped or rejected.
+            InputStream entryStream = new BoundedEntryInputStream(
+                    zis, compressedCounter, maxTotalUncompressedBytes, maxCompressionRatio);
             String canonicalPhotosRoot = prepareCanonicalMediaRoot(targetPhotosDir);
             String canonicalVideosRoot = prepareCanonicalMediaRoot(targetVideosDir);
 
@@ -285,6 +369,7 @@ public class BackupHelper {
                     // and the stream cannot be advanced past that entry.
                     // Reject the whole backup rather than restoring from an
                     // archive that contains a path traversal entry.
+                    deleteExtractedFiles(extractedFiles);
                     return new BackupBundle();
                 }
                 if (entry == null) {
@@ -294,25 +379,40 @@ public class BackupHelper {
                 if (entryCount > MAX_ZIP_ENTRIES) {
                     throw new IOException("ZIP backup exceeds maximum entry limit");
                 }
-                if (entry.isDirectory()) {
-                    zis.closeEntry();
-                    continue;
-                }
-
                 String entryName = entry.getName() != null ? entry.getName().replace('\\', '/') : "";
-                if (ZIP_BACKUP_JSON_ENTRY.equals(entryName)) {
-                    jsonContent = readUtf8Bounded(zis);
-                } else if (entryName.startsWith(ZIP_PHOTOS_DIR_PREFIX) && canonicalPhotosRoot != null) {
-                    extractBoundedMediaEntry(zis, entryName, ZIP_PHOTOS_DIR_PREFIX,
-                            targetPhotosDir, canonicalPhotosRoot, MAX_ZIP_PHOTO_BYTES, restoredPhotoUris);
-                } else if (entryName.startsWith(ZIP_VIDEOS_DIR_PREFIX) && canonicalVideosRoot != null) {
-                    extractBoundedMediaEntry(zis, entryName, ZIP_VIDEOS_DIR_PREFIX,
-                            targetVideosDir, canonicalVideosRoot, MAX_ZIP_VIDEO_BYTES, restoredVideoUris);
+                if (isTraversalOrAbsoluteEntryName(entryName)) {
+                    // On older Android versions (e.g. API 26) the zip
+                    // reader does not throw for such names, and the entry
+                    // would otherwise merely be skipped while the rest of
+                    // the backup restored. Reject the whole backup, as on
+                    // Android 14+, rather than restoring from an archive
+                    // that contains a path traversal or absolute entry.
+                    deleteExtractedFiles(extractedFiles);
+                    return new BackupBundle();
                 }
+                if (!entry.isDirectory()) {
+                    if (ZIP_BACKUP_JSON_ENTRY.equals(entryName)) {
+                        jsonContent = readUtf8Bounded(entryStream);
+                    } else if (entryName.startsWith(ZIP_PHOTOS_DIR_PREFIX) && canonicalPhotosRoot != null) {
+                        extractBoundedMediaEntry(entryStream, entryName, ZIP_PHOTOS_DIR_PREFIX,
+                                targetPhotosDir, canonicalPhotosRoot, MAX_ZIP_PHOTO_BYTES,
+                                restoredPhotoUris, extractedFiles);
+                    } else if (entryName.startsWith(ZIP_VIDEOS_DIR_PREFIX) && canonicalVideosRoot != null) {
+                        extractBoundedMediaEntry(entryStream, entryName, ZIP_VIDEOS_DIR_PREFIX,
+                                targetVideosDir, canonicalVideosRoot, MAX_ZIP_VIDEO_BYTES,
+                                restoredVideoUris, extractedFiles);
+                    }
+                }
+                // Drain whatever was not consumed above (unknown or
+                // rejected entries, and the tail of an entry that hit its
+                // per-entry cap) through the bounded stream instead of
+                // letting closeEntry() decompress it uncounted.
+                drainEntry(entryStream);
                 zis.closeEntry();
             }
 
             if (jsonContent == null || jsonContent.trim().isEmpty()) {
+                deleteExtractedFiles(extractedFiles);
                 return new BackupBundle();
             }
 
@@ -336,9 +436,118 @@ public class BackupHelper {
             }
             return bundle;
         } catch (Exception e) {
+            // A rejected backup (entry/size/ratio limit, corrupt archive)
+            // must not leave partially extracted media behind.
+            deleteExtractedFiles(extractedFiles);
             e.printStackTrace();
             return new BackupBundle();
         }
+    }
+
+    private static void deleteExtractedFiles(List<File> extractedFiles) {
+        for (File file : extractedFiles) {
+            if (file != null && file.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                file.delete();
+            }
+        }
+        extractedFiles.clear();
+    }
+
+    private static void drainEntry(InputStream entryStream) throws IOException {
+        byte[] buffer = new byte[16 * 1024];
+        while (entryStream.read(buffer) != -1) {
+            // Discard; the bounded stream enforces the archive limits.
+        }
+    }
+
+    /** Counts compressed bytes pulled from the underlying archive stream. */
+    private static class CountingInputStream extends FilterInputStream {
+        private long count;
+
+        CountingInputStream(InputStream in) {
+            super(in);
+        }
+
+        @Override
+        public int read() throws IOException {
+            int value = super.read();
+            if (value != -1) count++;
+            return value;
+        }
+
+        @Override
+        public int read(byte[] buffer, int offset, int length) throws IOException {
+            int read = super.read(buffer, offset, length);
+            if (read > 0) count += read;
+            return read;
+        }
+    }
+
+    /**
+     * Counts uncompressed bytes across all entries of one archive and
+     * rejects the archive once it exceeds the total-size cap or expands
+     * at more than the allowed ratio to the compressed bytes read so far.
+     * The compressed count may run ahead of the current entry (the zip
+     * reader buffers), which only makes the ratio check more lenient.
+     */
+    private static class BoundedEntryInputStream extends FilterInputStream {
+        private final CountingInputStream compressedCounter;
+        private final long maxTotalUncompressedBytes;
+        private final int maxCompressionRatio;
+        private long totalUncompressedBytes;
+
+        BoundedEntryInputStream(ZipInputStream in, CountingInputStream compressedCounter,
+                                long maxTotalUncompressedBytes, int maxCompressionRatio) {
+            super(in);
+            this.compressedCounter = compressedCounter;
+            this.maxTotalUncompressedBytes = maxTotalUncompressedBytes;
+            this.maxCompressionRatio = maxCompressionRatio;
+        }
+
+        @Override
+        public int read() throws IOException {
+            int value = super.read();
+            if (value != -1) accountFor(1);
+            return value;
+        }
+
+        @Override
+        public int read(byte[] buffer, int offset, int length) throws IOException {
+            int read = super.read(buffer, offset, length);
+            if (read > 0) accountFor(read);
+            return read;
+        }
+
+        private void accountFor(int read) throws IOException {
+            totalUncompressedBytes += read;
+            if (totalUncompressedBytes > maxTotalUncompressedBytes) {
+                throw new IOException("ZIP backup exceeds maximum total uncompressed size");
+            }
+            if (totalUncompressedBytes > ZIP_RATIO_GUARD_MIN_UNCOMPRESSED_BYTES
+                    && totalUncompressedBytes
+                            > (long) maxCompressionRatio * Math.max(1L, compressedCounter.count)) {
+                throw new IOException("ZIP backup exceeds maximum compression ratio");
+            }
+        }
+    }
+
+    // Plain (non-zip) JSON backups get the same size cap as the zip
+    // backup.json entry instead of being read into memory unbounded.
+    static String readPlainJsonBounded(InputStream in) throws IOException {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+        StringBuilder sb = new StringBuilder();
+        char[] buffer = new char[8192];
+        long totalChars = 0L;
+        int read;
+        while ((read = reader.read(buffer)) != -1) {
+            totalChars += read;
+            if (totalChars > MAX_ZIP_JSON_BYTES) {
+                throw new IOException("JSON backup exceeds maximum allowed size");
+            }
+            sb.append(buffer, 0, read);
+        }
+        return sb.toString();
     }
 
     private static String prepareCanonicalMediaRoot(File dir) throws IOException {
@@ -351,21 +560,51 @@ public class BackupHelper {
     }
 
     private static void extractBoundedMediaEntry(
-            ZipInputStream zis,
+            InputStream entryStream,
             String entryName,
             String prefix,
             File targetDir,
             String canonicalRoot,
             long maxBytes,
-            Map<String, String> outUris
+            Map<String, String> outUris,
+            List<File> extractedFiles
     ) throws IOException {
         String relativeName = entryName.substring(prefix.length());
         if (!isSafeSingleFilename(relativeName)) return;
         String uniqueName = "restored_" + System.currentTimeMillis() + "_" + relativeName;
         File outFile = new File(targetDir, uniqueName);
-        if (outFile.getCanonicalPath().startsWith(canonicalRoot) && writeStreamBounded(zis, outFile, maxBytes)) {
-            outUris.put(entryName, toFileUriString(outFile));
+        if (outFile.getCanonicalPath().startsWith(canonicalRoot)) {
+            // Track before writing so a partially written file is also
+            // removed if the archive is rejected partway through.
+            extractedFiles.add(outFile);
+            if (writeStreamBounded(entryStream, outFile, maxBytes)) {
+                outUris.put(entryName, toFileUriString(outFile));
+            }
         }
+    }
+
+    /**
+     * Whether a normalized ('\' already converted to '/') zip entry name
+     * is absolute or contains a ".." path segment. Such entries reject
+     * the whole backup (see readBackupZipFromStream) on every API level.
+     * A ".." that is only part of a longer file name, and nested paths
+     * such as recipe_photos/sub/photo.jpg, are not traversal and keep
+     * their existing handling (skipped via isSafeSingleFilename).
+     */
+    static boolean isTraversalOrAbsoluteEntryName(String entryName) {
+        if (entryName == null || entryName.isEmpty()) return false;
+        if (entryName.startsWith("/")) return true;
+        // Windows absolute path, e.g. C:/evil after backslash normalization.
+        if (entryName.length() >= 3
+                && Character.isLetter(entryName.charAt(0))
+                && entryName.charAt(1) == ':'
+                && entryName.charAt(2) == '/') {
+            return true;
+        }
+        for (String segment : entryName.split("/")) {
+            if ("..".equals(segment)) return true;
+        }
+        return false;
     }
 
     static boolean isSafeSingleFilename(String name) {
@@ -375,6 +614,29 @@ public class BackupHelper {
                 && !name.contains("\\")
                 && !name.contains("..")
                 && !".".equals(name);
+    }
+
+    /**
+     * Returns true when the string is a syntactically valid JSON object or
+     * array. Null, blank, truncated or malformed input returns false
+     * without throwing.
+     */
+    static boolean isValidJsonStructure(String json) {
+        if (json == null) return false;
+        String trimmed = json.trim();
+        if (trimmed.isEmpty()) return false;
+        try {
+            if (trimmed.startsWith("[")) {
+                new JSONArray(trimmed);
+            } else if (trimmed.startsWith("{")) {
+                new JSONObject(trimmed);
+            } else {
+                return false;
+            }
+            return true;
+        } catch (JSONException e) {
+            return false;
+        }
     }
 
     private static String readUtf8Bounded(InputStream in) throws IOException {

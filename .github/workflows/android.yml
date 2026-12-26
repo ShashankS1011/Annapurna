@@ -6,17 +6,24 @@ on:
   pull_request:
     branches: [ "main", "master" ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
-    name: Build & Test (JDK 17)
+    name: Build & Unit Tests (JDK 17)
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v4.6.0
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -25,8 +32,22 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Run Unit Tests
-        run: ./gradlew testDebugUnitTest
+      - name: Check Translation Parity (en/hi/mr/gu/ta)
+        run: python3 scripts/check_translations.py
+
+      - name: Run Unit Tests with Coverage Gate
+        run: ./gradlew testDebugUnitTest testDebugUnitTestCoverage testDebugUnitTestCoverageVerification
+
+      - name: Upload Unit Test Coverage Report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
+        with:
+          name: unit-test-coverage
+          path: |
+            app/build/reports/coverage/**
+            app/build/outputs/code-coverage/**
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Run Android Lint
         run: ./gradlew lintDebug
@@ -35,16 +56,20 @@ jobs:
         run: ./gradlew assembleDebug assembleRelease
 
   instrumented-tests:
-    name: Instrumented Tests (Emulator, API 35)
+    name: Instrumented Tests (Emulator, API ${{ matrix.api-level }})
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [ 26, 35 ]
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v4.6.0
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -62,29 +87,34 @@ jobs:
       - name: Run Instrumented Tests on Emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
-          api-level: 35
-          target: google_apis
+          api-level: ${{ matrix.api-level }}
+          target: default
           arch: x86_64
           profile: pixel_6
-          # Animations off (plus -no-boot-anim below and the explicit
-          # animation scales in the script): animated transitions can
-          # keep the root view from gaining window focus in time and
-          # fail Espresso with RootViewWithoutFocusException.
+          ram-size: 2048M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
+            adb wait-for-device
+            adb devices
             adb shell settings put global window_animation_scale 0
             adb shell settings put global transition_animation_scale 0
             adb shell settings put global animator_duration_scale 0
+            adb shell svc power stayon true || true
+            adb shell locksettings set-disabled true || true
             adb shell input keyevent KEYCODE_WAKEUP
             adb shell wm dismiss-keyguard || true
-            ./gradlew connectedDebugAndroidTest --stacktrace
+            adb shell input keyevent KEYCODE_MENU || true
+            adb shell input keyevent KEYCODE_HOME || true
+            adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS || true
+            sleep 10
+            ./gradlew connectedDebugAndroidTest --no-daemon --no-configuration-cache --stacktrace
 
       - name: Upload Instrumented Test Reports
         if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.1
         with:
-          name: instrumented-test-reports
+          name: instrumented-test-reports-api-${{ matrix.api-level }}
           path: |
             app/build/reports/androidTests/**
             app/build/outputs/androidTest-results/**

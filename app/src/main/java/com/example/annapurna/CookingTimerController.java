@@ -247,6 +247,20 @@ public class CookingTimerController {
         return 0;
     }
 
+    /**
+     * Calculates combined multi-timer total duration for concurrent step cooking.
+     */
+    public static int calculateMultiTimerTotalMinutes(int[] durationMinutes) {
+        if (durationMinutes == null || durationMinutes.length == 0) return 0;
+        int maxDuration = 0;
+        for (int d : durationMinutes) {
+            if (d > maxDuration) {
+                maxDuration = d;
+            }
+        }
+        return maxDuration;
+    }
+
     private static int parseTrailingMinuteComponent(String lower, int startIdx) {
         int len = lower.length();
         int idx = startIdx;
@@ -388,7 +402,8 @@ public class CookingTimerController {
         scheduleBackgroundAlert(now);
         renderTimerText();
         AccessibilityUtils.announce(visibleTimerView(),
-                appContext.getString(R.string.announce_countdown_started, minutes));
+                appContext.getResources().getQuantityString(
+                        R.plurals.announce_countdown_started_plurals, minutes, minutes));
         timerHandler.postDelayed(timerRunnable, 1000L);
     }
 
@@ -529,5 +544,38 @@ public class CookingTimerController {
             }
             callbacks.onCountdownCompletedInForeground(recipeName);
         }
+    }
+
+    public static final int COMMAND_UNKNOWN = 0;
+    public static final int COMMAND_NEXT = 1;
+    public static final int COMMAND_PREVIOUS = 2;
+    public static final int COMMAND_START = 3;
+    public static final int COMMAND_PAUSE = 4;
+    public static final int COMMAND_RESET = 5;
+
+    /**
+     * Parses hands-free speech input commands.
+     */
+    public static int parseVoiceCommand(String spokenText) {
+        if (spokenText == null || spokenText.trim().isEmpty()) {
+            return COMMAND_UNKNOWN;
+        }
+        String lower = spokenText.toLowerCase(Locale.ROOT).trim();
+        if (lower.contains("next") || lower.contains("आगे") || lower.contains("पुढील")) {
+            return COMMAND_NEXT;
+        }
+        if (lower.contains("back") || lower.contains("previous") || lower.contains("पीछे") || lower.contains("मागे")) {
+            return COMMAND_PREVIOUS;
+        }
+        if (lower.contains("start") || lower.contains("begin") || lower.contains("शुरू")) {
+            return COMMAND_START;
+        }
+        if (lower.contains("pause") || lower.contains("stop") || lower.contains("रुकें")) {
+            return COMMAND_PAUSE;
+        }
+        if (lower.contains("reset") || lower.contains("clear")) {
+            return COMMAND_RESET;
+        }
+        return COMMAND_UNKNOWN;
     }
 }

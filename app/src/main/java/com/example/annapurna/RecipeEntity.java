@@ -3,14 +3,22 @@
 
 package com.example.annapurna;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.room.Entity;
 import androidx.room.Ignore;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity(tableName = "recipes")
+@Entity(tableName = "recipes", indices = {
+        @Index(value = {"category"}),
+        @Index(value = {"isFavorite"}),
+        @Index(value = {"name"}),
+        @Index(value = {"chef"})
+})
 public class RecipeEntity {
 
     @PrimaryKey(autoGenerate = true)

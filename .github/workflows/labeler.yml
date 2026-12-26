@@ -1,0 +1,47 @@
+name: PR Component Auto Labeler
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  label:
+    name: Auto Label PR Components
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout base for labeler validation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+
+      - name: Validate labeler configuration
+        shell: bash
+        run: |
+          ruby <<'RUBY'
+          require 'yaml'
+          config = YAML.safe_load(File.read('.github/labeler.yml'))
+          abort 'Labeler config must be a mapping' unless config.is_a?(Hash) && !config.empty?
+          config.each do |label, rules|
+            abort "Label #{label} must have rules" unless rules.is_a?(Array) && !rules.empty?
+            rules.each do |rule|
+              changed = rule.is_a?(Hash) ? rule['changed-files'] : nil
+              abort "Label #{label} must use changed-files rules" unless changed.is_a?(Array) && !changed.empty?
+              changed.each do |entry|
+                globs = entry.is_a?(Hash) ? entry['any-glob-to-any-file'] : nil
+                abort "Label #{label} must define any-glob-to-any-file" unless globs.is_a?(Array) && !globs.empty? && globs.all? { |glob| glob.is_a?(String) && !glob.empty? }
+              end
+            end
+          end
+          puts "Validated #{config.size} labels"
+          RUBY
+
+      - name: Apply component labels
+        uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          configuration-path: .github/labeler.yml
+          sync-labels: true

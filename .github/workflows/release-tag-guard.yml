@@ -1,0 +1,41 @@
+name: Release Tag & Version Guard
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Release Tag & Version Consistency
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+
+      - name: Validate Tag Version Sync
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#v}"
+          gradle_ver=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          citation_ver=$(grep -oP '^version:\s*"\K[^"]+' CITATION.cff)
+
+          echo "Pushed Tag Version: $tag"
+          echo "Gradle versionName: $gradle_ver"
+          echo "CITATION.cff Version: $citation_ver"
+
+          if [ "$tag" != "$gradle_ver" ]; then
+            echo "::error::Pushed tag ($tag) does not match app/build.gradle.kts ($gradle_ver)"
+            exit 1
+          fi
+
+          if [ "$tag" != "$citation_ver" ]; then
+            echo "::error::Pushed tag ($tag) does not match CITATION.cff ($citation_ver)"
+            exit 1
+          fi
+
+          echo "Release tag and version consistency verified successfully!"

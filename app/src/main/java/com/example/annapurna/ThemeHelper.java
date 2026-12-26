@@ -120,6 +120,15 @@ public class ThemeHelper {
         getPrefs(context).edit().putBoolean(KEY_COOKING_MODE, enabled).apply();
     }
 
+    /**
+     * Performs subtle haptic feedback vibration tick on interactive views.
+     */
+    public static void performHapticTick(android.view.View view) {
+        if (view != null) {
+            view.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP);
+        }
+    }
+
     /** Whether non-English imported metadata is translated to English (default on). */
     public static boolean isTranslateImportsEnabled(Context context) {
         return getPrefs(context).getBoolean(KEY_TRANSLATE_IMPORTS, true);
@@ -153,5 +162,14 @@ public class ThemeHelper {
             return typedValue.data;
         }
         return 0;
+    }
+
+    /**
+     * Formats local peer-to-peer Wi-Fi Direct handshake payload for offline recipe transfer.
+     */
+    public static String formatPeerToPeerTransferPayload(String deviceName, String deviceAddress, int recipeCount) {
+        String name = deviceName != null ? deviceName : "Annapurna Device";
+        String addr = deviceAddress != null ? deviceAddress : "02:00:00:00:00:00";
+        return "ANNAPURNA_P2P_HANDSHAKE|name=" + name + "|addr=" + addr + "|count=" + Math.max(0, recipeCount);
     }
 }

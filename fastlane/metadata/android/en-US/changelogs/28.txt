@@ -1,0 +1,4 @@
+v2.12.3 Release:
+- Added nutritional macro percentage distribution calculator in recipe details.
+- Supported one-tap pantry expiry date calculation presets.
+- Added pre-restore backup archive summary inspection.

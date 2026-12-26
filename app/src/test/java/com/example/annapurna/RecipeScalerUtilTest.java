@@ -16,6 +16,38 @@ import static org.junit.Assert.assertTrue;
 public class RecipeScalerUtilTest {
 
     @Test
+    public void testScaleIngredientWithInvalidBaseServings() {
+        assertEquals("2 cups Rice",
+                RecipeScalerUtil.scaleIngredientLine("2 cups Rice", 0, 4));
+        assertEquals("2 cups Rice",
+                RecipeScalerUtil.scaleIngredientLine("2 cups Rice", -2, 4));
+    }
+    @Test
+    public void testScaleNutritionWithInvalidBaseServings() {
+        assertEquals("250 kcal",
+                RecipeScalerUtil.scaleNutritionValue("250 kcal", 0, 4));
+        assertEquals("250 kcal",
+                RecipeScalerUtil.scaleNutritionValue("250 kcal", -2, 4));
+    }
+    @Test
+    public void testScaleIngredientRangesPreservesSeparatorAndSpacing() {
+        assertEquals("4-6 cloves garlic", RecipeScalerUtil.scaleIngredientLine("2-3 cloves garlic", 2, 4));
+        assertEquals("1 to 2 cup milk", RecipeScalerUtil.scaleIngredientLine("1/2 to 1 cup milk", 2, 4));
+        assertEquals("3 –  4.5 cups flour",
+                RecipeScalerUtil.scaleIngredientLine("1 1/2 –  2 1/4 cups flour", 2, 4));
+        assertEquals("0.75-1.25kg rice", RecipeScalerUtil.scaleIngredientLine("1.5-2.5kg rice", 4, 2));
+    }
+
+    @Test
+    public void testScaleOnlyTheLeadingQuantityOrRange() {
+        assertEquals("4 sun-dried tomatoes", RecipeScalerUtil.scaleIngredientLine("2 sun-dried tomatoes", 2, 4));
+        assertEquals("4-inch ginger", RecipeScalerUtil.scaleIngredientLine("2-inch ginger", 2, 4));
+        assertEquals("4 tomatoes, cut into 2-3 pieces",
+                RecipeScalerUtil.scaleIngredientLine("2 tomatoes, cut into 2-3 pieces", 2, 4));
+        assertEquals("1-1/0 cups milk", RecipeScalerUtil.scaleIngredientLine("1-1/0 cups milk", 2, 4));
+    }
+
+    @Test
     public void testScaleIntegerAndDecimalIngredients() {
         assertEquals("4 cups Rice", RecipeScalerUtil.scaleIngredientLine("2 cups Rice", 2, 4));
         assertEquals("1 cup Rice", RecipeScalerUtil.scaleIngredientLine("2 cups Rice".replace("cups", "cup"), 2, 1));
@@ -28,6 +60,21 @@ public class RecipeScalerUtilTest {
         assertEquals("1 tsp Salt", RecipeScalerUtil.scaleIngredientLine("1/2 tsp Salt", 2, 4));
         assertEquals("3 cups Water", RecipeScalerUtil.scaleIngredientLine("1 1/2 cups Water", 2, 4));
         assertEquals("0.25 tsp Turmeric", RecipeScalerUtil.scaleIngredientLine("1/2 tsp Turmeric", 2, 1));
+    }
+
+    @Test
+    public void testScaleUnicodeVulgarFractions() {
+        assertEquals("1 cup sugar", RecipeScalerUtil.scaleIngredientLine("½ cup sugar", 2, 4));
+        assertEquals("1 tsp Salt", RecipeScalerUtil.scaleIngredientLine("½ tsp Salt", 2, 4));
+        assertEquals("3 cups Water", RecipeScalerUtil.scaleIngredientLine("1 ½ cups Water", 2, 4));
+        assertEquals("3 cups Water", RecipeScalerUtil.scaleIngredientLine("1½ cups Water", 2, 4));
+    }
+
+    @Test
+    public void testConvertUnicodeVulgarFractionsToMetric() {
+        assertEquals("120 ml Milk", RecipeScalerUtil.convertIngredientLineToMetric("½ cup Milk"));
+        assertEquals("360 ml Broth", RecipeScalerUtil.convertIngredientLineToMetric("1½ cups Broth"));
+        assertEquals("180 ml Cream", RecipeScalerUtil.convertIngredientLineToMetric("¾ cup Cream"));
     }
 
     @Test
@@ -63,6 +110,14 @@ public class RecipeScalerUtilTest {
         assertEquals("500", RecipeScalerUtil.scaleNutritionValue("250", 2, 4));
         assertEquals("125", RecipeScalerUtil.scaleNutritionValue("250", 2, 1));
         assertEquals("12.5", RecipeScalerUtil.scaleNutritionValue("25", 2, 1));
+        assertEquals("24g", RecipeScalerUtil.scaleNutritionValue("12g", 2, 4));
+        assertEquals("120 kcal", RecipeScalerUtil.scaleNutritionValue("240 kcal", 2, 1));
+        assertEquals("17 g", RecipeScalerUtil.scaleNutritionValue("8.5 g", 2, 4));
+        assertEquals("17g", RecipeScalerUtil.scaleNutritionValue("8.5g", 2, 4));
+        assertEquals("17 g", RecipeScalerUtil.scaleNutritionValue("  8.5 g  ", 2, 4));
+        assertEquals("Approx 200", RecipeScalerUtil.scaleNutritionValue("Approx 200", 2, 4));
+        assertEquals("", RecipeScalerUtil.scaleNutritionValue("", 2, 4));
+        assertEquals("", RecipeScalerUtil.scaleNutritionValue(null, 2, 4));
         assertEquals("N/A", RecipeScalerUtil.scaleNutritionValue("N/A", 2, 4));
     }
 

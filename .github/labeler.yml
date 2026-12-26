@@ -1,0 +1,32 @@
+ui/ux:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "app/src/main/res/layout/**/*"
+          - "app/src/main/res/values*/**/*"
+          - "app/src/main/res/drawable/**/*"
+
+database:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "app/src/main/java/com/example/annapurna/*Dao.java"
+          - "app/src/main/java/com/example/annapurna/*Entity.java"
+          - "app/src/main/java/com/example/annapurna/AppDatabase.java"
+          - "app/src/main/java/com/example/annapurna/*Dao.kt"
+          - "app/src/main/java/com/example/annapurna/*Entity.kt"
+          - "app/src/main/java/com/example/annapurna/AppDatabase.kt"
+          - "app/schemas/**/*"
+
+automation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "scripts/**/*"
+          - ".github/workflows/**/*"
+          - ".github/labeler.yml"
+          - "fastlane/**/*"
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**/*"
+          - "*.md"
+          - "CITATION.cff"

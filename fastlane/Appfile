@@ -1,0 +1,2 @@
+json_key_file("") # Path to Google Play service account JSON key file
+package_name("io.github.shashanks1011.annapurna")

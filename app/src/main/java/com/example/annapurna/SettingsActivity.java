@@ -128,6 +128,8 @@ public class SettingsActivity extends BaseActivity {
                 "application/octet-stream"
         }));
         binding.btnLoadSamples.setOnClickListener(v -> confirmLoadSampleRecipes());
+        binding.btnShareQr.setOnClickListener(v -> QrCodeDialogHelper.showShareQrDialog(this));
+        binding.btnExportApk.setOnClickListener(v -> ApkExporterUtil.shareInstalledApk(this));
         binding.btnClearData.setOnClickListener(v -> showSelectiveDeleteDialog());
         binding.btnAboutUs.setOnClickListener(v -> startActivity(new Intent(SettingsActivity.this, AboutActivity.class)));
         binding.btnCheckUpdates.setOnClickListener(v -> performUpdateCheck());
@@ -136,38 +138,51 @@ public class SettingsActivity extends BaseActivity {
 
     private void performUpdateCheck() {
         Toast.makeText(this, R.string.toast_checking_for_updates, Toast.LENGTH_SHORT).show();
-        UpdateChecker.checkForUpdates(this, diskExecutor, (hasUpdate, latestVersion, downloadUrl) -> runOnUiThread(() -> {
-            if (isFinishing() || isDestroyed()) return;
-            if (hasUpdate) {
-                String msg = getString(R.string.update_available_format, latestVersion);
-                binding.txtUpdateStatus.setVisibility(android.view.View.VISIBLE);
-                binding.txtUpdateStatus.setText(msg);
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.update_available_dialog_title)
-                        .setMessage(getString(R.string.update_available_dialog_msg, latestVersion))
-                        .setPositiveButton(R.string.action_download_update, (dialog, which) -> {
-                            try {
-                                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl)));
-                            } catch (Exception ignored) {
-                            }
-                        })
-                        .setNegativeButton(R.string.action_cancel, null)
-                        .show();
-            } else {
-                binding.txtUpdateStatus.setVisibility(android.view.View.GONE);
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle(getString(R.string.toast_latest_version, BuildConfig.VERSION_NAME))
-                        .setMessage(R.string.update_already_latest_msg)
-                        .setPositiveButton(R.string.action_open_link, (dialog, which) -> {
-                            try {
-                                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl)));
-                            } catch (Exception ignored) {
-                            }
-                        })
-                        .setNegativeButton(R.string.action_close, null)
-                        .show();
+        UpdateChecker.checkForUpdates(this, diskExecutor, new UpdateChecker.UpdateCheckCallback() {
+            private boolean checkFailed;
+
+            @Override
+            public void onError(String message) {
+                checkFailed = true;
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    binding.txtUpdateStatus.setVisibility(android.view.View.GONE);
+                    Toast.makeText(SettingsActivity.this,
+                            R.string.toast_update_check_failed, Toast.LENGTH_SHORT).show();
+                });
             }
-        }));
+
+            @Override
+            public void onResult(boolean hasUpdate, String latestVersion, String downloadUrl) {
+                // onError already reported the failure; the fallback result
+                // that follows it must not claim the app is up to date.
+                if (checkFailed) return;
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (hasUpdate) {
+                        String msg = getString(R.string.update_available_format, latestVersion);
+                        binding.txtUpdateStatus.setVisibility(android.view.View.VISIBLE);
+                        binding.txtUpdateStatus.setText(msg);
+                        new MaterialAlertDialogBuilder(SettingsActivity.this)
+                                .setTitle(R.string.update_available_dialog_title)
+                                .setMessage(getString(R.string.update_available_dialog_msg, latestVersion))
+                                .setPositiveButton(R.string.action_download_update, (dialog, which) -> {
+                                    try {
+                                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(downloadUrl)));
+                                    } catch (Exception ignored) {
+                                    }
+                                })
+                                .setNegativeButton(R.string.action_cancel, null)
+                                .show();
+                    } else {
+                        binding.txtUpdateStatus.setVisibility(android.view.View.GONE);
+                        Toast.makeText(SettingsActivity.this,
+                                getString(R.string.toast_latest_version, BuildConfig.VERSION_NAME),
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        });
     }
 
     private static final String KEY_SETTINGS_SCROLL_Y = "settings_last_scroll_y";
@@ -245,6 +260,10 @@ public class SettingsActivity extends BaseActivity {
     private final RadioGroup.OnCheckedChangeListener languageChangeListener = (group, checkedId) -> {
         String selected = LanguageHelper.LANGUAGE_SYSTEM;
         if (checkedId == R.id.rbLanguageHindi) selected = LanguageHelper.LANGUAGE_HINDI;
+        else if (checkedId == R.id.rbLanguageMarathi) selected = LanguageHelper.LANGUAGE_MARATHI;
+        else if (checkedId == R.id.rbLanguageGujarati) selected = LanguageHelper.LANGUAGE_GUJARATI;
+        else if (checkedId == R.id.rbLanguageTamil) selected = LanguageHelper.LANGUAGE_TAMIL;
+        else if (checkedId == R.id.rbLanguageBengali) selected = LanguageHelper.LANGUAGE_BENGALI;
         else if (checkedId == R.id.rbLanguageEnglish) selected = LanguageHelper.LANGUAGE_ENGLISH;
         if (!selected.equals(LanguageHelper.getSavedLanguage(this))) {
             saveCurrentScrollPosition();
@@ -272,6 +291,10 @@ public class SettingsActivity extends BaseActivity {
         String savedLanguage = LanguageHelper.getSavedLanguage(this);
         int activeId = R.id.rbLanguageSystem;
         if (LanguageHelper.LANGUAGE_HINDI.equals(savedLanguage)) activeId = R.id.rbLanguageHindi;
+        else if (LanguageHelper.LANGUAGE_MARATHI.equals(savedLanguage)) activeId = R.id.rbLanguageMarathi;
+        else if (LanguageHelper.LANGUAGE_GUJARATI.equals(savedLanguage)) activeId = R.id.rbLanguageGujarati;
+        else if (LanguageHelper.LANGUAGE_TAMIL.equals(savedLanguage)) activeId = R.id.rbLanguageTamil;
+        else if (LanguageHelper.LANGUAGE_BENGALI.equals(savedLanguage)) activeId = R.id.rbLanguageBengali;
         else if (LanguageHelper.LANGUAGE_ENGLISH.equals(savedLanguage)) activeId = R.id.rbLanguageEnglish;
         setRadioCheckedNoAnim(binding.rgLanguage, activeId);
         binding.rgLanguage.setOnCheckedChangeListener(languageChangeListener);
@@ -314,7 +337,8 @@ public class SettingsActivity extends BaseActivity {
         diskExecutor.execute(() -> {
             AppDatabase db = AppDatabase.getInstance(getApplicationContext());
             List<RecipeEntity> existing = db.recipeDao().getAllRecipesList();
-            List<RecipeEntity> starters = SampleRecipeSeeder.createStarterRecipes(LanguageHelper.isHindiSelected(this));
+            List<RecipeEntity> starters = SampleRecipeSeeder.createStarterRecipes(
+                    LanguageHelper.effectiveAppLanguageCode(this));
             List<RecipeEntity> unique = BackupHelper.deduplicateNewRecipes(existing, starters);
 
             for (RecipeEntity recipe : unique) {

@@ -1,0 +1,27 @@
+What's new in v2.15.0 (Build 31):
+
+• Features:
+  - feat(assets): update Android launcher mipmap icons and Play Store icon to use handi clay pot logo
+  - feat: let the artwork script refresh the in app logo too
+  - docs(download): add scannable QR code, 1-tap Obtainium deep link, F-Droid badges, and permanent latest release APK download link
+  - feat: remove the old monochrome pot artwork
+• Fixes:
+  - fix: make the artwork script fail when an input is missing
+  - fix(docs): align all GitHub URL links to point directly to Annapurna repository
+  - fix(resources): remove duplicate webp launcher icons to prevent resource merger conflicts
+  - fix(ci): pin all actions in deploy, labeler, screenshots, and stale workflows to 40-character commit SHAs
+• Localization:
+  - Merge pull request #295 from ShashankS1011/feat/annapurna-add-bengali-locale
+  - feat(i18n): add Bengali localized string resources at 100% parity and wire Settings UI
+  - feat(i18n): wire Gujarati and Tamil language selection options in Settings UI
+  - Merge pull request #288 from ShashankS1011/feat/annapurna-add-gujarati-and-tamil-locales
+• Documentation:
+  - docs: note that the uploaded logo sits centered
+  - docs: point README artwork at the uploaded PNG files
+  - docs(assets): update app launcher mipmaps, Play Store icon, showcase banners, and README to use user uploaded WebP graphics
+  - docs: update social preview, spice themes palette, and app logo HD design assets
+• Maintenance:
+  - Merge pull request #303 from ShashankS1011/feat/annapurna-handi-pot-app-logo
+  - Merge branch 'master' into feat/annapurna-handi-pot-app-logo
+  - Merge pull request #299 from ShashankS1011/docs/apply-user-uploaded-design-assets-and-icons
+  - Merge branch 'master' into docs/apply-user-uploaded-design-assets-and-icons

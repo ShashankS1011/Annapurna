@@ -1,0 +1,24 @@
+name: F-Droid Build Recipe Metadata Sync
+
+on:
+  push:
+    tags: [ "v*.*.*" ]
+
+permissions:
+  contents: read
+
+jobs:
+  fdroid-sync:
+    name: Validate F-Droid Build Recipe Parity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@423742b6164538a735099b925f378b2344793f77 # v5.4.0
+        with:
+          python-version: '3.11'
+
+      - name: Validate Fastlane Store Descriptions
+        run: python3 scripts/check_fastlane_metadata.py

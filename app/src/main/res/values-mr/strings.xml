@@ -9,8 +9,6 @@
     <!-- Splash & About Screen -->
     <string name="creator_credit">शशांक सिंह यांनी तयार केले · GitHub वर पहा</string>
     <string name="title_about">अन्नपूर्णा विषयी</string>
-    <string name="about_capabilities_title">ॲपमध्ये काय आहे</string>
-    <string name="about_capabilities_body">• कुटुंबाच्या सर्व पाककृती फोनमध्ये ऑफलाइन जतन करा\n• YouTube, Instagram आणि कुकिंग ब्लॉगमधून पाककृती आणा\n• माणसांच्या संख्येनुसार प्रमाण बदला आणि कधीही मेट्रिक एककांत पहा\n• कुकिंग टायमर, व्हॉइस सूचना आणि स्क्रीन सुरू ठेवून निवांत स्वयंपाक करा\n• आठवड्याचे जेवण नियोजित करा आणि पँट्रीनुसार किराणा तपासा\n• पाककृती आणि फोटो एकत्र एकाच ZIP फाइलमध्ये बॅकअप करा\n• लाइट किंवा डार्क मोडसह 5 मसाला थीम निवडा</string>
     <string name="about_developer_title">हे ॲप कोणी बनवले</string>
     <string name="about_developer_name">शशांक सिंह</string>
     <string name="about_developer_bio">कुटुंबाच्या पाककृती जुन्या चॅट मेसेजेसमध्ये हरवून जाण्याऐवजी एका नीट जागी राहाव्यात म्हणून मी अन्नपूर्णा बनवले. लहानपणी खाल्लेले पदार्थ, आठवड्याचे जेवणाचे नियोजन आणि आईच्या छोट्या स्वयंपाकाच्या टिप्स एकाच ठिकाणी हव्या होत्या.\n\nहे ॲप मुख्यतः चहा पित आणि रात्री जागून तयार झाले, सोबत डाळीला एक शिट्टी घ्यायची की तीन हे विचारण्यासाठी घरी केलेले काही फोनही आहेत.</string>
@@ -101,6 +99,22 @@
     <string name="media_badge_instagram">Instagram Reel</string>
     <string name="media_badge_local">अपलोड केलेला व्हिडिओ</string>
     <string name="media_badge_web">वेब रेसिपी लिंक</string>
+    <string name="media_badge_tiktok">TikTok व्हिडिओ</string>
+    <string name="media_badge_facebook">Facebook व्हिडिओ</string>
+    <string name="media_badge_x">X पोस्ट</string>
+    <string name="media_badge_pinterest">Pinterest पिन</string>
+    <string name="source_tiktok_detected">स्रोत: TikTok व्हिडिओ आढळला</string>
+    <string name="source_facebook_detected">स्रोत: Facebook व्हिडिओ आढळला</string>
+    <string name="source_x_detected">स्रोत: X पोस्ट आढळली</string>
+    <string name="source_pinterest_detected">स्रोत: Pinterest पिन आढळली</string>
+    <string name="toast_tiktok_imported">TikTok व्हिडिओ तपशील आयात केला!</string>
+    <string name="toast_facebook_imported">Facebook व्हिडिओ तपशील आयात केला!</string>
+    <string name="toast_x_imported">X पोस्ट तपशील आयात केला!</string>
+    <string name="toast_pinterest_imported">Pinterest पिन तपशील आयात केला!</string>
+    <string name="action_open_in_tiktok">TikTok मध्ये उघडा</string>
+    <string name="action_open_in_facebook">Facebook मध्ये उघडा</string>
+    <string name="action_open_in_x">X मध्ये उघडा</string>
+    <string name="action_open_in_pinterest">Pinterest मध्ये उघडा</string>
     <string name="label_or_divider">— किंवा —</string>
     <string name="action_attach_gallery_video">गॅलरीतून व्हिडिओ निवडा</string>
     <string name="saving_local_video">व्हिडिओ संग्रहालयात जतन होत आहे…</string>
@@ -112,7 +126,7 @@
     <string name="source_youtube_detected">स्रोत: YouTube व्हिडिओ आढळला</string>
     <string name="source_instagram_detected">स्रोत: Instagram Reel आढळली</string>
     <string name="source_external_web">स्रोत: बाह्य वेब लिंक</string>
-    <string name="error_unsupported_social_link">एखाद्या विशिष्ट YouTube व्हिडिओ किंवा Instagram पोस्ट/रीलची लिंक टाका — चॅनेल, प्रोफाइल आणि शोध लिंक्स आयात करता येत नाहीत</string>
+    <string name="error_unsupported_social_link">एखाद्या विशिष्ट YouTube, Instagram, TikTok, Facebook, X किंवा Pinterest पोस्टची लिंक टाका — चॅनेल, प्रोफाइल आणि शोध लिंक्स आयात करता येत नाहीत</string>
     <string name="error_recipe_title_required">पाककृतीचे नाव आवश्यक आहे</string>
     <string name="error_chef_required">शेफ / लेखकाचे नाव आवश्यक आहे</string>
     <string name="toast_recipe_updated">पाककृती अद्यतनित झाली!</string>
@@ -390,7 +404,6 @@
     <string name="toast_grocery_copy_failed">किराणा यादी कॉपी करता आली नाही</string>
     <string name="desc_clear_purchased">खरेदी केलेल्या काढा</string>
     <string name="desc_delete_item">वस्तू हटवा</string>
-    <string name="desc_video_camera">गॅलरी व्हिडिओ निवडा</string>
     <string name="desc_video_preview">पाककृती व्हिडिओ पूर्वावलोकन</string>
     <string name="desc_play_video">पाककृती व्हिडिओ चालवा</string>
     <string name="desc_recipe_hero">पाककृतीचे छायाचित्र</string>
@@ -485,14 +498,20 @@
     <string name="desc_play_recipe_video">%1$s चा व्हिडिओ चालवा</string>
     <string name="desc_decrease_servings">सर्व्हिंग्ज कमी करा</string>
     <string name="desc_increase_servings">सर्व्हिंग्ज वाढवा</string>
-    <string name="desc_timer_preset">%1$d मिनिटांचा टायमर</string>
+    <plurals name="desc_timer_preset_plurals">
+        <item quantity="one">%1$d मिनिटांचा टायमर</item>
+        <item quantity="other">%1$d मिनिटांचा टायमर</item>
+    </plurals>
     <string name="desc_start_timer">स्वयंपाक टायमर सुरू करा</string>
     <string name="desc_pause_timer">स्वयंपाक टायमर थांबवा</string>
     <string name="desc_reset_timer">स्वयंपाक टायमर रीसेट करा</string>
     <string name="announce_timer_started">स्वयंपाक टायमर सुरू झाला</string>
     <string name="announce_timer_paused">स्वयंपाक टायमर थांबला</string>
     <string name="announce_timer_reset">स्वयंपाक टायमर रीसेट झाला</string>
-    <string name="announce_countdown_started">%1$d मिनिटांचा टायमर सुरू झाला</string>
+    <plurals name="announce_countdown_started_plurals">
+        <item quantity="one">%1$d मिनिटांचा टायमर सुरू झाला</item>
+        <item quantity="other">%1$d मिनिटांचा टायमर सुरू झाला</item>
+    </plurals>
     <string name="desc_meal_slot">%1$s, %2$s: %3$s</string>
     <string name="desc_plan_meal_slot">%2$s साठी %1$s नियोजित करा</string>
     <string name="desc_change_meal_slot">%2$s साठी %1$s बदला, सध्या %3$s</string>
@@ -506,6 +525,7 @@
     <string name="desc_grocery_progress">खरेदी प्रगती: %1$s</string>
     <string name="desc_add_grocery_item">किराणा वस्तू जोडा</string>
     <string name="desc_remove_pantry_item">पँट्रीमधून %1$s काढा</string>
+    <string name="pantry_item_removed">पँट्रीमधून %1$s काढले</string>
     <string name="announce_cooking_mode_closed">स्वयंपाक मोड बंद झाला</string>
     <string name="desc_cooking_step">%1$s. %2$s</string>
     <string name="desc_share_recipe">%1$s शेअर करा</string>
@@ -553,9 +573,12 @@
     <string name="language_system">सिस्टमची भाषा</string>
     <string name="language_english">English (इंग्रजी)</string>
     <string name="language_hindi">हिंदी</string>
-    <string name="desc_change_language">ॲपची भाषा बदला</string>
-    <string name="language_button_label">हिंदी</string>
+    <string name="language_marathi">मराठी</string>
+    <string name="language_gujarati">ગુજરાતી (Gujarati)</string>
+    <string name="language_tamil">தமிழ் (Tamil)</string>
+    <string name="language_bengali">বাংলা (Bengali)</string>
     <string name="toast_tts_hindi_voice_missing">या डिव्हाइसवर हिंदी आवाज उपलब्ध नाही. कृपया डिव्हाइस सेटिंगमध्ये हिंदी टेक्स्ट टू स्पीच डेटा इन्स्टॉल करा.</string>
+    <string name="toast_tts_marathi_voice_missing">या डिव्हाइसवर मराठी आवाज उपलब्ध नाही. कृपया डिव्हाइस सेटिंगमध्ये मराठी टेक्स्ट टू स्पीच डेटा इन्स्टॉल करा.</string>
 
     <string name="greeting_morning">सुप्रभात!</string>
 
@@ -578,26 +601,21 @@
     <string name="action_check_for_updates">अपडेट तपासा</string>
     <string name="toast_checking_for_updates">अपडेट तपासत आहे…</string>
     <string name="toast_latest_version">अन्नपूर्णा अद्ययावत आवृत्तीवर (%1$s) आहे</string>
+    <string name="toast_update_check_failed">अपडेट तपासता आले नाही. कृपया तुमचे कनेक्शन तपासून पुन्हा प्रयत्न करा.</string>
     <string name="update_available_dialog_title">नवीन अपडेट उपलब्ध आहे</string>
     <string name="update_available_dialog_msg">अन्नपूर्णा ची नवीन आवृत्ती (%1$s) GitHub वर उपलब्ध आहे.</string>
-    <string name="update_already_latest_msg">आपण अन्नपूर्णा ची अद्ययावत आवृत्ती वापरत आहात. GitHub वर पाहाण्यासाठी लिंक उघडा वर टॅप करा.</string>
     <string name="action_download_update">डाउनलोड करा</string>
     <string name="update_available_format">नवीन अपडेट उपलब्ध आहे (%1$s)</string>
 
-    <!-- Onboarding Strings -->
-    <string name="action_skip">सोडा</string>
-    <string name="action_get_started">शुरू करा</string>
-    <string name="onboarding_tour">ॲप टूर आणि ऑनबोर्डिंग</string>
+    <string name="nav_recipes">पाककृती</string>
 
-    <string name="onboarding_title_1">अन्नपूर्णा मध्ये आपले स्वागत आहे</string>
-    <string name="onboarding_desc_1">आपली डिजिटल कौटुंबिक कुकबुक. पारंपरिक पाककृती, खास टिप्स आणि आठवणी एका सुरक्षित ठिकाणी जपा.</string>
+    <string name="nav_planner">नियोजक</string>
 
-    <string name="onboarding_title_2">स्मार्ट रेसिपी इंपोर्ट</string>
-    <string name="onboarding_desc_2">यूट्यूब किंवा वेब रेसिपी लिंक पेस्ट करा आणि शीर्षक, फोटो, साहित्य आणि पायऱ्या आपोआप मिळवा.</string>
+    <string name="settings_theme_preview">सक्रिय रंगछटा पूर्वावलोकन</string>
 
-    <string name="onboarding_title_3">कुकिंग मोड आणि टाइमर</string>
-    <string name="onboarding_desc_3">व्हॉइस रीड-अलाउड, टाइमर आणि सर्व्हिंग साइज स्केलिंगसह सहजपणे स्वयंपाक करा.</string>
-
-    <string name="onboarding_title_4">ग्रॉसरी आणि पॅन्ट्री</string>
-    <string name="onboarding_desc_4">आपल्या पाककृतींमधून आपोआप खरेदी सूची बनवा आणि पॅन्ट्री साहित्याच्या मुदत समाप्ती तारखा तपासा.</string>
+    <string name="desc_recipe_thumbnail">पाककृती पूर्वावलोकन प्रतिमा</string>
+    <string name="share_qr_dialog_title">डाउनलोड करण्यासाठी QR कोड स्कॅन करा</string>
+    <string name="share_qr_dialog_message">अन्नपूर्णा थेट डाउनलोड करण्यासाठी कोणत्याही फोन कॅमेऱ्याने हा QR कोड स्कॅन करा.</string>
+    <string name="btn_close">बंद करा</string>
+    <string name="btn_export_apk">इन्स्टॉल केलेले APK एक्सपोर्ट आणि शेअर करा</string>
 </resources>

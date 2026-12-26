@@ -471,4 +471,17 @@ public class LinkParserUtilTest {
         assertEquals("", LinkParserUtil.extractImportableClipboardUrl(
                 "https://www.instagram.com/some.profile/"));
     }
+
+    @Test
+    public void testNullAndRelativeUrlsHandledSafely() {
+        assertEquals("", LinkParserUtil.extractUrl(null));
+        assertEquals("", LinkParserUtil.normalizeWebUrl(null));
+        assertEquals("", LinkParserUtil.normalizeWebUrl(""));
+        assertEquals("", LinkParserUtil.normalizeWebUrl("   "));
+        assertEquals("/recipes/dal", LinkParserUtil.normalizeWebUrl("/recipes/dal"));
+        assertEquals("", LinkParserUtil.duplicateImportKey("/recipes/dal"));
+        assertEquals("", LinkParserUtil.buildCleanInstagramPostUrl(null));
+        assertEquals("", LinkParserUtil.getInstagramEmbedCaptionedUrl(null));
+        assertEquals("", LinkParserUtil.getInstagramEmbedHtml(null));
+    }
 }

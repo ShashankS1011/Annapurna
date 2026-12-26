@@ -1,0 +1,48 @@
+name: Annapurna Release Deployment
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    name: Build & Publish Release AAB
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v4.6.0
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Set up Ruby & Fastlane
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.322.0
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Build Release App Bundle
+        run: ./gradlew bundleRelease
+
+      - name: Deploy to Play Store Internal Track
+        env:
+          SUPPLY_PACKAGE_NAME: "io.github.shashanks1011.annapurna"
+        run: |
+          if [ -n "${{ secrets.PLAY_STORE_JSON_KEY }}" ]; then
+            bundle exec fastlane deploy_internal
+          else
+            echo "PLAY_STORE_JSON_KEY secret not configured; skipping automatic Play Store upload."
+          fi

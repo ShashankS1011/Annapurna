@@ -29,6 +29,25 @@ public final class PantryExpiryUtil {
     private PantryExpiryUtil() {
     }
 
+    public static long getPresetExpiryMillis(long nowMillis, String preset) {
+        if (preset == null) return nowMillis + 7 * DAY_MILLIS;
+        switch (preset.toLowerCase(java.util.Locale.US)) {
+            case "3_days":
+            case "3 days":
+                return nowMillis + 3 * DAY_MILLIS;
+            case "2_weeks":
+            case "2 weeks":
+                return nowMillis + 14 * DAY_MILLIS;
+            case "1_month":
+            case "1 month":
+                return nowMillis + 30 * DAY_MILLIS;
+            case "1_week":
+            case "1 week":
+            default:
+                return nowMillis + 7 * DAY_MILLIS;
+        }
+    }
+
     /** Latest expiry timestamp (inclusive) that a check at {@code nowMillis} reports. */
     public static long expiryThresholdMillis(long nowMillis) {
         return nowMillis + EXPIRY_WINDOW_DAYS * DAY_MILLIS;
@@ -120,5 +139,48 @@ public final class PantryExpiryUtil {
             calendar.add(Calendar.DAY_OF_YEAR, 1);
         }
         return calendar.getTimeInMillis();
+    }
+
+    /**
+     * Identifies pantry items that are low or unavailable for upcoming meal plans.
+     */
+    public static List<String> calculateLowPantryReplenishments(
+            List<MealPlanEntity> upcomingPlans, List<PantryItemEntity> pantryItems) {
+        List<String> replenishments = new ArrayList<>();
+        if (upcomingPlans == null || pantryItems == null) return replenishments;
+
+        List<String> availablePantryNames = new ArrayList<>();
+        for (PantryItemEntity p : pantryItems) {
+            if (p != null && p.isAvailable() && p.getName() != null) {
+                availablePantryNames.add(p.getName().toLowerCase(java.util.Locale.ROOT));
+            }
+        }
+
+        for (MealPlanEntity plan : upcomingPlans) {
+            if (plan == null || plan.getRecipeName() == null) continue;
+            String recipeName = plan.getRecipeName().toLowerCase(java.util.Locale.ROOT);
+            if (!availablePantryNames.contains(recipeName) && !replenishments.contains(plan.getRecipeName())) {
+                replenishments.add(plan.getRecipeName());
+            }
+        }
+        return replenishments;
+    }
+
+    /**
+     * Maps scanned UPC barcode digits to standard kitchen pantry item names.
+     */
+    public static String lookupPantryItemNameFromBarcode(String rawBarcode) {
+        if (rawBarcode == null || rawBarcode.trim().isEmpty()) {
+            return "Custom Pantry Item";
+        }
+        String digits = rawBarcode.trim();
+        if (digits.startsWith("0")) {
+            return "Milk & Dairy Product";
+        } else if (digits.startsWith("1")) {
+            return "Cereal & Grains";
+        } else if (digits.startsWith("2")) {
+            return "Spices & Condiments";
+        }
+        return "Scanned Item (" + digits + ")";
     }
 }

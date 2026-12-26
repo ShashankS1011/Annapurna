@@ -13,6 +13,7 @@ import android.content.pm.PackageManager;
 import android.graphics.Paint;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -48,13 +49,13 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 
 public class GroceryListActivity extends BaseActivity {
 
-    static final int SORT_DEFAULT = 0;
-    static final int SORT_AZ = 1;
+    static final int SORT_DEFAULT = GroceryGroupingHelper.SORT_DEFAULT;
+    static final int SORT_AZ = GroceryGroupingHelper.SORT_AZ;
+    private static final String MIME_TEXT_PLAIN = "text/plain";
     private static final String STATE_SORT_MODE = "state_sort_mode";
 
     private ActivityGroceryListBinding binding;
@@ -176,12 +177,7 @@ public class GroceryListActivity extends BaseActivity {
             applySortAndSubmitList();
 
             int total = currentGroceryItems.size();
-            int purchased = 0;
-            for (GroceryItemEntity item : currentGroceryItems) {
-                if (item.isPurchased()) {
-                    purchased++;
-                }
-            }
+            int purchased = GroceryGroupingHelper.countPurchased(currentGroceryItems);
 
             String progressText = getResources().getQuantityString(
                     R.plurals.grocery_progress_count_plurals, total, purchased, total);
@@ -240,23 +236,7 @@ public class GroceryListActivity extends BaseActivity {
     }
 
     static List<GroceryItemEntity> sortGroceryItems(List<GroceryItemEntity> items, int sortMode) {
-        List<GroceryItemEntity> sorted = items != null ? new ArrayList<>(items) : new ArrayList<>();
-        if (sortMode == SORT_AZ) {
-            sorted.sort((a, b) -> {
-                if (a == null && b == null) return 0;
-                if (a == null) return 1;
-                if (b == null) return -1;
-                int purchasedCmp = Boolean.compare(a.isPurchased(), b.isPurchased());
-                if (purchasedCmp != 0) {
-                    return purchasedCmp;
-                }
-                String nameA = a.getName() != null ? a.getName().trim() : "";
-                String nameB = b.getName() != null ? b.getName().trim() : "";
-                int nameCmp = nameA.compareToIgnoreCase(nameB);
-                return nameCmp != 0 ? nameCmp : Integer.compare(b.getId(), a.getId());
-            });
-        }
-        return sorted;
+        return GroceryGroupingHelper.sortGroceryItems(items, sortMode);
     }
 
     private void addManualGroceryItem() {
@@ -269,17 +249,14 @@ public class GroceryListActivity extends BaseActivity {
         }
 
         diskExecutor.execute(() -> {
-            List<GroceryItemEntity> existing = db.groceryDao().getAllGroceryItemsList();
-            for (GroceryItemEntity g : existing) {
-                if (!g.isPurchased() && g.getName() != null
-                        && g.getName().trim().equalsIgnoreCase(name)) {
-                    runOnUiThread(() -> {
-                        if (!isFinishing() && !isDestroyed()) {
-                            Toast.makeText(GroceryListActivity.this, R.string.toast_item_already_in_list, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-                    return;
-                }
+            if (GroceryGroupingHelper.hasUnpurchasedDuplicate(
+                    db.groceryDao().getAllGroceryItemsList(), name)) {
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(GroceryListActivity.this, R.string.toast_item_already_in_list, Toast.LENGTH_SHORT).show();
+                    }
+                });
+                return;
             }
 
             GroceryItemEntity newItem = new GroceryItemEntity(name, getString(R.string.source_manual_add));
@@ -322,22 +299,7 @@ public class GroceryListActivity extends BaseActivity {
     }
 
     static List<GroceryItemEntity> snapshotPurchasedItems(List<GroceryItemEntity> items) {
-        List<GroceryItemEntity> snapshot = new ArrayList<>();
-        if (items == null) {
-            return snapshot;
-        }
-        for (GroceryItemEntity item : items) {
-            if (item != null && item.isPurchased()) {
-                GroceryItemEntity copy = new GroceryItemEntity();
-                copy.setId(item.getId());
-                copy.setName(item.getName());
-                copy.setSource(item.getSource());
-                copy.setPurchased(item.isPurchased());
-                copy.setTimestamp(item.getTimestamp());
-                snapshot.add(copy);
-            }
-        }
-        return snapshot;
+        return GroceryGroupingHelper.snapshotPurchasedItems(items);
     }
 
     private void clearAllItems() {
@@ -369,20 +331,12 @@ public class GroceryListActivity extends BaseActivity {
                 return;
             }
 
-            List<GroceryItemEntity> allGrocery = db.groceryDao().getAllGroceryItemsList();
-            int matched = 0;
-
-            for (GroceryItemEntity g : allGrocery) {
-                if (!g.isPurchased() && g.getName() != null) {
-                    for (PantryItemEntity p : pantryItems) {
-                        if (RecipeScalerUtil.matchesPantryItem(g.getName(), p.getName())) {
-                            db.groceryDao().updatePurchasedStatus(g.getId(), true);
-                            matched++;
-                            break;
-                        }
-                    }
-                }
+            List<Integer> matchedIds = GroceryGroupingHelper.pantryMatchIds(
+                    db.groceryDao().getAllGroceryItemsList(), pantryItems);
+            for (int matchedId : matchedIds) {
+                db.groceryDao().updatePurchasedStatus(matchedId, true);
             }
+            int matched = matchedIds.size();
 
             final int count = matched;
             runOnUiThread(() -> {
@@ -396,14 +350,9 @@ public class GroceryListActivity extends BaseActivity {
     }
 
     private String buildGroceryListBody() {
-        List<String> unpurchasedNames = new ArrayList<>();
-        for (GroceryItemEntity item : sortGroceryItems(currentGroceryItems, currentSortMode)) {
-            if (!item.isPurchased() && item.getName() != null && !item.getName().trim().isEmpty()) {
-                unpurchasedNames.add(item.getName());
-            }
-        }
         return RecipeScalerUtil.formatGroceryShareBody(
-                unpurchasedNames,
+                GroceryGroupingHelper.unpurchasedNames(
+                        sortGroceryItems(currentGroceryItems, currentSortMode)),
                 getString(R.string.title_grocery_list),
                 getString(R.string.share_footer)
         );
@@ -433,7 +382,7 @@ public class GroceryListActivity extends BaseActivity {
             return;
         }
         Intent shareIntent = new Intent(Intent.ACTION_SEND);
-        shareIntent.setType("text/plain");
+        shareIntent.setType(MIME_TEXT_PLAIN);
         shareIntent.putExtra(Intent.EXTRA_TEXT, body);
         startActivity(Intent.createChooser(shareIntent, getString(R.string.share_grocery_chooser)));
     }
@@ -501,11 +450,46 @@ public class GroceryListActivity extends BaseActivity {
         root.addView(expiryRow);
 
         TextView txtHelp = new TextView(this);
-        txtHelp.setText(getString(R.string.pantry_dialog_hint) + "\n"
-                + getString(R.string.pantry_expiry_dialog_hint));
+        txtHelp.setText(R.string.pantry_dialog_hint);
         txtHelp.setTextSize(12f);
-        txtHelp.setPadding(0, pad / 2, 0, pad / 2);
+        txtHelp.setPadding(0, pad / 2, 0, 0);
         root.addView(txtHelp);
+
+        TextView txtExpiryHelp = new TextView(this);
+        txtExpiryHelp.setText(R.string.pantry_expiry_dialog_hint);
+        txtExpiryHelp.setTextSize(12f);
+        txtExpiryHelp.setPadding(0, 0, 0, pad / 2);
+        root.addView(txtExpiryHelp);
+
+        Runnable[] refreshRef = new Runnable[1];
+        // Last removed pantry item, kept so the inline Undo row can restore it (with its expiry date).
+        PantryItemEntity[] lastRemoved = new PantryItemEntity[1];
+
+        LinearLayout undoRow = new LinearLayout(this);
+        undoRow.setOrientation(LinearLayout.HORIZONTAL);
+        undoRow.setGravity(Gravity.CENTER_VERTICAL);
+        undoRow.setVisibility(View.GONE);
+        TextView txtUndo = new TextView(this);
+        txtUndo.setTextSize(14f);
+        txtUndo.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        MaterialButton btnUndo = new MaterialButton(
+                this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        btnUndo.setText(R.string.action_undo);
+        btnUndo.setMinHeight((int) (48 * density));
+        btnUndo.setOnClickListener(v -> {
+            PantryItemEntity restored = lastRemoved[0];
+            if (restored == null) return;
+            lastRemoved[0] = null;
+            undoRow.setVisibility(View.GONE);
+            diskExecutor.execute(() -> {
+                db.pantryDao().insertPantryItem(restored);
+                if (restored.getExpiryDateMillis() != null) onPantryExpiryChanged();
+                refreshRef[0].run();
+            });
+        });
+        undoRow.addView(txtUndo);
+        undoRow.addView(btnUndo);
+        root.addView(undoRow);
 
         ScrollView scrollView = new ScrollView(this);
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
@@ -519,7 +503,6 @@ public class GroceryListActivity extends BaseActivity {
         scrollView.addView(listContainer);
         root.addView(scrollView);
 
-        Runnable[] refreshRef = new Runnable[1];
         refreshRef[0] = () -> diskExecutor.execute(() -> {
             List<PantryItemEntity> items = db.pantryDao().getAvailablePantryItemsList();
             runOnUiThread(() -> {
@@ -546,7 +529,14 @@ public class GroceryListActivity extends BaseActivity {
                                 getString(R.string.desc_remove_pantry_item, item.getName()));
                         btnRemove.setMinHeight((int) (48 * density));
                         btnRemove.setOnClickListener(v -> diskExecutor.execute(() -> {
+                            PantryItemEntity removed = GroceryGroupingHelper.copyPantryItem(item);
                             db.pantryDao().deletePantryItem(item);
+                            runOnUiThread(() -> {
+                                if (isFinishing() || isDestroyed()) return;
+                                lastRemoved[0] = removed;
+                                txtUndo.setText(getString(R.string.pantry_item_removed, removed.getName()));
+                                undoRow.setVisibility(View.VISIBLE);
+                            });
                             if (refreshRef[0] != null) refreshRef[0].run();
                         }));
                         nameRow.addView(name);
@@ -612,20 +602,18 @@ public class GroceryListActivity extends BaseActivity {
             String itemName = etPantryName.getText() != null ? etPantryName.getText().toString().trim() : "";
             if (itemName.isEmpty()) return;
             diskExecutor.execute(() -> {
-                List<PantryItemEntity> existingPantry = db.pantryDao().getAllPantryItemsList();
-                for (PantryItemEntity p : existingPantry) {
-                    if (p.getName() != null && p.getName().trim().equalsIgnoreCase(itemName)) {
-                        runOnUiThread(() -> {
-                            if (!isFinishing() && !isDestroyed()) {
-                                Toast.makeText(this, R.string.toast_pantry_already_exists, Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                        return;
-                    }
+                if (GroceryGroupingHelper.hasPantryDuplicate(
+                        db.pantryDao().getAllPantryItemsList(), itemName)) {
+                    runOnUiThread(() -> {
+                        if (!isFinishing() && !isDestroyed()) {
+                            Toast.makeText(this, R.string.toast_pantry_already_exists, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                    return;
                 }
                 Long expiryMillis = selectedExpiryMillis[0];
                 db.pantryDao().insertPantryItem(
-                        new PantryItemEntity(itemName, "In Stock", expiryMillis));
+                        new PantryItemEntity(itemName, GroceryGroupingHelper.PANTRY_IN_STOCK, expiryMillis));
                 if (expiryMillis != null) onPantryExpiryChanged();
                 runOnUiThread(() -> {
                     if (!isFinishing() && !isDestroyed()) {
@@ -705,10 +693,7 @@ public class GroceryListActivity extends BaseActivity {
 
                     @Override
                     public boolean areContentsTheSame(@NonNull GroceryItemEntity oldItem, @NonNull GroceryItemEntity newItem) {
-                        return oldItem.getId() == newItem.getId() &&
-                                Objects.equals(oldItem.getName(), newItem.getName()) &&
-                                Objects.equals(oldItem.getSource(), newItem.getSource()) &&
-                                oldItem.isPurchased() == newItem.isPurchased();
+                        return GroceryGroupingHelper.sameItemContents(oldItem, newItem);
                     }
                 };
 

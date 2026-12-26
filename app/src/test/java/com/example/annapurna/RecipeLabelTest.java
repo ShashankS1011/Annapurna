@@ -46,6 +46,23 @@ public class RecipeLabelTest {
     }
 
     @Test
+    public void countRecipesForLabel_countsDistinctRecipes() {
+        List<RecipeLabelCrossRef> refs = Arrays.asList(
+                new RecipeLabelCrossRef(1, 10),
+                new RecipeLabelCrossRef(2, 10),
+                new RecipeLabelCrossRef(1, 10),
+                new RecipeLabelCrossRef(3, 10),
+                new RecipeLabelCrossRef(2, 11)
+        );
+
+        assertEquals(3, RecipeLabelUtil.countRecipesForLabel(10, refs));
+        assertEquals(1, RecipeLabelUtil.countRecipesForLabel(11, refs));
+        assertEquals(0, RecipeLabelUtil.countRecipesForLabel(12, refs));
+        assertEquals(0, RecipeLabelUtil.countRecipesForLabel(0, refs));
+        assertEquals(0, RecipeLabelUtil.countRecipesForLabel(10, null));
+    }
+
+    @Test
     public void backupRoundTrip_preservesLabelsIncludingUnassigned() throws Exception {
         RecipeEntity recipe = new RecipeEntity("Halwa", "Mom", "Sweets", "");
         recipe.setLabelNames(Arrays.asList("Festival", "Grandma's recipes"));

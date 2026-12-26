@@ -6,7 +6,6 @@ package com.example.annapurna;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
-import android.os.Build;
 import android.os.LocaleList;
 
 import androidx.appcompat.app.AppCompatDelegate;
@@ -15,7 +14,7 @@ import androidx.core.os.LocaleListCompat;
 import java.util.Locale;
 
 /**
- * App language selection: system default, English, or Hindi.
+ * App language selection: system default, English, Hindi, Marathi, Gujarati, Tamil, or Bengali.
  *
  * Activities get the chosen language through AppCompat per-app locales.
  * Receivers, notifications and the home screen widget do not go through an
@@ -27,6 +26,10 @@ public final class LanguageHelper {
     public static final String LANGUAGE_SYSTEM = "system";
     public static final String LANGUAGE_ENGLISH = "en";
     public static final String LANGUAGE_HINDI = "hi";
+    public static final String LANGUAGE_MARATHI = "mr";
+    public static final String LANGUAGE_GUJARATI = "gu";
+    public static final String LANGUAGE_TAMIL = "ta";
+    public static final String LANGUAGE_BENGALI = "bn";
 
     private static final String PREFS_NAME = ThemeHelper.PREF_NAME;
     private static final String KEY_LANGUAGE = "app_language";
@@ -38,7 +41,12 @@ public final class LanguageHelper {
         SharedPreferences prefs =
                 context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         String saved = prefs.getString(KEY_LANGUAGE, LANGUAGE_SYSTEM);
-        if (LANGUAGE_ENGLISH.equals(saved) || LANGUAGE_HINDI.equals(saved)) {
+        if (LANGUAGE_ENGLISH.equals(saved)
+                || LANGUAGE_HINDI.equals(saved)
+                || LANGUAGE_MARATHI.equals(saved)
+                || LANGUAGE_GUJARATI.equals(saved)
+                || LANGUAGE_TAMIL.equals(saved)
+                || LANGUAGE_BENGALI.equals(saved)) {
             return saved;
         }
         return LANGUAGE_SYSTEM;
@@ -70,6 +78,10 @@ public final class LanguageHelper {
     public static Locale effectiveLocale(Context context) {
         String saved = getSavedLanguage(context);
         if (LANGUAGE_HINDI.equals(saved)) return new Locale("hi", "IN");
+        if (LANGUAGE_MARATHI.equals(saved)) return new Locale("mr", "IN");
+        if (LANGUAGE_GUJARATI.equals(saved)) return new Locale("gu", "IN");
+        if (LANGUAGE_TAMIL.equals(saved)) return new Locale("ta", "IN");
+        if (LANGUAGE_BENGALI.equals(saved)) return new Locale("bn", "IN");
         if (LANGUAGE_ENGLISH.equals(saved)) return Locale.ENGLISH;
         LocaleListCompat appLocales = AppCompatDelegate.getApplicationLocales();
         if (!appLocales.isEmpty()) {
@@ -80,7 +92,34 @@ public final class LanguageHelper {
     }
 
     public static boolean isHindiSelected(Context context) {
-        return "hi".equals(effectiveLocale(context).getLanguage());
+        return LANGUAGE_HINDI.equals(effectiveLocale(context).getLanguage());
+    }
+
+    public static boolean isMarathiSelected(Context context) {
+        return LANGUAGE_MARATHI.equals(effectiveLocale(context).getLanguage());
+    }
+
+    public static boolean isGujaratiSelected(Context context) {
+        return LANGUAGE_GUJARATI.equals(effectiveLocale(context).getLanguage());
+    }
+
+    public static boolean isTamilSelected(Context context) {
+        return LANGUAGE_TAMIL.equals(effectiveLocale(context).getLanguage());
+    }
+
+    public static boolean isBengaliSelected(Context context) {
+        return LANGUAGE_BENGALI.equals(effectiveLocale(context).getLanguage());
+    }
+
+    /** Language code ("hi", "mr", "gu", "ta", "bn", or "en") used for on-device import translation and starter recipes. */
+    public static String effectiveAppLanguageCode(Context context) {
+        String lang = effectiveLocale(context).getLanguage();
+        if (LANGUAGE_HINDI.equals(lang)) return LANGUAGE_HINDI;
+        if (LANGUAGE_MARATHI.equals(lang)) return LANGUAGE_MARATHI;
+        if (LANGUAGE_GUJARATI.equals(lang)) return LANGUAGE_GUJARATI;
+        if (LANGUAGE_TAMIL.equals(lang)) return LANGUAGE_TAMIL;
+        if (LANGUAGE_BENGALI.equals(lang)) return LANGUAGE_BENGALI;
+        return LANGUAGE_ENGLISH;
     }
 
     /**
@@ -94,9 +133,7 @@ public final class LanguageHelper {
         Locale locale = effectiveLocale(context);
         Configuration config = new Configuration(context.getResources().getConfiguration());
         config.setLocale(locale);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            config.setLocales(new LocaleList(locale));
-        }
+        config.setLocales(new LocaleList(locale));
         return context.createConfigurationContext(config);
     }
 }

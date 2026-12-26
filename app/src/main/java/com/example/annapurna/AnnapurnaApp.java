@@ -26,12 +26,10 @@ public class AnnapurnaApp extends Application {
         super.onCreate();
         LanguageHelper.applySavedLanguage(this);
         ThemeHelper.applySavedAppearance(this);
-        publishAppShortcuts();
-        // Keep the daily pantry expiry check scheduled (it is lost on reboot
-        // until the boot receiver or the next app start restores it), and run
-        // one check now; de-duplication stops repeat notifications.
-        PantryExpiryNotifier.schedulePeriodicCheck(this);
+        diskIOExecutor.execute(this::publishAppShortcuts);
+        diskIOExecutor.execute(() -> PantryExpiryNotifier.schedulePeriodicCheck(this));
         diskIOExecutor.execute(() -> PantryExpiryNotifier.checkAndNotify(this));
+        diskIOExecutor.execute(() -> MediaStorageCleanupUtil.cleanupOrphanedLocalMedia(this));
     }
 
     public ExecutorService getDiskIOExecutor() {

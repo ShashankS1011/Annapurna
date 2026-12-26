@@ -6,7 +6,7 @@ espressoCore = "3.7.0"
 testRunner = "1.7.0"
 appcompat = "1.8.0"
 material = "1.14.0"
-activityKtx = "1.13.0"
+activityKtx = "1.13.1"
 constraintlayout = "2.2.2"
 coreSplashscreen = "1.2.0"
 profileinstaller = "1.4.1"
@@ -19,8 +19,9 @@ room = "2.8.5"
 # kotlinx-serialization 1.8.1, but its bundle serializers were compiled with a
 # 1.9+ serialization plugin (see app/build.gradle.kts).
 kotlinxSerialization = "1.11.0"
-media3 = "1.11.1"
+media3 = "1.11.2"
 glide = "5.0.10"
+leakcanary = "2.14"
 robolectric = "4.18.1"
 mlkitTranslate = "17.0.3"
 mlkitLanguageId = "17.0.6"
@@ -47,6 +48,7 @@ media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", versi
 media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3" }
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 glide-compiler = { group = "com.github.bumptech.glide", name = "compiler", version.ref = "glide" }
+leakcanary = { group = "com.squareup.leakcanary", name = "leakcanary-android", version.ref = "leakcanary" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 mlkit-translate = { group = "com.google.mlkit", name = "translate", version.ref = "mlkitTranslate" }
 mlkit-language-id = { group = "com.google.mlkit", name = "language-id", version.ref = "mlkitLanguageId" }

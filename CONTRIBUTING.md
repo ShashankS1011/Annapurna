@@ -42,23 +42,23 @@ cd Annapurna
 1. **Pick or Open an Issue:** Check existing [open issues](https://github.com/ShashankS1011/Annapurna/issues) (especially those labeled `good first issue` or `help wanted`) or open a new issue before starting large changes.
 2. **Create a Focused Branch:** Keep pull requests focused on a single feature or fix.
 3. **Architecture & Code Style:**
-   - Follow the existing Java 11 + MVVM architecture (`RecipeViewModel`, `RecipeRepository`, `AppDatabase`, `BaseActivity`).
+   - Follow the existing Java 11 + MVVM architecture (`RecipeDetailViewModel`, `AddRecipeViewModel`, `GroceryListViewModel`, `MealPlannerViewModel`, `RecipeRepository`, `AppDatabase`, `BaseActivity`).
    - Avoid blocking the main UI thread; use `((AnnapurnaApp) getApplication()).getDiskIOExecutor()` for Room/file operations.
    - Avoid polynomial regular expressions (`java/polynomial-redos`) on untrusted input such as HTML or URLs.
-4. **Localization Parity (English / Hindi / Marathi):**
+4. **Localization Parity Across 6 Locales:**
    - Never hardcode user-visible strings in Java or XML layouts.
-   - Add every new string or plural resource to all three locales — `app/src/main/res/values/strings.xml` (English), `app/src/main/res/values-hi/strings.xml` (Hindi), and `app/src/main/res/values-mr/strings.xml` (Marathi) — keeping the same resource names and format arguments in each, so Hindi and Marathi stay at full parity with English and Lint remains clean. Do not add a string to English only and leave translation for later.
+   - Add every new string or plural resource to all 6 supported locales — `values/strings.xml` (English), `values-hi/strings.xml` (Hindi), `values-mr/strings.xml` (Marathi), `values-gu/strings.xml` (Gujarati), `values-ta/strings.xml` (Tamil), and `values-bn/strings.xml` (Bengali) — keeping the same resource names and format arguments in each, so all languages stay at 100% full parity with English and Lint remains clean. Run `python scripts/check_translations.py` and `python scripts/validate_format_specifiers.py` to verify parity.
 5. **Icons & Assets:**
    - Use 24dp Material vector drawables in `app/src/main/res/drawable/` rather than legacy `@android:drawable/` bitmaps.
    - Keep UI strings, documentation, and layouts free of emojis.
 6. **Database Migrations:**
-   - The current Room schema is **v8** (`AppDatabase`); explicit migrations exist for 5→6, 6→7 (which adds the `recipe_labels` and `recipe_label_cross_ref` tables behind user-defined recipe labels), and 7→8 (which adds `expiryDateMillis` to `pantry_items` for pantry expiry tracking), and destructive fallback is allowed only from legacy dev schemas 1-4.
-   - If modifying a Room `@Entity`, increment the `AppDatabase` version, write a deterministic `Migration` from the previous version (never rely on destructive fallback for a released schema), add or update a migration test, and commit the exported schema JSON generated under `app/schemas/` (currently `5.json` through `8.json` are committed). If your change affects backed-up data, also update `BackupHelper` export/import and its tests so backups round-trip the new fields, as labels do.
+   - The current Room schema is **v10** (`AppDatabase`); explicit migrations exist for 5→6, 6→7, 7→8, 8→9, and 9→10 (which adds database indices on recipe name, chef, and grocery item purchase status). Destructive fallback is allowed only from legacy dev schemas 1-4.
+   - If modifying a Room `@Entity`, increment the `AppDatabase` version, write a deterministic `Migration` from the previous version, add a migration test, and commit the exported schema JSON generated under `app/schemas/` (currently `5.json` through `10.json` are committed). If your change affects backed-up data, also update `BackupHelper` export/import and its tests.
 7. **Recipe Import & Translation:**
-   - Import parsing (`WebRecipeParserUtil`, `AddRecipeImportHelper`) must stay linear-time and must never block saving a recipe: any fetch, parse, or translation failure falls back to whatever metadata was extracted, or to manual entry.
-   - Imported non-English metadata is translated to English on-device via ML Kit (`ImportTranslationUtil` + `MlKitMetadataTranslator`, controlled by the Settings toggle, on by default). Keep translation best-effort and off the main thread, preserve the original text in the recipe notes when a field changes, and do not send imported text to a network translation service. Language packs download over Wi-Fi only; until a pack is present the original text is kept.
+   - Import parsing uses Strategy Pattern classes (`YouTubeRecipeParser`, `InstagramRecipeParser`, `JsonLdRecipeParser`, `WebParserRegistry`) and must stay linear-time and never block saving a recipe: any fetch, parse, or translation failure falls back to whatever metadata was extracted, or to manual entry.
+   - Imported non-English metadata is translated to English on-device via ML Kit (`ImportTranslationUtil` + `MlKitMetadataTranslator`, controlled by the Settings toggle, on by default).
 8. **Verification:**
-   - Confirm `./gradlew testDebugUnitTest lintDebug assembleDebug` passes cleanly before opening a PR.
+   - Confirm `./gradlew testDebugUnitTest lintDebug assembleDebug` and `python scripts/run_all_audits.py` pass 100% cleanly before opening a PR.
 
 ---
 
@@ -72,15 +72,18 @@ Please claim an issue before starting work on it, so that two contributors do no
 4. **Keep the claim current:** Work on one claimed issue at a time where possible. If you get blocked, need clarification, or can no longer continue, comment on the issue so that it can be reassigned or picked up by someone else.
 5. **Open the pull request:** Keep the pull request focused on the claimed issue, complete the pull request template, and link the issue in the description (for example, `Closes #123`) so that it is closed when the pull request is merged.
 
-## Translation Workflow (English / Hindi / Marathi)
+## Translation Workflow (6 Localized Languages)
 
-Annapurna supports English, Hindi, and Marathi. Every user-visible string must be available in all three languages in the same pull request; do not add English text and leave Hindi or Marathi translation for a later change.
+Annapurna supports English, Hindi, Marathi, Gujarati, Tamil, and Bengali. Every user-visible string must be available in all 6 languages in the same pull request.
 
 | Language | Resource file |
 | --- | --- |
 | English (EN) | `app/src/main/res/values/strings.xml` |
 | Hindi (HI) | `app/src/main/res/values-hi/strings.xml` |
 | Marathi (MR) | `app/src/main/res/values-mr/strings.xml` |
+| Gujarati (GU) | `app/src/main/res/values-gu/strings.xml` |
+| Tamil (TA) | `app/src/main/res/values-ta/strings.xml` |
+| Bengali (BN) | `app/src/main/res/values-bn/strings.xml` |
 
 1. **Start with English:** Add or update the string or plural in `values/strings.xml` using a clear, stable resource name. Never hardcode user-visible text in Java code or XML layouts.
 2. **Translate in the same change:** Add the same resource name to `values-hi/strings.xml` and `values-mr/strings.xml` in the same commit or pull request. If an English string changes meaning, update its Hindi and Marathi versions too; if a string is removed, remove it from all three files.

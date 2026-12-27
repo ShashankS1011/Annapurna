@@ -115,4 +115,43 @@ public class GroceryGroupingHelperTest {
         b.setSource("Weekly Plan");
         assertFalse(GroceryGroupingHelper.sameItemContents(a, b));
     }
+
+    @Test
+    public void formatBatchGroceryShareText_emptyListReturnsHeaderOnly() {
+            assertEquals("*Shopping List*",
+                            GroceryGroupingHelper.formatBatchGroceryShareText(
+                                            Collections.emptyList()));
+    }
+
+    @Test
+    public void formatBatchGroceryShareText_allPurchasedReturnsHeaderOnly() {
+            List<GroceryItemEntity> items = Arrays.asList(
+                            item(1, "Milk", true),
+                            item(2, "Bread", true));
+
+            assertEquals("*Shopping List*",
+                            GroceryGroupingHelper.formatBatchGroceryShareText(items));
+    }
+
+    @Test
+    public void formatBatchGroceryShareText_includesOnlyUnpurchasedItems() {
+            List<GroceryItemEntity> items = Arrays.asList(
+                            item(1, "Milk", false),
+                            item(2, "Bread", true),
+                            item(3, " Eggs ", false));
+
+            assertEquals("*Shopping List*\n\n[ ] Milk\n[ ] Eggs",
+                            GroceryGroupingHelper.formatBatchGroceryShareText(items));
+    }
+
+    @Test
+    public void formatBatchGroceryShareText_mixedItemsIncludesOnlyUnpurchasedItems() {
+            List<GroceryItemEntity> items = Arrays.asList(
+                            item(1, "Milk", false),
+                            item(2, "Bread", true),
+                            item(3, " Eggs ", false));
+
+            assertEquals("*Shopping List*\n\n[ ] Milk\n[ ] Eggs",
+                            GroceryGroupingHelper.formatBatchGroceryShareText(items));
+    }
 }

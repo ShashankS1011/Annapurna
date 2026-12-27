@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Validate PR Title Format
-        uses: amannn/action-semantic-pull-request@0723387c2b3d3d82a20b776dbf5c35b6781f335a # v5.5.3
+        uses: amannn/action-semantic-pull-request@0723387faaf9b38adef4775cd42cfd5155ed6017 # v5.5.3
         with:
           types: |
             feat

@@ -31,4 +31,13 @@ public final class WearCompanionStateHelper {
         long secs = remainingSeconds % 60L;
         return String.format(Locale.US, "%02d:%02d", mins, secs);
     }
+
+    /**
+     * Formats smartwatch active cooking step payload for Wear OS wrist display sync.
+     */
+    public static String formatWearStepChecklistPayload(String recipeName, int currentStep, int totalSteps, String stepText) {
+        String name = recipeName != null ? recipeName : "Recipe";
+        String formattedStep = formatWearStepTitle(currentStep, totalSteps, stepText);
+        return "WEAR_SYNC|recipe=" + name + "|" + formattedStep;
+    }
 }

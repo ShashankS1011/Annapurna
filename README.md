@@ -261,6 +261,12 @@ cd Annapurna
 
 ---
 
+## Supporting & Sponsoring
+
+Annapurna is 100% free and open-source forever. If you enjoy using the app for your family recipes and naturally wish to support ongoing maintenance, optional sponsorships starting from **$1** are welcome on [GitHub Sponsors](https://github.com/sponsors/ShashankS1011). Read [docs/sponsors.md](docs/sponsors.md) for details.
+
+---
+
 ## Contributing
 
 Contributions, translations, bug reports, and UI improvements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and check open [`good first issue`](https://github.com/ShashankS1011/Annapurna/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) tickets if you are looking for a great place to start.

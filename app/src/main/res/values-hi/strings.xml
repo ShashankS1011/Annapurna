@@ -18,7 +18,6 @@
     <string name="about_license_summary">अन्नपूर्णा MIT लाइसेंस के अंतर्गत जारी एक ओपन-सोर्स सॉफ़्टवेयर है।\nCopyright © 2026 Shashank Singh</string>
     <string name="about_action_view_license">MIT लाइसेंस</string>
     <string name="about_action_source_code">सोर्स कोड</string>
-    <string name="desc_about_developer_profile">GitHub पर डेवलपर प्रोफ़ाइल खोलें</string>
     <string name="desc_about_open_source_license">ओपन सोर्स लाइसेंस देखें</string>
     <string name="toast_open_link_failed">लिंक नहीं खुल सका। इसे खोलने के लिए कोई ऐप नहीं मिला।</string>
     <string name="dialog_mit_license_title">MIT लाइसेंस</string>
@@ -53,7 +52,6 @@
     <string name="empty_recipes_subtitle">आपकी रसोई की किताब खाली है। अपना पहला पारिवारिक व्यंजन सहेजने के लिए नीचे टैप करें!</string>
     <string name="empty_filtered_title">कोई मेल खाने वाला व्यंजन नहीं</string>
     <string name="empty_filtered_subtitle">कृपया अपनी खोज या श्रेणी फ़िल्टर साफ़ करें।</string>
-    <string name="action_add_first_recipe">+ पहला व्यंजन जोड़ें</string>
     <string name="action_clear_filters">खोज और फ़िल्टर साफ़ करें</string>
     <string name="label_by_chef">द्वारा: %1$s</string>
     <string name="desc_sort_recipes">व्यंजन क्रमबद्ध करें</string>
@@ -71,7 +69,6 @@
     <string name="theme_mode_light">लाइट मोड</string>
     <string name="theme_mode_dark">डार्क मोड</string>
     <string name="theme_mode_system">सिस्टम थीम</string>
-    <string name="toast_switched_theme">%1$s पर बदला गया</string>
 
     <!-- New / Edit Recipe Screen -->
     <string name="title_new_recipe">नया व्यंजन</string>
@@ -423,7 +420,6 @@
     <string name="desc_back">वापस</string>
     <string name="desc_favorite">पसंदीदा बदलें</string>
     <string name="desc_share">व्यंजन साझा करें</string>
-    <string name="desc_toggle_theme">थीम बदलें</string>
     <string name="desc_meal_planner">भोजन योजनाकार</string>
     <string name="desc_grocery_list">किराना सूची</string>
     <string name="desc_share_grocery">किराना सूची साझा करें</string>
@@ -519,7 +515,6 @@
     <string name="dialog_delete_label_message">\"%1$s\" लेबल हटाएं? इस लेबल वाली रेसिपी बनी रहेंगी।</string>
     <string name="toast_label_name_required">लेबल का नाम दर्ज करें।</string>
     <!-- Accessibility: core flows -->
-    <string name="desc_theme_current">थीम: %1$s। थीम बदलें</string>
     <string name="desc_sort_recipes_current">व्यंजन क्रमबद्ध करें। वर्तमान: %1$s</string>
     <string name="desc_sort_grocery_current">किराना सूची क्रमबद्ध करें। वर्तमान: %1$s</string>
     <string name="announce_sort_changed">%1$s के अनुसार क्रमबद्ध किया गया</string>
@@ -989,7 +984,6 @@
     <string name="grocery_more_options">अधिक विकल्प</string>
     <string name="meal_plan_empty_prompt">भोजन जोड़ने के लिए + टैप करें</string>
     <string name="meal_plan_kcal_badge">%d kcal</string>
-    <string name="settings_choose_language">भाषा चुनें</string>
     <string name="settings_group_personalization">वैयक्तिकरण</string>
     <string name="settings_group_kitchen">रसोई और अलर्ट</string>
     <string name="import_tools_opt_bookmarks">बुकमार्क HTML आयात करें</string>

@@ -19,7 +19,6 @@
     <string name="about_license_summary">Annapurna is open-source software released under the MIT License.\nCopyright © 2026 Shashank Singh</string>
     <string name="about_action_view_license">MIT License</string>
     <string name="about_action_source_code">Source Code</string>
-    <string name="desc_about_developer_profile">Open developer profile on GitHub</string>
     <string name="desc_about_open_source_license">View open source license</string>
     <string name="toast_open_link_failed">Could not open link. No app found to handle it.</string>
     <string name="dialog_mit_license_title">MIT License</string>
@@ -53,7 +52,6 @@
     <string name="empty_recipes_subtitle">Your kitchen vault is empty. Tap below to save your first secret family recipe!</string>
     <string name="empty_filtered_title">No Matching Recipes</string>
     <string name="empty_filtered_subtitle">Try clearing your search query or switching category filters.</string>
-    <string name="action_add_first_recipe">+ Add First Recipe</string>
     <string name="action_clear_filters">Clear search and filters</string>
     <string name="label_by_chef">by %1$s</string>
     <string name="desc_sort_recipes">Sort recipes</string>
@@ -71,7 +69,6 @@
     <string name="theme_mode_light">Light Mode</string>
     <string name="theme_mode_dark">Dark Mode</string>
     <string name="theme_mode_system">System Theme</string>
-    <string name="toast_switched_theme">Switched to %1$s</string>
 
     <!-- New / Edit Recipe Screen -->
     <string name="title_new_recipe">New Recipe</string>
@@ -423,7 +420,6 @@
     <string name="desc_back">Back</string>
     <string name="desc_favorite">Toggle Favorite</string>
     <string name="desc_share">Share Recipe</string>
-    <string name="desc_toggle_theme">Toggle Theme</string>
     <string name="desc_meal_planner">Meal Planner</string>
     <string name="desc_grocery_list">Grocery List</string>
     <string name="desc_share_grocery">Share Grocery List</string>
@@ -528,7 +524,6 @@
     <string name="dialog_delete_label_message">Delete the label \"%1$s\"? Recipes with this label will be kept.</string>
     <string name="toast_label_name_required">Enter a label name.</string>
     <!-- Accessibility: core flows -->
-    <string name="desc_theme_current">Theme: %1$s. Toggle theme</string>
     <string name="desc_sort_recipes_current">Sort recipes. Current: %1$s</string>
     <string name="desc_sort_grocery_current">Sort grocery list. Current: %1$s</string>
     <string name="announce_sort_changed">Sorted by %1$s</string>
@@ -993,7 +988,6 @@
     <string name="grocery_more_options">More options</string>
     <string name="meal_plan_empty_prompt">Tap + to plan meal</string>
     <string name="meal_plan_kcal_badge" tools:ignore="PluralsCandidate">%d kcal</string>
-    <string name="settings_choose_language">Choose language</string>
     <string name="settings_group_personalization">Personalization</string>
     <string name="settings_group_kitchen">Kitchen and alerts</string>
     <string name="import_tools_opt_bookmarks">Import bookmarks HTML</string>

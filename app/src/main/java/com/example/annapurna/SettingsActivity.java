@@ -3,7 +3,9 @@
 
 package com.example.annapurna;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -29,6 +31,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 
 public class SettingsActivity extends BaseActivity {
@@ -346,7 +349,20 @@ public class SettingsActivity extends BaseActivity {
         rgThemes.setOnCheckedChangeListener(themeChangeListener);
     }
 
-    private void showPeerToPeerTransferDialog() { diskExecutor.execute(() -> { int recipeCount = AppDatabase.getInstance(getApplicationContext()).recipeDao().getAllRecipesList().size(); String deviceName = Build.MODEL == null || Build.MODEL.trim().isEmpty() ? getString(R.string.app_name) : Build.MODEL.trim(); String deviceId = java.util.UUID.randomUUID().toString(); String payload = ThemeHelper.formatPeerToPeerTransferPayload(deviceName, deviceId == null ? "" : deviceId, recipeCount); runOnUiThread(() -> { if (isFinishing() || isDestroyed()) return; new MaterialAlertDialogBuilder(this).setTitle(R.string.p2p_beam_dialog_title).setMessage(getString(R.string.p2p_beam_dialog_message_format, payload)).setPositiveButton(android.R.string.ok, null).show(); }); }); } private void confirmLoadSampleRecipes() {
+    // App-scoped peer identity: a random UUID persisted in private
+    // preferences, instead of the hardware identifier (HardwareIds).
+    // It resets on uninstall/data-clear and identifies no hardware.
+    private String getOrCreatePeerDeviceId() {
+        SharedPreferences prefs = getSharedPreferences("peer_identity", Context.MODE_PRIVATE);
+        String id = prefs.getString("peer_device_id", null);
+        if (id == null || id.trim().isEmpty()) {
+            id = UUID.randomUUID().toString();
+            prefs.edit().putString("peer_device_id", id).apply();
+        }
+        return id;
+    }
+
+    private void showPeerToPeerTransferDialog() { diskExecutor.execute(() -> { int recipeCount = AppDatabase.getInstance(getApplicationContext()).recipeDao().getAllRecipesList().size(); String deviceName = Build.MODEL == null || Build.MODEL.trim().isEmpty() ? getString(R.string.app_name) : Build.MODEL.trim(); String deviceId = getOrCreatePeerDeviceId(); String payload = ThemeHelper.formatPeerToPeerTransferPayload(deviceName, deviceId == null ? "" : deviceId, recipeCount); runOnUiThread(() -> { if (isFinishing() || isDestroyed()) return; new MaterialAlertDialogBuilder(this).setTitle(R.string.p2p_beam_dialog_title).setMessage(getString(R.string.p2p_beam_dialog_message_format, payload)).setPositiveButton(android.R.string.ok, null).show(); }); }); } private void confirmLoadSampleRecipes() {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.dialog_load_samples_title)
                 .setMessage(R.string.dialog_load_samples_message)

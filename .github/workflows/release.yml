@@ -115,7 +115,7 @@ jobs:
           PY
           (cd release-assets && sha256sum -c SHA256SUMS.txt)
       - name: Generate SBOM (SPDX JSON)
-        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: .
           format: spdx-json
@@ -132,7 +132,7 @@ jobs:
           subject-path: "release-assets/Annapurna-universal.apk"
           sbom-path: "release-assets/annapurna-sbom.spdx.json"
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@718ea10b132b3b2eba29c1007bb80653f286566b # v3.0.1
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           files: |
             release-assets/Annapurna-foss.apk

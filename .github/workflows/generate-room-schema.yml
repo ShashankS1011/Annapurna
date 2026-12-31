@@ -1,0 +1,31 @@
+name: Generate Room schema
+on:
+  push:
+    branches: [tmp/schema15]
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build PR 478 head and commit schema to tmp branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin pull/478/head:pr478
+          git checkout pr478
+          ./gradlew :app:compileDebugJavaWithJavac --stacktrace
+          cp app/schemas/com.example.annapurna.AppDatabase/15.json /tmp/15.json
+          grep identityHash /tmp/15.json
+          git checkout tmp/schema15
+          cp /tmp/15.json app/schemas/com.example.annapurna.AppDatabase/15.json
+          git add app/schemas/com.example.annapurna.AppDatabase/15.json
+          git diff --cached --quiet || git commit -m 'chore: add Room schema 15'
+          git push origin tmp/schema15

@@ -82,7 +82,6 @@ public final class KitchenToolsDialogHelper {
                 activity.getString(R.string.kitchen_tools_opt_math_guides),
                 activity.getString(R.string.kitchen_tools_opt_pairings),
                 activity.getString(R.string.smart_lab_title),
-                activity.getString(R.string.gym_hub_title)
         };
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.kitchen_tools_group_cooking)
@@ -130,9 +129,6 @@ public final class KitchenToolsDialogHelper {
                         case 13:
                             SmartLabDialogHelper.showRecipeLabMenu(activity, recipe, currentStepIndex);
                             break;
-                        case 14:
-                            GymCompanionDialogHelper.showRecipeGymMenu(activity, recipe);
-                            break;
                         default:
                             break;
                     }
@@ -147,7 +143,6 @@ public final class KitchenToolsDialogHelper {
                 activity.getString(R.string.kitchen_tools_opt_portion_calc),
                 activity.getString(R.string.kitchen_tools_opt_hydration),
                 activity.getString(R.string.kitchen_tools_opt_seasons),
-                activity.getString(R.string.gym_hub_title)
         };
         new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.kitchen_tools_group_nutrition)
@@ -164,9 +159,6 @@ public final class KitchenToolsDialogHelper {
                             break;
                         case 3:
                             showSeasonsAndMilestonesDialog(activity);
-                            break;
-                        case 4:
-                            GymCompanionDialogHelper.showRecipeGymMenu(activity, recipe);
                             break;
                         default:
                             break;

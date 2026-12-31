@@ -82,9 +82,9 @@ public class WaveFeaturesTest {
 
         Context context = RuntimeEnvironment.getApplication();
         SmartCollectionsAndFuzzySearch.savePreset(context,
-                new SmartCollectionsAndFuzzySearch.SavedPreset("Gym Meals", RecipeFilterHelper.CATEGORY_HIGH_PROTEIN, "", RecipeFilterHelper.SORT_QUICKEST));
-        assertEquals("Gym Meals", SmartCollectionsAndFuzzySearch.loadPresets(context).get(0).name);
-        SmartCollectionsAndFuzzySearch.deletePreset(context, "Gym Meals");
+                new SmartCollectionsAndFuzzySearch.SavedPreset("High Protein Meals", RecipeFilterHelper.CATEGORY_HIGH_PROTEIN, "", RecipeFilterHelper.SORT_QUICKEST));
+        assertEquals("High Protein Meals", SmartCollectionsAndFuzzySearch.loadPresets(context).get(0).name);
+        SmartCollectionsAndFuzzySearch.deletePreset(context, "High Protein Meals");
         assertTrue(SmartCollectionsAndFuzzySearch.loadPresets(context).isEmpty());
     }
 

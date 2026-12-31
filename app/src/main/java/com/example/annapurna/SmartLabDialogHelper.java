@@ -217,7 +217,7 @@ public final class SmartLabDialogHelper {
             profiles = Arrays.asList(
                     new SmartNutritionAndHabitsEngine.MemberProfile("Kids", true, false, false, false),
                     new SmartNutritionAndHabitsEngine.MemberProfile("Elders", false, true, false, true),
-                    new SmartNutritionAndHabitsEngine.MemberProfile("Gym", false, false, true, false)
+                    new SmartNutritionAndHabitsEngine.MemberProfile("High protein", false, false, true, false)
             );
             SmartNutritionAndHabitsEngine.saveHouseholdProfiles(activity, profiles);
         }

@@ -1,5 +1,4 @@
 Annapurna v2.18.0
-* 36 offline Gym and Fitness Companion features with macro target rings, carb cycling, batch prep labels, and lifter staples
 * 28 offline Smart Lab features including parallel step scheduling, heat zones, doneness cues, and glossary
 * 58 curated Indian starter recipes with offline WebP photos and full nutrition data across 6 languages
 * Cooking Mode overlay fix, auto planner meal filtering, and tracker free FOSS APK build

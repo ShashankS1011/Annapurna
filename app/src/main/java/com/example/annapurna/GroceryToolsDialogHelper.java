@@ -37,7 +37,6 @@ public final class GroceryToolsDialogHelper {
         optionsList.add(context.getString(R.string.grocery_tools_opt_export_csv));
         optionsList.add(context.getString(R.string.smart_opt_nl_command));
         optionsList.add(context.getString(R.string.smart_lab_title));
-        optionsList.add(context.getString(R.string.gym_hub_title));
         if (onScanBill != null) {
             optionsList.add(context.getString(R.string.action_import_from_bill));
         }
@@ -60,9 +59,7 @@ public final class GroceryToolsDialogHelper {
                         SmartIntelligenceDialogHelper.showNaturalCommandDialog(context);
                     } else if (which == 4) {
                         SmartLabDialogHelper.showGrocerySmartMenu(context);
-                    } else if (which == 5) {
-                        GymCompanionDialogHelper.showGroceryGymMenu(context);
-                    } else if (which == 6 && onScanBill != null) {
+                    } else if (which == 5 && onScanBill != null) {
                         onScanBill.run();
                     }
                 })

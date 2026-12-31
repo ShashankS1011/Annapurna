@@ -1,5 +1,5 @@
 
-Key Features:
+Annapurna is an offline-first, zero-tracker family cookbook, 7-day meal planner, grocery and pantry manager, and hands-free kitchen assistant. The cookbook, planner, lists, and Smart Lab work with no connection; the network is used only when you import a link, stream a linked video, check for updates, or download an optional translation language pack.  Key Features:
 - Family Recipe Vault & 58 Starter Recipes: Store ingredients, step-by-step instructions, prep and cook times, difficulty, servings, chef credits, occasions, secret family tips, and macros in local Room SQLite storage, plus 58 everyday Indian starter recipes with bundled offline photos.
 - YouTube, Instagram & Web Import: Paste or share a YouTube, Instagram, or recipe webpage link to automatically import title, creator, cover thumbnail, ingredients, steps, and notes. Watch YouTube, Instagram Reels, or uploaded gallery videos directly inside the app.
 - Hands-Free Cooking & Smart Lab: Scale servings on the fly, convert between kitchen and metric units (g/ml), run countdown timers, listen step-by-step with Android Text-to-Speech, keep the screen awake, and explore 28 Smart Lab helpers including parallel step schedules, heat zones, doneness cues, and a multilingual glossary.

@@ -190,7 +190,6 @@ public class AddRecipeActivity extends BaseActivity {
         });
         binding.btnBack.setOnClickListener(v -> attemptExitWithUnsavedCheck());
         binding.btnSaveRecipe.setOnClickListener(v -> saveRecipe());
-        binding.btnTopSaveRecipe.setOnClickListener(v -> saveRecipe());
         binding.btnToggleOptionalDetails.setOnClickListener(v -> {
             boolean show = binding.layoutOptionalDetails.getVisibility() != View.VISIBLE;
             binding.layoutOptionalDetails.setVisibility(show ? View.VISIBLE : View.GONE);

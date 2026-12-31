@@ -74,7 +74,7 @@ public class MainActivityClearFiltersTest {
         try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class)) {
             MainActivity activity = controller.setup().get();
             View emptyState = activity.findViewById(R.id.layoutEmptyState);
-            View btnAdd = activity.findViewById(R.id.btnEmptyAddRecipe);
+            View btnAdd = activity.findViewById(R.id.fabAddRecipe);
             View btnClear = activity.findViewById(R.id.txtActiveFilterBadge);
             TextView title = activity.findViewById(R.id.txtEmptyTitle);
 
@@ -102,7 +102,7 @@ public class MainActivityClearFiltersTest {
             MainActivity activity = controller.setup().get();
             RecyclerView rvRecipes = activity.findViewById(R.id.rvRecipes);
             View emptyState = activity.findViewById(R.id.layoutEmptyState);
-            View btnAdd = activity.findViewById(R.id.btnEmptyAddRecipe);
+            View btnAdd = activity.findViewById(R.id.fabAddRecipe);
             View btnClear = activity.findViewById(R.id.txtActiveFilterBadge);
             EditText etSearch = activity.findViewById(R.id.etSearch);
             ChipGroup chipGroupCategories = activity.findViewById(R.id.chipGroupCategories);
@@ -124,7 +124,7 @@ public class MainActivityClearFiltersTest {
 
             assertEquals(View.GONE, rvRecipes.getVisibility());
             assertEquals(View.VISIBLE, emptyState.getVisibility());
-            assertEquals(View.GONE, btnAdd.getVisibility());
+            assertEquals(View.VISIBLE, btnAdd.getVisibility());
             assertEquals(View.VISIBLE, btnClear.getVisibility());
             assertEquals(activity.getString(R.string.empty_filtered_title), title.getText().toString());
             assertEquals(activity.getString(R.string.action_clear_filters),

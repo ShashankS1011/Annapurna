@@ -455,7 +455,7 @@ public class ButtonAuditUiTest {
                     "btnLoadSamples", "btnAboutUs"};
             for (int i = 0; i < ids.length; i++) {
                 try {
-                    s.onActivity(a -> { android.view.View v = a.findViewById(ids[i]); if (v == null) throw new AssertionError("missing view"); v.performClick(); });
+                    final int idx = i; s.onActivity(a -> { android.view.View v = a.findViewById(ids[idx]); if (v == null) throw new AssertionError("missing view"); v.performClick(); });
                     sleep(300); shot("Settings_" + names[i]);
                     record("Settings", names[i], "PASS", "clicked; picker/dialog/about shown or intent stubbed; no crash");
                     sleep(350);

@@ -61,16 +61,6 @@
                 android:visibility="gone"
                 tools:visibility="visible" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnTopSaveRecipe"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minWidth="0dp"
-                android:paddingHorizontal="10dp"
-                android:text="@string/action_save"
-                android:textColor="?attr/kitchenPrimary"
-                android:textStyle="bold" />
         </LinearLayout>
     </RelativeLayout>
 

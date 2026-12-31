@@ -254,19 +254,13 @@ public class MainActivity extends BaseActivity {
             ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_ADD_RECIPE);
             startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
         });
-        binding.btnEmptyAddRecipe.setOnClickListener(v -> {
-            ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_ADD_RECIPE);
-            startActivity(new Intent(MainActivity.this, AddRecipeActivity.class));
-        });
-        binding.btnSettings
-                .setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        binding.btnSettings.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
         binding.navRecipes.setOnClickListener(v -> binding.rvRecipes.smoothScrollToPosition(0));
         binding.btnGrocery.setOnClickListener(v -> {
             ShortcutManagerCompat.reportShortcutUsed(this, SHORTCUT_GROCERY_LIST);
             startActivity(new Intent(MainActivity.this, GroceryListActivity.class));
         });
-        binding.btnMealPlanner
-                .setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MealPlannerActivity.class)));
+        binding.btnMealPlanner.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MealPlannerActivity.class)));
 
         binding.chipGroupCategories.setOnCheckedStateChangeListener((group, checkedIds) -> {
             int checkedId = checkedIds.isEmpty() ? View.NO_ID : checkedIds.get(0);
@@ -1013,7 +1007,6 @@ public class MainActivity extends BaseActivity {
             } else {
                 binding.txtEmptySubtitle.setText(R.string.empty_filtered_subtitle);
             }
-            binding.btnEmptyAddRecipe.setVisibility(hasAnyRecipes ? View.GONE : View.VISIBLE);
             } else {
             binding.rvRecipes.setVisibility(View.VISIBLE);
             binding.layoutEmptyState.setVisibility(View.GONE);

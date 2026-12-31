@@ -5,7 +5,7 @@
     android:id="@+id/layoutCookingOverlay"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:clickable="true"
+    android:clickable="false"
     android:elevation="8dp"
     android:focusable="true"
     android:orientation="vertical"

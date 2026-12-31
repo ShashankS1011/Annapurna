@@ -29,9 +29,9 @@ public class AboutActivity extends BaseActivity {
 
         binding = ActivityAboutBinding.inflate(getLayoutInflater());
         binding.txtAboutVersion.setText(getString(R.string.version_label, BuildConfig.VERSION_NAME));
-        binding.cardDeveloperProfile.setOnClickListener(v -> openUrl(GITHUB_PROFILE));
         binding.txtCreatorCredit.setOnClickListener(v -> openUrl(GITHUB_PROFILE));
         binding.cardOpenSourceLicense.setOnClickListener(v -> showMitLicenseDialog());
+        binding.btnAboutBack.setOnClickListener(v -> finish());
         binding.btnViewLicense.setOnClickListener(v -> showMitLicenseDialog());
         binding.btnViewSourceRepo.setOnClickListener(v -> openUrl(GITHUB_REPO));
 

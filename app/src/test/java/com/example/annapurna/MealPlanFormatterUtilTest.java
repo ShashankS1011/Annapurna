@@ -67,10 +67,10 @@ public class MealPlanFormatterUtilTest {
                 }
         );
 
-        assertTrue(formatted.contains(" • બપોરનું ભોજન: Gujarati Thali\\n"));
-        assertTrue(formatted.contains(" • Breakfast: Flexible / Rest\\n"));
-        assertTrue(formatted.contains(" • Snacks: Flexible / Rest\\n"));
-        assertTrue(formatted.contains(" • Dinner: Flexible / Rest\\n"));
+        assertTrue(formatted.contains(" • બપોરનું ભોજન: Gujarati Thali\n"));
+        assertTrue(formatted.contains(" • Breakfast: Flexible / Rest\n"));
+        assertTrue(formatted.contains(" • Snacks: Flexible / Rest\n"));
+        assertTrue(formatted.contains(" • Dinner: Flexible / Rest\n"));
     }
 
     @Test

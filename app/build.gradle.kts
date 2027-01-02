@@ -219,6 +219,11 @@ dependencies {
     implementation(libs.glide)
     annotationProcessor(libs.glide.compiler)
 
+    // PDF recipe import: text and embedded JPEG extraction (Apache 2.0)
+    implementation(libs.pdfbox.android) {
+        exclude(group = "org.bouncycastle", module = "bcpkix-jdk15to18")
+    }
+
     // Testing
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)

@@ -16,6 +16,8 @@ DEPENDENCY_LICENSES = [
     {"name": "Bumptech Glide", "license": "BSD / MIT / Apache 2.0", "url": "https://github.com/bumptech/glide"},
     {"name": "Google Gson", "license": "Apache License 2.0", "url": "https://github.com/google/gson"},
     {"name": "Google ML Kit On-Device Translation", "license": "Android Software Development Kit License", "url": "https://developers.google.com/ml-kit"},
+    {"name": "PDFBox-Android (tom-roush)", "license": "Apache License 2.0", "url": "https://github.com/TomRoush/PdfBox-Android"},
+    {"name": "Bouncy Castle (bcprov, bcutil; PDFBox dependency)", "license": "Bouncy Castle Licence", "url": "http://www.bouncycastle.org/licence.html"},
 ]
 
 def main():

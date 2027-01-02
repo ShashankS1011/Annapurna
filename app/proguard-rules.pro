@@ -20,3 +20,8 @@
 # Protect internal business logic while allowing R8 optimizations
 -repackageclasses 'com.example.annapurna.a'
 -allowaccessmodification
+
+# pdfbox-android references optional JP2 decoding and bcpkix-jdk15to18 (excluded in app/build.gradle.kts)
+-dontwarn com.gemalto.jp2.**
+-dontwarn org.bouncycastle.cert.**
+-dontwarn org.bouncycastle.cms.**

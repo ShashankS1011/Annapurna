@@ -1731,4 +1731,12 @@
     <string name="import_tools_queue_status_retrying">மீண்டும் முயற்சிக்கிறது…</string>
     <string name="import_tools_queue_retry_busy">இந்த இணைப்பு ஏற்கனவே மீண்டும் முயற்சிக்கப்படுகிறது.</string>
   
+    <string name="action_import_recipe_pdf">PDF இலிருந்து இறக்குமதி செய்க</string>
+    <string name="toast_pdf_import_draft_ready">PDF இலிருந்து வரைவு நிரப்பப்பட்டது. சேமிப்பதற்கு முன் சரிபார்க்கவும். தவிர்க்கப்பட்ட படங்கள்: %1$d.</string>
+    <string name="toast_pdf_import_empty">இந்த PDF இல் படிக்கக்கூடிய உரை இல்லை.</string>
+    <string name="toast_pdf_import_scanned">இந்த PDF ஸ்கேன் செய்யப்பட்டது போல் தெரிகிறது. இந்தப் பதிப்பில் OCR ஆதரிக்கப்படவில்லை.</string>
+    <string name="toast_pdf_import_password">இந்த PDF கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது.</string>
+    <string name="toast_pdf_import_broken">இந்த PDF ஐ படிக்க முடியவில்லை.</string>
+    <string name="pdf_image_chooser_title">இந்த செய்முறைக்கான புகைப்படத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="pdf_image_option">படம் %1$d</string>
 </resources>

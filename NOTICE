@@ -27,3 +27,11 @@ This product includes software developed by open-source projects under their res
   License: Android Software Development Kit License
   URL: https://developers.google.com/ml-kit
 
+• PDFBox-Android (tom-roush)
+  License: Apache License 2.0
+  URL: https://github.com/TomRoush/PdfBox-Android
+
+• Bouncy Castle (bcprov, bcutil; PDFBox dependency)
+  License: Bouncy Castle Licence
+  URL: http://www.bouncycastle.org/licence.html
+

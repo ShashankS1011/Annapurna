@@ -483,6 +483,13 @@ public class AddRecipeActivity extends BaseActivity {
             videoPickerLauncher.launch(intent);
         });
 
+        binding.btnImportPdf.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("application/pdf");
+            pdfPickerLauncher.launch(intent);
+        });
+
         // Attach watcher BEFORE handleIncomingSharedText/loadExistingRecipe so shared links sync immediately
         binding.editVideoUrl.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -520,6 +527,82 @@ public class AddRecipeActivity extends BaseActivity {
         } catch (Exception e) {
             Toast.makeText(this, R.string.toast_video_saved_ready, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private final ActivityResultLauncher<Intent> pdfPickerLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null
+                        && result.getData().getData() != null) {
+                    importPdf(result.getData().getData());
+                }
+            });
+
+    private void importPdf(Uri pdfUri) {
+        PdfImportUtil.importAsync(((AnnapurnaApp) getApplication()).getDiskIOExecutor(),
+                getApplicationContext(),
+                () -> PdfImportUtil.readAll(getContentResolver(), pdfUri),
+                result -> runOnUiThread(() -> applyPdfDraft(result)));
+    }
+
+    private void applyPdfDraft(PdfImportUtil.Result result) {
+        if (isFinishing() || isDestroyed()) return;
+        if (result.error != null) {
+            Toast.makeText(this, pdfImportErrorRes(result.error), Toast.LENGTH_LONG).show();
+            return;
+        }
+        // Fill only empty fields so text the user already typed is kept.
+        RecipeTextParser.ParsedRecipe draft = result.draft;
+        if (safeText(binding.editRecipeName).isEmpty()) binding.editRecipeName.setText(draft.getTitle());
+        if (safeText(binding.editIngredients).isEmpty()) binding.editIngredients.setText(draft.getIngredientsText());
+        if (safeText(binding.editInstructions).isEmpty()) binding.editInstructions.setText(draft.getInstructionsText());
+        Toast.makeText(this, getString(R.string.toast_pdf_import_draft_ready, result.skippedImages),
+                Toast.LENGTH_LONG).show();
+        if (result.images.size() == 1) {
+            attachPdfImage(result.images.get(0));
+        } else if (result.images.size() > 1) {
+            showPdfImageChooser(result.images);
+        }
+    }
+
+    private int pdfImportErrorRes(PdfRecipeTextExtractor.Error error) {
+        switch (error) {
+            case EMPTY: return R.string.toast_pdf_import_empty;
+            case SCANNED: return R.string.toast_pdf_import_scanned;
+            case PASSWORD: return R.string.toast_pdf_import_password;
+            default: return R.string.toast_pdf_import_broken;
+        }
+    }
+
+    private void showPdfImageChooser(List<byte[]> images) {
+        String[] labels = new String[images.size()];
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = getString(R.string.pdf_image_option, i + 1);
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.pdf_image_chooser_title)
+                .setItems(labels, (dialog, which) -> attachPdfImage(images.get(which)))
+                .setNegativeButton(R.string.action_cancel, null)
+                .show();
+    }
+
+    private void attachPdfImage(byte[] image) {
+        ((AnnapurnaApp) getApplication()).getDiskIOExecutor().execute(() -> {
+            String path = PdfImportUtil.saveImage(
+                    new File(getFilesDir(), MediaStorageCleanupUtil.DIR_RECIPE_PHOTOS), image);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (path == null) {
+                    Toast.makeText(this, R.string.toast_pdf_import_broken, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                generatedThumbnailUrl = path;
+                binding.txtSelectedPhotoPath.setText(R.string.label_photo_attached);
+                binding.txtSelectedPhotoPath.setVisibility(View.VISIBLE);
+                binding.txtPreviewBadge.setText(R.string.media_badge_photo);
+                binding.cardPreviewContainer.setVisibility(View.VISIBLE);
+                Glide.with(this).load(Uri.parse(path)).into(binding.imgVideoPreview);
+            });
+        });
     }
 
     private void persistLocalPhotoCopy(Uri sourceUri, boolean persistGranted) {

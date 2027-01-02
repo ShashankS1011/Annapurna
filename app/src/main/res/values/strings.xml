@@ -1735,4 +1735,12 @@
     <string name="import_tools_queue_status_waiting">Waiting to import</string>
     <string name="import_tools_queue_status_retrying">Retrying…</string>
     <string name="import_tools_queue_retry_busy">This link is already being retried.</string>
+    <string name="action_import_recipe_pdf">Import from PDF</string>
+    <string name="toast_pdf_import_draft_ready">Draft filled from PDF. Review before saving. Skipped images: %1$d.</string>
+    <string name="toast_pdf_import_empty">This PDF has no readable text.</string>
+    <string name="toast_pdf_import_scanned">This PDF looks scanned. OCR is not supported in this version.</string>
+    <string name="toast_pdf_import_password">This PDF is password protected.</string>
+    <string name="toast_pdf_import_broken">This PDF could not be read.</string>
+    <string name="pdf_image_chooser_title">Choose a photo for this recipe</string>
+    <string name="pdf_image_option">Image %1$d</string>
 </resources>

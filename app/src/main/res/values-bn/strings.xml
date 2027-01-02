@@ -1732,4 +1732,12 @@
     <string name="import_tools_queue_status_waiting">ইমপোর্টের অপেক্ষায়</string>
     <string name="import_tools_queue_status_retrying">আবার চেষ্টা করা হচ্ছে…</string>
     <string name="import_tools_queue_retry_busy">এই লিঙ্কের জন্য আগেই আবার চেষ্টা চলছে।</string>
+    <string name="action_import_recipe_pdf">PDF থেকে আমদানি করুন</string>
+    <string name="toast_pdf_import_draft_ready">PDF থেকে খসড়া পূরণ হয়েছে। সংরক্ষণের আগে দেখে নিন। বাদ দেওয়া ছবি: %1$d।</string>
+    <string name="toast_pdf_import_empty">এই PDF-এ পড়ার মতো কোনো লেখা নেই।</string>
+    <string name="toast_pdf_import_scanned">এই PDF-টি স্ক্যান করা বলে মনে হচ্ছে। এই সংস্করণে OCR সমর্থিত নয়।</string>
+    <string name="toast_pdf_import_password">এই PDF-টি পাসওয়ার্ড দিয়ে সুরক্ষিত।</string>
+    <string name="toast_pdf_import_broken">এই PDF-টি পড়া যায়নি।</string>
+    <string name="pdf_image_chooser_title">এই রেসিপির জন্য একটি ছবি বেছে নিন</string>
+    <string name="pdf_image_option">ছবি %1$d</string>
 </resources>

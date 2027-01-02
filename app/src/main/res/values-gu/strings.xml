@@ -1728,4 +1728,12 @@
     <string name="import_tools_queue_status_waiting">ઇમ્પોર્ટ થવાની રાહમાં</string>
     <string name="import_tools_queue_status_retrying">ફરી પ્રયાસ થઈ રહ્યો છે…</string>
     <string name="import_tools_queue_retry_busy">આ લિંક માટે ફરી પ્રયાસ પહેલેથી ચાલુ છે.</string>
+    <string name="action_import_recipe_pdf">PDF માંથી આયાત કરો</string>
+    <string name="toast_pdf_import_draft_ready">PDF માંથી ડ્રાફ્ટ ભરાયો. સાચવતા પહેલાં તપાસો. છોડેલી છબીઓ: %1$d.</string>
+    <string name="toast_pdf_import_empty">આ PDF માં વાંચી શકાય તેવું લખાણ નથી.</string>
+    <string name="toast_pdf_import_scanned">આ PDF સ્કેન કરેલું લાગે છે. આ આવૃત્તિમાં OCR સપોર્ટેડ નથી.</string>
+    <string name="toast_pdf_import_password">આ PDF પાસવર્ડથી સુરક્ષિત છે.</string>
+    <string name="toast_pdf_import_broken">આ PDF વાંચી શકાયું નહીં.</string>
+    <string name="pdf_image_chooser_title">આ રેસિપી માટે ફોટો પસંદ કરો</string>
+    <string name="pdf_image_option">છબી %1$d</string>
 </resources>

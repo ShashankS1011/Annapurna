@@ -239,6 +239,9 @@ public class RecipeAdapter extends ListAdapter<RecipeEntity, RecipeAdapter.Recip
 
                         @Override
                         public boolean onSingleTapConfirmed(@NonNull MotionEvent e) {
+                            if (!itemView.isAttachedToWindow()) {
+                                return false;
+                            }
                             itemView.performClick();
                             return true;
                         }

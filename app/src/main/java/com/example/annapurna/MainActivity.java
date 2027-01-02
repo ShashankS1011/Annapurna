@@ -601,6 +601,10 @@ public class MainActivity extends BaseActivity {
     }
 
     private void launchRecipeDetail(int recipeId) {
+        if (isFinishing() || isDestroyed()
+                || getLifecycle().getCurrentState() == androidx.lifecycle.Lifecycle.State.DESTROYED) {
+            return;
+        }
         Intent intent = new Intent(MainActivity.this, RecipeDetailActivity.class);
         intent.putExtra(RecipeDetailActivity.EXTRA_RECIPE_ID, recipeId);
         recipeDetailLauncher.launch(intent,

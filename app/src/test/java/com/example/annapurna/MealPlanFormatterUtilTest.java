@@ -41,6 +41,39 @@ public class MealPlanFormatterUtilTest {
     }
 
     @Test
+    public void formatSingleDayPlan_usesLocalizedMealTypeNames() {
+        List<MealPlanEntity> plans = Collections.singletonList(
+                new MealPlanEntity("Monday", "Lunch", 1, "Gujarati Thali")
+        );
+
+        String formatted = MealPlanFormatterUtil.formatSingleDayPlan(
+                "Monday's Meal Schedule",
+                plans,
+                "Flexible / Rest",
+                "Planned with Annapurna",
+                new MealPlanFormatterUtil.LocalizationProvider() {
+                    @Override
+                    public String localizeDay(String canonicalDay) {
+                        return canonicalDay;
+                    }
+
+                    @Override
+                    public String localizeMealType(String canonicalMealType) {
+                        if ("Lunch".equals(canonicalMealType)) {
+                            return "બપોરનું ભોજન";
+                        }
+                        return canonicalMealType;
+                    }
+                }
+        );
+
+        assertTrue(formatted.contains(" • બપોરનું ભોજન: Gujarati Thali\\n"));
+        assertTrue(formatted.contains(" • Breakfast: Flexible / Rest\\n"));
+        assertTrue(formatted.contains(" • Snacks: Flexible / Rest\\n"));
+        assertTrue(formatted.contains(" • Dinner: Flexible / Rest\\n"));
+    }
+
+    @Test
     public void formatSingleDayPlan_keepsAllRecipesInSameSlotInOrder() {
         List<MealPlanEntity> plans = Arrays.asList(
                 new MealPlanEntity("Monday", "Dinner", 1, "Dal"),

@@ -363,9 +363,9 @@
     <string name="day_saturday">शनिवार</string>
     <string name="day_sunday">रविवार</string>
     <string name="meal_breakfast">জলখাবার</string>
-    <string name="meal_lunch">दोपहर का भोजन</string>
+    <string name="meal_lunch">দুপুরের খাবার</string>
     <string name="meal_snacks">স্ন্যাক্স</string>
-    <string name="meal_dinner">रात का खाना</string>
+    <string name="meal_dinner">রাতের খাবার</string>
     <string name="label_daily_nutrition_summary">दैनिक पोषण सारांश</string>
     <string name="day_meal_schedule">%1$s की भोजन योजना</string>
     <string name="daily_nutrition_format">कैलोरी: %1$s kcal | प्रोटीन: %2$sg | कार्ब्स: %3$sg | फैट्स: %4$sg</string>
